@@ -1,6 +1,8 @@
 # Execution Plan — I1 (MF-YOLO), from idea lock to journal submission
 
-**Date:** 2026-11-28 · **Status:** DRAFT for your approval. Nothing below starts until you approve.
+**Date:** 2026-11-28 · **Status:** APPROVED 2026-11-28 (work in parallel). I1 locked.
+**Kaggle inputs:** HBFMID `/kaggle/input/datasets/nithoukhan2/hbfmid/Human Bone Fractures Multi-modal Image Dataset (HBFMID)/Bone Fractures Detection`; FracAtlas `/kaggle/input/datasets/nithoukhan/fracatlasfigshare`.
+**Parallel start:** baselines B1/B2/B3 run on Kaggle (notebook `notebooks/S0_S1_preflight_baseline.ipynb`) while P2 (novelty) and P4 (implementation) proceed locally.
 **Method:** I1, morphology-factorized detection head (`notes/05_I1_DETAILED_DESIGN.md`, `notes/06_I1_WALKTHROUGH.md`).
 **Standing rules:** official HBFMID split unchanged; FracAtlas is test-only; no clinicians are available, so every clinical choice is justified from the literature and tested with data; training runs on Kaggle (clone repo → Save Version); push to GitHub after each step; trackers updated at every step.
 
@@ -74,7 +76,7 @@ Total ≈ **10 weeks**. The limiting factor is Kaggle GPU quota (assumed about 3
 | 4.9 | Kaggle notebook template (settings → clone → install → data YAML → receipt → tests → train → evaluate → zip) | `notebooks/kaggle_train.ipynb` |
 | 4.10 | Push everything; record the commit hash used for all runs | GitHub |
 
-**You, in parallel:** create a Kaggle dataset for FracAtlas (from the copy in `HBFMID\FracAtlas (FigShare)`; I will give exact steps).
+**FracAtlas on Kaggle:** done (`nithoukhan/fracatlasfigshare`).
 
 **Gate G4:** all unit tests pass locally; the smoke test trains, saves, reloads and validates.
 

@@ -1,0 +1,7 @@
+run_id,stage,config,seed,status,commit,notes
+B2_yolo11n_flat_s0,S1,configs/B2_yolo11n_flat.yaml,0,READY,,first run; also measures time per epoch
+B1_yolov8n_flat_s0,S6,configs/B1_yolov8n_flat.yaml,0,READY,,can run in parallel with B2
+B3_yolo11s_flat_s0,S6,configs/B3_yolo11s_flat.yaml,0,READY,,can run in parallel with B2
+M1_mf_yolo11n_s0,S2,configs/M1_mf_yolo11n.yaml,0,PLANNED,,needs P4 implementation
+R1_random_grouping_s0,S2,configs/R1_random_grouping.yaml,0,PLANNED,,needs P4 implementation
+H1_flat_aux_group_s0,S2,configs/H1_flat_aux_group.yaml,0,PLANNED,,needs P4 implementation

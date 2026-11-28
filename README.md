@@ -20,7 +20,11 @@ PhD research project on the **Human Bone Fractures Multi-modal Image Dataset (HB
 
 * Local: `E:\PhD\Admitted\Research\Project 3\HBFMID\Bone Fractures Detection` (this repo sits next to it; data is not committed)
 * Kaggle: `/kaggle/input/datasets/nithoukhan2/hbfmid/Human Bone Fractures Multi-modal Image Dataset (HBFMID)/Bone Fractures Detection`
-* External generalization test: FracAtlas (`..\FracAtlas (FigShare)\FracAtlas`), test-only
+* External generalization test: FracAtlas (`..\FracAtlas (FigShare)\FracAtlas`; Kaggle `/kaggle/input/datasets/nithoukhan/fracatlasfigshare`), test-only
+
+## Run on Kaggle
+
+Open `notebooks/S0_S1_preflight_baseline.ipynb` on Kaggle, add both datasets, GPU T4 x1, Internet ON, set `CONFIG`/`SEED` in cell 1, then **Save Version → Save & Run All**. Send back `<RUN_ID>_report.zip`.
 
 ## Reproduce the data audit
 

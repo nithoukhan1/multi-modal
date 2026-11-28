@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-11-28 (afternoon) — I1 locked, parallel start
+
+* Built `src/mf_yolo/` (data helpers, training entry point), baseline configs B1/B2/B3, and the Kaggle notebook `notebooks/S0_S1_preflight_baseline.ipynb`.
+* Local smoke test (Ultralytics 8.4.220, 1 epoch, 5% data, local GPU): pipeline trains, saves, reloads and validates; report zip ≈ 3 MB.
+* Next (you): run B2 seed 0 on Kaggle. Next (me): P2 novelty lock and P4 MF implementation in parallel.
+
 ## 2026-11-28 (later) — Your answers applied
 
 * Official publisher split used as-is; split-similarity analysis removed from the repo.

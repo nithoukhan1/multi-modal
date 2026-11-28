@@ -10,10 +10,10 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | # | Phase | Status | Main deliverable | Gate | Est. week |
 |---|---|---|---|---|---|
 | 1 | Data, base article, literature, candidate ideas | ✅ | `notes/01`–`06`, `literature/03` | Idea chosen | done |
-| 2 | Novelty lock (full text of closest works) | ⬜ awaiting plan approval | `literature/NOVELTY_MATRIX.md` | G2 no equivalent method | 1 |
+| 2 | Novelty lock (full text of closest works) | 🟡 in progress | `literature/NOVELTY_MATRIX.md` | G2 no equivalent method | 1 |
 | 3 | Protocol freeze (settings, metrics, success criteria, registry) | ⬜ | `experiments/PROTOCOL.md`, `REGISTRY.csv` | G3 you approve | 1 |
 | 4 | Implementation + unit tests | ⬜ | `src/mf_yolo/`, `tests/`, `configs/`, notebook | G4 tests + smoke pass | 1–2 |
-| 5 | Kaggle S0–S2 (preflight, baseline, first MF signal) | ⬜ | first results | G5 go / no-go | 2 |
+| 5 | Kaggle S0–S2 (preflight, baseline, first MF signal) | 🟡 S0+S1 notebook ready (`notebooks/S0_S1_preflight_baseline.ipynb`) | first results | G5 go / no-go | 2 |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
 | 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
@@ -35,5 +35,6 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 * Official publisher split used unchanged (decision 2026-11-28). FracAtlas = external generalization test only.
 * Test has 0 Linear and 0 Segmental boxes.
 * No modality labels; 202 images are MRI by file name; 55% of Comminuted boxes are in MRI-named images.
-* Training platform: Kaggle (repo cloned there); local machine for analysis and code.
+* Training platform: Kaggle (repo cloned there); local machine for analysis and code. Ultralytics pinned 8.4.220.
+* Kaggle inputs: HBFMID `/kaggle/input/datasets/nithoukhan2/hbfmid/...`; FracAtlas `/kaggle/input/datasets/nithoukhan/fracatlasfigshare`.
 * No access to clinicians/radiologists: every clinical choice must be justified from literature and tested with data.

@@ -5,7 +5,10 @@
 | 2026-11-28 | Use the publisher split (1,347/128/64) unchanged; no re-splitting | Adopted (carried over from your earlier plan) | Comparability with all HBFMID papers |
 | 2026-11-28 | Work only with the official authors' split; no split-similarity analysis in the project | Adopted (your decision) | Same protocol as the authors and all published HBFMID papers |
 | 2026-11-28 | Add FracAtlas as external, test-only, class-agnostic generalization evaluation | Adopted (your decision) | Shows generalization beyond HBFMID |
-| 2026-11-28 | Main idea: I1 Morphology-Factorized head (MF-YOLO) | Proposed, awaiting your choice | `notes/04_CANDIDATE_IDEAS.md` |
+| 2026-11-28 | Main idea: I1 Morphology-Factorized head (MF-YOLO) | **Locked** (your go-ahead, 09:10) | `notes/04`–`06`, `docs/EXECUTION_PLAN.md` |
+| 2026-11-28 | Work in parallel: baselines (B1, B2, B3) run on Kaggle while novelty lock and MF implementation proceed | Adopted (your instruction) | Efficiency; baselines do not depend on MF code |
+| 2026-11-28 | FracAtlas on Kaggle at `/kaggle/input/datasets/nithoukhan/fracatlasfigshare` | Recorded | Your message |
+| 2026-11-28 | Ultralytics pinned to 8.4.220 for all runs | Adopted | Latest release on 2026-11-28; tested locally (smoke run) |
 | 2026-11-28 | Treat HBFMID as mixed-modality (not paired); no "fusion" claims | Adopted | No modality labels or patient pairing in the release |
 | 2026-11-28 | No clinicians/radiologists available: justify the morphology grouping from published standards (AO/OTA 2018, AO PCCF 2006) and test it with a random-grouping control and Linear sensitivity runs | Adopted (your constraint) | Your instruction |
 | 2026-11-28 | Training on Kaggle (clone repo, Save Version); local machine for analysis/code; push approved | Adopted | Your instructions |
