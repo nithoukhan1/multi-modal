@@ -41,7 +41,21 @@ The output is still the standard 10 classes, so the results are directly compara
 
 \* "no" means "not labelled as displaced" (the dataset's plain Transverse/Oblique label), not a clinical guarantee of non-displacement.
 "—" means the attribute is undefined for that class and is **not supervised** (masked).
-Grouping follows AO/OTA diaphyseal morphology (simple = spiral/oblique/transverse; multifragmentary = segmental/comminuted). Greenstick and Linear are grouped as "incomplete" (Greenstick is the classic incomplete paediatric fracture; Linear is a fissure-type line). This table is label-derived; a clinician check would strengthen the paper.
+**How the grouping is justified without clinical experts.** The project has no access to radiologists, so the mapping rests on published classification standards plus two built-in experimental checks:
+
+| Group | Source in the literature | Classes |
+|---|---|---|
+| Simple | AO/OTA classification, diaphyseal type A "simple" = spiral, oblique, transverse (Meinberg et al., *J Orthop Trauma* 2018;32 Suppl 1:S1–S170, doi:10.1097/BOT.0000000000001063; Müller AO classification) | Transverse, Transverse Displaced, Oblique, Oblique Displaced, Spiral |
+| Multifragmentary | AO/OTA diaphyseal type C "complex/multifragmentary" = segmental and irregular (comminuted) patterns (same sources) | Comminuted, Segmental |
+| Incomplete | AO Pediatric Comprehensive Classification (PCCF): greenstick (D/2) is a separate pattern from complete transverse (D/4) and complete oblique/spiral (D/5) fractures (Slongo et al., *J Pediatr Orthop* 2006;26(1):43–49, doi:10.1097/01.bpo.0000187989.64021.ml) | Greenstick, Linear |
+| Displacement modifier | The base paper itself defines displaced vs non-displaced as a separate property of a fracture (Parvin & Rahman 2024, Sec. 1, Fig. 1) | applies to Transverse and Oblique only |
+
+Least certain placement: **Linear** (the base paper defines it as a fracture line along the bone's long axis, a fissure-type line that is not an AO diaphyseal type). Its group is therefore tested, not assumed:
+
+1. **Sensitivity analysis (S1):** re-run the full model with Linear as its own fourth group, and (S2) with Linear inside "simple". If results are stable, the choice does not drive the conclusions.
+2. **Random-grouping control (R1):** the same tree shape with classes shuffled across groups. If the AO-based grouping beats random grouping, the structure is shown to help using data, without needing an expert's opinion.
+
+All attributes are derived from the dataset's own class names; no new labels are created and no clinical diagnosis is claimed.
 
 ## Part 3 — Framework (architecture)
 
@@ -152,6 +166,7 @@ Pinned stack (to confirm in preflight): Ultralytics 8.3.x/8.4.x, PyTorch on Kagg
 | A3 | M1 without displacement factor (4 separate T/TD/O/OD patterns) | Value of shared displacement |
 | A4 | M1 without logit adjustment (τ = 0) | Value of long-tail correction |
 | A5 | M1 without auxiliary losses (λ_a = 0) | Is the factorization alone enough? |
+| S1, S2 | M1 with Linear as its own group / inside "simple" | Sensitivity of the least certain mapping |
 | **R1** | **M1 with random grouping** (same tree shape, classes shuffled across groups) | **Key control: does the clinical structure matter, or any sharing?** |
 | G1 | M1 on YOLOv8n and YOLO11s | Detector-agnostic |
 | X1 | B2, L3, H1, M1 on FracAtlas | External generalization |
@@ -160,7 +175,7 @@ Analyses: confusion matrices (flat vs MF), within-pair confusions, MRI-named vs 
 
 ### 6.3 Compute budget (estimate, to be measured in the first run)
 
-About 16 configurations × 3 seeds ≈ 45–50 runs. A YOLO11n run of 200 epochs on 1,347 images is roughly 1–1.5 GPU-hours on a T4, so ≈ 50–70 GPU-hours, i.e. about 2–3 weeks of Kaggle's weekly GPU quota. Ablations A1–A5 can drop to 2 seeds if needed.
+About 18 configurations × 3 seeds ≈ 45–50 runs. A YOLO11n run of 200 epochs on 1,347 images is roughly 1–1.5 GPU-hours on a T4, so ≈ 50–70 GPU-hours, i.e. about 2–3 weeks of Kaggle's weekly GPU quota. Ablations A1–A5 can drop to 2 seeds if needed.
 
 ### 6.4 Success criteria (to freeze before running)
 
@@ -188,7 +203,7 @@ What a reviewer will attack, and our answer:
 | Likely criticism | Our answer |
 |---|---|
 | "Hierarchical classification is old (e.g. YOLO9000's WordTree, hierarchical softmax)." | Cite it. Our contribution is a *factor product* (group × pattern × cross-cutting displacement, plus a fracture-ness root) defined by clinical morphology, combined with long-tail correction and exact compatibility with modern task-aligned YOLO training. We show via R1 that the clinical structure, not generic hierarchy, gives the gain. |
-| "Attributes come from class names, not clinicians." | State it; provide the mapping table; ideally get one clinician to confirm it. |
+| "Attributes come from class names, not clinicians." | The grouping is taken from published standards (AO/OTA 2018 compendium; AO paediatric PCCF) and cited; the random-grouping control R1 and the Linear sensitivity runs S1/S2 test it with data. We claim no clinical diagnosis. |
 | "Validation/test have very few rare boxes (Linear 1/0, Segmental 3/0)." | Report group-level AP and within-pair accuracy (well supported: T/TD 79 val boxes, O/OD 37), 3 seeds and bootstrap CIs; do not claim per-class gains for absent classes. |
 | "Gain is small." | Pre-register criteria; report all runs; the FracAtlas result and the ablations carry the paper even if mAP50 gains are modest. |
 | "Only one subtype dataset." | FracAtlas shows generalization of the fracture-ness factor; acknowledge that no public dataset has the same subtype labels. |

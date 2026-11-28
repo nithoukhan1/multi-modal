@@ -33,3 +33,4 @@ Status key: ✅ done · 🟡 in progress / awaiting review · ⬜ not started ·
 * Test has 0 Linear and 0 Segmental boxes.
 * No modality labels; 202 images are MRI by file name; 55% of Comminuted boxes are in MRI-named images.
 * Training platform: Kaggle (repo cloned there); local machine for analysis and code.
+* No access to clinicians/radiologists: every clinical choice must be justified from literature and tested with data.

@@ -8,6 +8,7 @@ Newest first. One entry per working session.
 * FracAtlas approved as the external generalization set.
 * Repo pushed to GitHub (push approved).
 * Wrote the detailed I1 design and Q2–Q4 assessment: `notes/05_I1_DETAILED_DESIGN.md`.
+* No clinicians available: replaced "clinician check" with literature justification (AO/OTA 2018, AO PCCF) + random-grouping control + Linear sensitivity runs in `notes/05`.
 * Waiting: final idea choice (I1 recommended).
 
 ## 2026-11-28 — Phase 1 (data, base article, literature, ideas)
@@ -27,5 +28,5 @@ Newest first. One entry per working session.
 * No training.
 
 **Next**
-* Your decision on the main idea and the morphology mapping.
+* Your decision on the main idea.
 * Then Phase 2: full-text novelty matrix for the chosen idea.

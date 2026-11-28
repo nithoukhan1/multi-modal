@@ -55,7 +55,7 @@ Training: standard BCE on the composed scores (keeps the task-aligned assigner u
 
 **Experiment matrix (minimum):** YOLO11n flat (baseline) · + class-weighted / focal BCE · + EQLv2-style re-balancing · flat + auxiliary group head (hierarchy control) · **MF head** · MF w/o fracture-ness · MF w/o displacement sharing · MF with random grouping (tests that the clinical grouping matters). Repeat on YOLO11s or YOLOv8n to show it is detector-agnostic. ≈ 10 configs × 3 seeds ≈ 30–45 GPU-h, i.e. 1.5–2 Kaggle weeks.
 
-**Risks:** displacement and groups are derived from class names, not from new clinician annotations (state it; ask a radiologist to confirm the mapping table if possible). Gains on a tiny test set may be noisy → rely on validation + seeds + external test. Parameter/FLOP overhead is negligible (a few 1×1 conv channels), which is a selling point but makes "lightweight architecture" claims irrelevant.
+**Risks:** displacement and groups are derived from class names and justified by published standards (AO/OTA 2018, AO paediatric PCCF); no clinician is available, so a random-grouping control and a sensitivity analysis on the uncertain Linear placement test the mapping with data. Gains on a tiny test set may be noisy → rely on validation + seeds + external test. Parameter/FLOP overhead is negligible (a few 1×1 conv channels), which is a selling point but makes "lightweight architecture" claims irrelevant.
 
 **Relation to your CM-FracNet concept:** this is a generalisation of it. CM-FracNet factorized only two pairs (Oblique, Transverse ± displaced; 4 of 10 classes). MF adds the AO-style group level (helps Segmental, Linear, Greenstick), a shared fracture-ness root (enables the external test), and long-tail prior correction.
 
@@ -133,6 +133,6 @@ Step-by-step reasons:
 
 1. Pick the main idea: **I1 (recommended)**, I4, I5, or another.
 2. FracAtlas as the external generalization set: approved 2026-11-28.
-3. Confirm the morphology mapping table above is acceptable as "label-derived" (or whether a clinician can check it).
+3. Mapping is justified from literature + random-grouping control (no clinicians available, 2026-11-28).
 
 Once you decide, Phase 2 = framework: exact head equations, tensor shapes, loss, assignment interaction, experiment matrix, and Kaggle protocol.
