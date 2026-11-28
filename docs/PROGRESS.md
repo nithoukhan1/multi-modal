@@ -7,6 +7,7 @@ Newest first. One entry per working session.
 * Official publisher split used as-is; split-similarity analysis removed from the repo.
 * FracAtlas approved as the external generalization set.
 * Repo pushed to GitHub (push approved).
+* Wrote the detailed I1 design and Q2–Q4 assessment: `notes/05_I1_DETAILED_DESIGN.md`.
 * Waiting: final idea choice (I1 recommended).
 
 ## 2026-11-28 — Phase 1 (data, base article, literature, ideas)
