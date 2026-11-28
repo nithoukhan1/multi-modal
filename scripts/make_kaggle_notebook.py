@@ -17,7 +17,7 @@ md("""
 
 **Before running**
 1. *Add Input*: dataset `nithoukhan2/hbfmid` and dataset `nithoukhan/fracatlasfigshare`.
-2. *Settings → Accelerator*: **GPU T4 x1** (or P100). *Internet*: **ON**.
+2. *Settings → Accelerator*: **GPU T4 x1** (avoid P100: Kaggle's current PyTorch build targets CUDA 13, which no longer supports it). *Internet*: **ON**.
 3. Edit only cell 1 (`CONFIG`, `SEED`).
 4. **Save Version → Save & Run All (Commit)**.
 5. When it finishes, download `<RUN_ID>_report.zip` from the Output tab and send it back.

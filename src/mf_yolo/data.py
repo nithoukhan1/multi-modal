@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import glob
 import json
+import os
 from pathlib import Path
 
 from . import CLASS_NAMES
@@ -17,21 +18,57 @@ EXPECTED = {"train": 1347, "valid": 128, "test": 64}
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp"}
 
 
-def find_hbfmid(root: str | None = None) -> Path:
-    """Return the 'Bone Fractures Detection' folder (must contain train/valid/test)."""
-    cands = [root] if root else [KAGGLE_HBFMID]
-    cands += glob.glob("/kaggle/input/**/Bone Fractures Detection", recursive=True)
+def _is_hbfmid(p: Path) -> bool:
+    return all((p / s / "images").is_dir() and (p / s / "labels").is_dir() for s in EXPECTED)
+
+
+def list_tree(base: str = "/kaggle/input", depth: int = 4, max_lines: int = 80) -> str:
+    """Folder listing (folders only) to help diagnose a missing dataset."""
+    lines, base_p = [], Path(base)
+    if not base_p.exists():
+        return f"{base} does not exist"
+    for dirpath, dirnames, _ in os.walk(base_p):
+        rel = Path(dirpath).relative_to(base_p)
+        if len(rel.parts) >= depth:
+            dirnames[:] = []
+        lines.append("  " * len(rel.parts) + (rel.name or str(base_p)) + "/")
+        dirnames[:] = sorted(d for d in dirnames if d not in {"images", "labels"})
+        if len(lines) >= max_lines:
+            lines.append("  ...")
+            break
+    return "\n".join(lines)
+
+
+def find_hbfmid(root: str | None = None, search_base: str = "/kaggle/input") -> Path:
+    """Return the HBFMID detection folder (contains train/valid/test with images/ and labels/).
+
+    Tries the given root, then the expected Kaggle path, then any folder under /kaggle/input with that layout.
+    """
+    cands = [c for c in (root, KAGGLE_HBFMID) if c]
     for c in cands:
-        if c and all((Path(c) / s / "images").is_dir() for s in EXPECTED):
+        if _is_hbfmid(Path(c)):
             return Path(c)
-    raise FileNotFoundError(f"HBFMID 'Bone Fractures Detection' folder not found. Tried: {cands}")
+    if Path(search_base).exists():
+        for dirpath, dirnames, _ in os.walk(search_base):
+            p = Path(dirpath)
+            if _is_hbfmid(p):
+                return p
+            if len(p.relative_to(search_base).parts) > 6:
+                dirnames[:] = []
+    raise FileNotFoundError(
+        "HBFMID detection folder (train/valid/test with images/ and labels/) not found.\n"
+        "Fix: in the Kaggle editor, 'Add Input' -> search 'hbfmid' -> add dataset nithoukhan2/hbfmid, then rerun.\n"
+        f"Tried: {cands} and every folder under {search_base}.\nWhat is mounted now:\n{list_tree(search_base)}")
 
 
 def find_fracatlas(root: str | None = None) -> Path | None:
     """Return the FracAtlas folder that contains dataset.csv, or None."""
-    base = root or KAGGLE_FRACATLAS
-    hits = sorted(glob.glob(str(Path(base) / "**" / "dataset.csv"), recursive=True))
-    return Path(hits[0]).parent if hits else None
+    for base in [b for b in (root, KAGGLE_FRACATLAS, "/kaggle/input") if b]:
+        hits = sorted(glob.glob(str(Path(base) / "**" / "dataset.csv"), recursive=True))
+        hits = [h for h in hits if (Path(h).parent / "images" / "Fractured").is_dir()]
+        if hits:
+            return Path(hits[0]).parent
+    return None
 
 
 def count_split(root: Path) -> dict:
