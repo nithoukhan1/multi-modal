@@ -1,5 +1,6 @@
 # 05 — Idea I1 in Detail: MF-YOLO (Morphology-Factorized Detection Head)
 
+**Slow, worked-example version:** `06_I1_WALKTHROUGH.md`
 **Date:** 2026-11-28 · **Status:** PROPOSED design for discussion (not yet locked; Phase 2 novelty full-text check still pending)
 **Working title:** *MF-YOLO: A Clinically Structured, Morphology-Factorized Detection Head for Long-Tailed Bone Fracture Subtype Detection in Mixed-Modality Images*
 

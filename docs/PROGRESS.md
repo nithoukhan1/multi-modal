@@ -9,6 +9,7 @@ Newest first. One entry per working session.
 * Repo pushed to GitHub (push approved).
 * Wrote the detailed I1 design and Q2–Q4 assessment: `notes/05_I1_DETAILED_DESIGN.md`.
 * No clinicians available: replaced "clinician check" with literature justification (AO/OTA 2018, AO PCCF) + random-grouping control + Linear sensitivity runs in `notes/05`.
+* Wrote the step-by-step I1 walkthrough with worked numbers, shapes, code sketches, Kaggle flow and run order: `notes/06_I1_WALKTHROUGH.md`.
 * Waiting: final idea choice (I1 recommended).
 
 ## 2026-11-28 — Phase 1 (data, base article, literature, ideas)
