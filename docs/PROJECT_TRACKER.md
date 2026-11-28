@@ -5,16 +5,19 @@
 
 Status key: ✅ done · 🟡 in progress / awaiting review · ⬜ not started · ⛔ blocked
 
-| # | Phase | Status | Main deliverable | Gate to pass |
-|---|---|---|---|---|
-| 1 | Data understanding, base article, literature, candidate ideas | 🟡 awaiting review | `notes/01`–`04`, `literature/03` | You choose the main idea |
-| 2 | Idea lock + focused novelty check (full text of closest works) | ⬜ | `notes/05_NOVELTY_MATRIX.md` | No equivalent method found |
-| 3 | Framework design (equations, architecture, loss, experiment matrix, metrics) | ⬜ | `notes/06_FRAMEWORK.md`, diagram | You approve the design |
-| 4 | Implementation + unit tests (local CPU checks) | ⬜ | `src/`, `tests/` | Forward/backward, loss and export tests pass |
-| 5 | Kaggle preflight + baselines (YOLO11n/s, YOLOv8n) | ⬜ | `notebooks/`, `experiments/` | Baselines reproduce published range (~90% mAP50) |
-| 6 | Main experiments, ablations, seeds, external FracAtlas test | ⬜ | Results tables, figures | Predeclared criteria met on validation; test run once |
-| 7 | Manuscript writing | ⬜ | `manuscript/` | Complete draft |
-| 8 | Journal selection (verified JCR quartile) + submission | ⬜ | Submission package | Submitted |
+Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awaiting approval).
+
+| # | Phase | Status | Main deliverable | Gate | Est. week |
+|---|---|---|---|---|---|
+| 1 | Data, base article, literature, candidate ideas | ✅ | `notes/01`–`06`, `literature/03` | Idea chosen | done |
+| 2 | Novelty lock (full text of closest works) | ⬜ awaiting plan approval | `literature/NOVELTY_MATRIX.md` | G2 no equivalent method | 1 |
+| 3 | Protocol freeze (settings, metrics, success criteria, registry) | ⬜ | `experiments/PROTOCOL.md`, `REGISTRY.csv` | G3 you approve | 1 |
+| 4 | Implementation + unit tests | ⬜ | `src/mf_yolo/`, `tests/`, `configs/`, notebook | G4 tests + smoke pass | 1–2 |
+| 5 | Kaggle S0–S2 (preflight, baseline, first MF signal) | ⬜ | first results | G5 go / no-go | 2 |
+| 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
+| 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
+| 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
+| 9 | Journal selection (verified JCR) + submission | ⬜ | submission package | submitted | 9–10 |
 
 ## Phase 1 sub-tasks
 
@@ -24,7 +27,7 @@ Status key: ✅ done · 🟡 in progress / awaiting review · ⬜ not started ·
 | 1.2 Dataset analysis and data report | ✅ | `notes/01_DATA_REPORT.md`, `reports/data_audit/` |
 | 1.3 Base article summary and critique | ✅ | `notes/02_BASE_ARTICLE_SUMMARY.md` |
 | 1.4 Literature table and gaps | ✅ | `literature/03_LITERATURE_REVIEW_AND_GAPS.md` |
-| 1.5 Candidate ideas + recommendation | 🟡 awaiting your choice | `notes/04_CANDIDATE_IDEAS.md` |
+| 1.5 Candidate ideas + recommendation | ✅ I1 recommended; detailed in `05`, `06` | `notes/04`–`06` |
 
 ## Fixed facts (do not re-derive)
 
