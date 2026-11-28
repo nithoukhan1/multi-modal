@@ -1,0 +1,1474 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-11-27",
+  "scope": "Working inventory of published papers explicitly reporting HBFMID use, including composite datasets and symposium abstract; one composite paper has only expected outcomes verified. Not exhaustive systematic review.",
+  "dataset": {
+    "name": "Human Bone Fractures Multi-modal Image Dataset (HBFMID)",
+    "doi": "10.17632/xwfs6xbk47.1",
+    "url": "https://data.mendeley.com/datasets/xwfs6xbk47/1",
+    "published": "2024-12-02",
+    "creator": "Shahnaj Parvin",
+    "license": "CC BY 4.0",
+    "raw_images": 641,
+    "raw_xray": 510,
+    "raw_mri": 131,
+    "released_images": 1539,
+    "publisher_split": {
+      "train": 1347,
+      "val": 128,
+      "test": 64
+    }
+  },
+  "counts": {
+    "publication_records": 15,
+    "publication_types": {
+      "journal_article": 9,
+      "conference_paper": 5,
+      "symposium_abstract": 1
+    },
+    "existing_user_csv": 5,
+    "new_records": 10,
+    "watchlist_not_counted": 5
+  },
+  "interpretation": {
+    "null": "Not verified or unavailable, not zero",
+    "metrics": "Reported values, not independently replicated. Classification, composite, external-subset and detection scores must not be ranked together.",
+    "novelty": "Summarized author contribution, not independent novelty determination.",
+    "patient_grouping_verified": "No paper independently authenticated at patient level in this review. False means not verified, not disproven.",
+    "coverage": "Five original abstracts from user CSV preserved verbatim; other abstracts paraphrased. Full text access varies, paywalls/cache failures. No authenticated subscription database export. No journal quartile claims."
+  },
+  "search_method": {
+    "terms": [
+      "HBFMID",
+      "Human Bone Fractures Multi-modal Image Dataset",
+      "10.17632/xwfs6xbk47.1",
+      "individual titles",
+      "author and related-paper searches"
+    ],
+    "sources": [
+      "Publisher pages, IEEE proceedings, PubMed/PMC, institutional records, publicly available texts, user CSV and original PDF"
+    ],
+    "eligibility": "Explicit data use or claimed use; reviews and catalogue-only records kept separately."
+  },
+  "articles": [
+    {
+      "id": "H01",
+      "bibliography": {
+        "title": "A real-time human bone fracture detection and classification from multi-modal images using deep learning technique",
+        "authors": [
+          "Parvin, Shahnaj",
+          "Rahman, Abdur"
+        ],
+        "year": 2024,
+        "publication_date": "2024-10",
+        "venue": "Applied Intelligence",
+        "publication_type": "journal_article",
+        "doi": "10.1007/s10489-024-05588-7",
+        "url": "https://doi.org/10.1007/s10489-024-05588-7",
+        "volume": "54",
+        "issue": "19",
+        "pages_or_article_number": "9269-9285",
+        "publisher": null,
+        "issn": "0924-669X, 1573-7497",
+        "isbn": null,
+        "language": "en",
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null,
+        "existing_zotero_item_key": "U4D2MZPQ"
+      },
+      "already_in_user_csv": true,
+      "evidence_level": "full_text_reviewed",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": "Human bone is an essential structure that allows the body to move. It is a common observation in contemporary society that bone fractures occur frequently. The doctors use X-rays, Computed Tomography scans, and Magnetic Resonance Imaging to determine the location of the broken bone. The previous method of evaluating broken bones in person was inefﬁcient, often leading to errors. However, introducing new, advanced evaluation techniques has obliterated these issues. Consequently, it is essential to develop an automated system for identifying fractured bones. This research uses a new deep-learning model named \"You Only Look Once (version 8)\" to distinguish between healthy and broken bones from multi-modal images. We utilized a customized dataset named \"Human Bone Fractures Multi-modal Image Dataset\", which includes 641 images representing ten different classes of bone fractures. The small data set leads to an over-ﬁtting of the model. To increase the amount of data, we utilized a data augmentation technique. Three experiments were conducted to assess the effectiveness of the model. The ﬁndings of the experiments show that the proposed study effectively identiﬁes and classiﬁes different types of fractures in this area. Our system attained 95% precision, 93% recall, and 92% of mean average precision. The outcomes demonstrated that the method achieves cutting-edge performance.",
+        "summary": "A YOLOv8 system is evaluated on a newly collected mixed-modality fracture dataset, with augmentation and comparisons across training lengths.",
+        "note": "Original text retained from supplied CSV; summary is paraphrased."
+      },
+      "problem_statement": "Manual diagnosis is slow and error-prone; scarce labelled data can cause overfitting.",
+      "methodology": "YOLOv8, image resizing and augmentation, AdamW, 50/100/200-epoch comparisons; Faster R-CNN, YOLOv5, YOLOX and YOLOv7 comparisons.",
+      "claimed_contribution_or_novelty": "Introduces HBFMID and a real-time mixed X-ray/MRI detection benchmark.",
+      "experimental_protocol": {
+        "task": "10-class bounding-box detection",
+        "training_images": 1347,
+        "validation_images": 128,
+        "test_images": 64,
+        "split": "449/128/64 before training augmentation; 1347/128/64 released",
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": "Publisher reports split before training augmentation",
+        "training_settings": {
+          "imgsz": 640,
+          "batch": 16,
+          "optimizer": "AdamW",
+          "lr0": 0.000667,
+          "weight_decay": 0.0005,
+          "momentum": 0.9,
+          "lrf": 0.1,
+          "epochs": [
+            50,
+            100,
+            200
+          ]
+        },
+        "raw_images": 641,
+        "raw_xray": 510,
+        "raw_mri": 131
+      },
+      "reported_results": [
+        {
+          "model": "YOLOv8",
+          "evaluation_scope": "Table 4, 50 epochs",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 89,
+          "recall": 84,
+          "mAP50": 89,
+          "mAP50_95": 46
+        },
+        {
+          "model": "YOLOv8",
+          "evaluation_scope": "Table 4, 100 epochs",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 92,
+          "recall": 90,
+          "mAP50": 90,
+          "mAP50_95": 49
+        },
+        {
+          "model": "YOLOv8",
+          "evaluation_scope": "Table 4, 200 epochs; Table 5 validation",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 95,
+          "recall": 93,
+          "mAP50": 92,
+          "mAP50_95": 48
+        },
+        {
+          "model": "YOLOv8",
+          "evaluation_scope": "Table 6 comparison",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 95.3,
+          "recall": 92.8,
+          "mAP_as_labelled": 91.6,
+          "GFLOPs": 78.7,
+          "model_size_MB": 49.7
+        },
+        {
+          "model": "Faster R-CNN",
+          "evaluation_scope": "Table 6 comparison",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 86.8,
+          "recall": 77.6,
+          "mAP_as_labelled": 80.8,
+          "GFLOPs": 207.07,
+          "model_size_MB": 134.5
+        },
+        {
+          "model": "YOLOv5",
+          "evaluation_scope": "Table 6 comparison",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 90.4,
+          "recall": 85.9,
+          "mAP_as_labelled": 88.9,
+          "GFLOPs": 49,
+          "model_size_MB": 41.1
+        },
+        {
+          "model": "YOLOX",
+          "evaluation_scope": "Table 6 comparison",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 91.5,
+          "recall": 87.4,
+          "mAP_as_labelled": 90.2,
+          "GFLOPs": 26.8,
+          "model_size_MB": 70.21
+        },
+        {
+          "model": "YOLOv7",
+          "evaluation_scope": "Table 6 comparison",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 92.8,
+          "recall": 88.3,
+          "mAP_as_labelled": 90.7,
+          "GFLOPs": 104.7,
+          "model_size_MB": 72.1
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Patient/source identifiers and independent source-level split not authenticated. Table 4 maximum mAP50-95 is at 100 epochs, not 200. Table 5 is explicitly validation, not independent test.",
+      "relevance_to_our_project": "Original benchmark and protocol anchor.",
+      "source_evidence": [
+        {
+          "local_file": "Parvin and Rahman - 2024 - A real-time human bone fracture detection and classification from multi-modal images using deep lear.pdf",
+          "scope": "Sections 5–6, Tables 4–7, pp. 9278–9283"
+        },
+        {
+          "url": "https://data.mendeley.com/datasets/xwfs6xbk47/1",
+          "scope": "dataset release"
+        }
+      ],
+      "class_results": [
+        {
+          "class": "Comminuted",
+          "precision": 81,
+          "recall": 88,
+          "mAP50": 82,
+          "mAP50_95": 39
+        },
+        {
+          "class": "Greenstick",
+          "precision": 85,
+          "recall": 73,
+          "mAP50": 68,
+          "mAP50_95": 31
+        },
+        {
+          "class": "Healthy",
+          "precision": 100,
+          "recall": 100,
+          "mAP50": 99,
+          "mAP50_95": 70
+        },
+        {
+          "class": "Linear",
+          "precision": 100,
+          "recall": 100,
+          "mAP50": 99,
+          "mAP50_95": 39
+        },
+        {
+          "class": "Oblique Displaced",
+          "precision": 97,
+          "recall": 95,
+          "mAP50": 96,
+          "mAP50_95": 40
+        },
+        {
+          "class": "Oblique",
+          "precision": 100,
+          "recall": 89,
+          "mAP50": 89,
+          "mAP50_95": 48
+        },
+        {
+          "class": "Segmental",
+          "precision": 100,
+          "recall": 100,
+          "mAP50": 99,
+          "mAP50_95": 83
+        },
+        {
+          "class": "Spiral",
+          "precision": 100,
+          "recall": 100,
+          "mAP50": 99,
+          "mAP50_95": 47
+        },
+        {
+          "class": "Transverse Displaced",
+          "precision": 90,
+          "recall": 88,
+          "mAP50": 86,
+          "mAP50_95": 33
+        },
+        {
+          "class": "Transverse",
+          "precision": 100,
+          "recall": 95,
+          "mAP50": 98,
+          "mAP50_95": 48
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "bibliography": {
+        "title": "Hierarchical Bone Fracture Detection and Classification Using YOLOv9 with Grad-CAM++ Visualization",
+        "authors": [
+          "V, Nivethitha",
+          "Sriram, Suthir",
+          "Praadeep, G Kesava",
+          "Prarthana, S"
+        ],
+        "year": 2025,
+        "publication_date": "2025-04",
+        "venue": "2025 International Conference on Data Science and Business Systems (ICDSBS)",
+        "publication_type": "conference_paper",
+        "doi": "10.1109/ICDSBS63635.2025.11031726",
+        "url": "https://ieeexplore.ieee.org/document/11031726/",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": "1-6",
+        "publisher": "IEEE",
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null,
+        "existing_zotero_item_key": "TYGMX7M7"
+      },
+      "already_in_user_csv": true,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": "This paper describes the Bone Fracture Detection System using the YOLOv9 model. It accurately classifies and detects fractures in different bones, including the femur, humerus, radius, ulna, tibia, fibula, elbow, fingers, forearm, shoulder, and wrist. A hierarchical approach was designed so that the class of bone, anatomy, fracture detection, and classification would come in sequence. The system was trained and validated on the Human Bone Fractures Multi-modal Image Dataset (HBFMID) supplemented with additional X-ray images for better representation of bone type and fracture pattern. Advanced preprocessing, including image augmentation and normalization, improved generalization. This YOLOv9 architecture is optimized for advanced feature extraction and localization. The system is tested using performance metrics such as the mean Average Precision (mAP) and Intersection over Union (IoU). Classification of bone type was set at 96.50% mAP@0.5 and fracture detection as 93.50% mAP@0.5. These results indicate how the system changes diagnostics by facilitating fast, reliable, and automatic fracture detection. This helps eliminate some errors and accelerates treatment planning, pointing out the need for artificial intelligence in healthcare.",
+        "summary": "YOLOv9 uses a staged bone/anatomy/fracture workflow on HBFMID augmented with additional radiographs.",
+        "note": "Original text retained from supplied CSV; summary is paraphrased."
+      },
+      "problem_statement": "Need accurate localization across multiple bones and fracture patterns.",
+      "methodology": "Hierarchical YOLOv9, normalization, augmentation, Grad-CAM++ visualization.",
+      "claimed_contribution_or_novelty": "Anatomy-aware sequential detection/classification with interpretability.",
+      "experimental_protocol": {
+        "task": "hierarchical object detection",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "additional_data": "Additional X-ray images; counts not confirmed"
+      },
+      "reported_results": [
+        {
+          "model": "YOLOv9",
+          "evaluation_scope": "bone type classification",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50": 96.5
+        },
+        {
+          "model": "YOLOv9",
+          "evaluation_scope": "fracture detection",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50": 93.5
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Extra radiographs and unknown partition protocol prevent direct comparison. Hierarchy differs from our planned shared fracture localization/subtype pipeline.",
+      "relevance_to_our_project": "Critical competing hierarchical method.",
+      "source_evidence": [
+        {
+          "url": "https://ieeexplore.ieee.org/document/11031726/",
+          "scope": "abstract_and_metadata"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "bibliography": {
+        "title": "Real-Time Human Bone Fracture Detection Using YOLO Models",
+        "authors": [
+          "Ari, Davut",
+          "Burukanli, Mehmet"
+        ],
+        "year": 2025,
+        "publication_date": "2025-05",
+        "venue": "ASES IX International Scientific Research Congress",
+        "publication_type": "conference_paper",
+        "doi": null,
+        "url": "https://www.researchgate.net/publication/392207985_REAL-TIME_HUMAN_BONE_FRACTURE_DETECTION_USING_YOLO_MODELS",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": "172–182 (observed text; final page not confirmed)",
+        "publisher": null,
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": [
+          "0000-0001-6439-7957",
+          "0000-0003-4459-0455"
+        ],
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "full_text_reviewed",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "Four pretrained YOLO generations are compared on the released HBFMID partitions. YOLOv3-tiny leads on mAP50; YOLOv9 leads on stricter AP.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Efficient automatic localization to support radiologists.",
+      "methodology": "Comparative fine-tuning of yolov3-tinyu, yolov5n6u, yolov9t and yolov10n.",
+      "claimed_contribution_or_novelty": "Empirical cross-generation benchmark; no new architecture established.",
+      "experimental_protocol": {
+        "task": "bounding-box detection",
+        "training_images": 1347,
+        "validation_images": 128,
+        "test_images": 64,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null
+      },
+      "reported_results": [
+        {
+          "model": "YOLOv3-tiny",
+          "evaluation_scope": "Table 3, HBFMID",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 95.9,
+          "recall": 88.3,
+          "mAP50": 92.3,
+          "mAP50_95": 48.3,
+          "parameters": 12137268,
+          "GFLOPs": 19.1
+        },
+        {
+          "model": "YOLOv5",
+          "evaluation_scope": "Table 3, HBFMID",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 92.5,
+          "recall": 85.6,
+          "mAP50": 90.2,
+          "mAP50_95": 49.2,
+          "parameters": 4136216,
+          "GFLOPs": 7.3
+        },
+        {
+          "model": "YOLOv9",
+          "evaluation_scope": "Table 3, HBFMID",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 93.7,
+          "recall": 85.6,
+          "mAP50": 91.3,
+          "mAP50_95": 51.1,
+          "parameters": 2007358,
+          "GFLOPs": 7.9
+        },
+        {
+          "model": "YOLOv10",
+          "evaluation_scope": "Table 3, HBFMID",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 91.3,
+          "recall": 78.2,
+          "mAP50": 90.4,
+          "mAP50_95": 50.1,
+          "parameters": 2710940,
+          "GFLOPs": 8.4
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Exact evaluation partition for Table 3 and grouping provenance require confirmation.",
+      "relevance_to_our_project": "Conventional detector baselines.",
+      "source_evidence": [
+        {
+          "url": "https://bevis.beu.edu.tr/yayinlar/9585856/bildiri",
+          "scope": "institutional record"
+        },
+        {
+          "url": "https://www.researchgate.net/publication/392207985_REAL-TIME_HUMAN_BONE_FRACTURE_DETECTION_USING_YOLO_MODELS",
+          "scope": "conference text, Tables 1–4"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "bibliography": {
+        "title": "Comparative Analysis of YOLOv11 with Previous YOLO in the Detection of Human Bone Fractures",
+        "authors": [
+          "Aldi, Febri",
+          "Nozomi, Irohito",
+          "Hafizh, M.",
+          "Novita, Triana"
+        ],
+        "year": 2025,
+        "publication_date": "2025-07-04",
+        "venue": "Journal of Computer Networks, Architecture and High Performance Computing",
+        "publication_type": "journal_article",
+        "doi": "10.47709/cnahpc.v7i3.6051",
+        "url": "https://doi.org/10.47709/cnahpc.v7i3.6051",
+        "volume": "7",
+        "issue": "3",
+        "pages_or_article_number": "777-790",
+        "publisher": null,
+        "issn": "2655-9102",
+        "isbn": null,
+        "language": "en",
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null,
+        "existing_zotero_item_key": "MNFDLIGK"
+      },
+      "already_in_user_csv": true,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": "Accurate and rapid detection of bone fractures is an important challenge in the medical world, particularly in the field of radiology. This study aims to analyze and compare the performance of the YOLOv11 model with several previous versions of YOLO, namely YOLOv5, YOLOv8, and YOLOv10 in the task of detecting human bone fractures on X-ray and MRI images. The dataset used is the Human Bone Fractures Multi-modal Image Dataset (HBFMID) which consists of 641 raw images (510 X-rays and 131 MRIs). The four models were trained using the HBFMID dataset that had gone through a manual augmentation and annotation process, then tested using evaluation metrics such as precision, recall, mAP50, and mAP50-95. The training results showed that YOLOv11 has the most stable and consistent loss curve, with a fast convergence process. In terms of evaluation, YOLOv11 recorded a precision of 99.87%, a recall of 100%, a 99.49% mAP50, and an 84.13% increase in the number of mAP-95s, which generally outperformed other models. In addition, the visual prediction results show that YOLOv11 can detect fracture areas with the right bounding box and a balanced confidence score, without showing symptoms of overconfidence or inconsistency. When compared to approaches from previous studies, YOLOv11 also showed a significant improvement in detection accuracy. Thus, YOLOv11 is rated as the most optimal and reliable model in deep learning-based automatic bone fracture detection. This model has great potential to be applied in medical diagnosis support systems to improve the efficiency and accuracy of digital fracture identification.",
+        "summary": "Compares four YOLO generations on annotated and augmented HBFMID; YOLO11 is reported as strongest.",
+        "note": "Original text retained from supplied CSV; summary is paraphrased."
+      },
+      "problem_statement": "Need fast and accurate detection across fracture types and modalities.",
+      "methodology": "YOLOv5, v8, v10, v11 comparative training and visual prediction analysis.",
+      "claimed_contribution_or_novelty": "Comparative YOLO11 benchmark rather than a confirmed novel detector.",
+      "experimental_protocol": {
+        "task": "bounding-box detection",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "raw_images": 641,
+        "raw_xray": 510,
+        "raw_mri": 131
+      },
+      "reported_results": [
+        {
+          "model": "YOLOv11",
+          "evaluation_scope": "reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 99.87,
+          "recall": 100,
+          "mAP50": 99.49,
+          "mAP50_95": null,
+          "ambiguous_mAP95_reported_value": 84.13
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Abstract wording of 84.13 is ambiguous; do not use it as verified absolute mAP50–95. Split provenance and augmentation timing unconfirmed.",
+      "relevance_to_our_project": "High-score YOLO11 comparator; full text priority.",
+      "source_evidence": [
+        {
+          "url": "https://doi.org/10.47709/cnahpc.v7i3.6051",
+          "scope": "abstract_and_metadata"
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "bibliography": {
+        "title": "Enhancing Bone Fracture Identification with YOLOv11 and Robust K-Fold Cross-Validation",
+        "authors": [
+          "Roy, Akash",
+          "Hasan, Md. Istiak",
+          "Moni, Mst. Shikha",
+          "Nahar, Aminun",
+          "Parvin, Shahnaj"
+        ],
+        "year": 2025,
+        "publication_date": null,
+        "venue": "2025 IEEE 4th International Conference on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON)",
+        "publication_type": "conference_paper",
+        "doi": "10.1109/RAAICON69033.2025.11502264",
+        "url": "https://doi.org/10.1109/RAAICON69033.2025.11502264",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": "94–97",
+        "publisher": "IEEE",
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "Improved YOLOv11 is evaluated through K-fold cross-validation on HBFMID, compared with other YOLO generations.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Reduce bias and improve reliability of fracture localization and classification.",
+      "methodology": "Improved YOLOv11; K-fold validation; YOLOv8/9/10/12 comparisons.",
+      "claimed_contribution_or_novelty": "Cross-validated improved YOLOv11 benchmark; precise modifications not yet verified.",
+      "experimental_protocol": {
+        "task": "bounding-box detection",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": "K-fold cross-validation; number of folds and grouping not established",
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "raw_images": 641,
+        "raw_xray": 510,
+        "raw_mri": 131
+      },
+      "reported_results": [
+        {
+          "model": "Improved YOLOv11",
+          "evaluation_scope": "after cross-validation, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50": 97.2,
+          "F1": 95.1
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Critical to establish whether folds are source/patient grouped and whether augmentations occur inside folds. Year is conference publication year; online date not verified.",
+      "relevance_to_our_project": "Highest-priority new reference for M06 grouped folds; co-author created HBFMID.",
+      "source_evidence": [
+        {
+          "url": "https://xplorestaging.ieee.org/xpl/conhome/11502028/proceeding",
+          "scope": "IEEE proceedings authors and pages"
+        },
+        {
+          "url": "https://eurekamag.com/research/107/522/107522100.php",
+          "scope": "abstract and results"
+        },
+        {
+          "url": "https://ouci.dntb.gov.ua/en/works/lmbPkRA5/",
+          "scope": "DOI and publication metadata"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "bibliography": {
+        "title": "FDEA-Net: Enhancing X-Ray Fracture Detection via Detail-Boosted and Rotation-Aware Feature Encoding",
+        "authors": [
+          "Yu, Xiaohan",
+          "Wang, Meng",
+          "He, Chao"
+        ],
+        "year": 2026,
+        "publication_date": "2026-02-05",
+        "venue": "Mathematics",
+        "publication_type": "journal_article",
+        "doi": "10.3390/math14030567",
+        "url": "https://www.mdpi.com/2227-7390/14/3/567",
+        "volume": "14",
+        "issue": "3",
+        "pages_or_article_number": "567",
+        "publisher": "MDPI",
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_plus_section_4_6",
+      "dataset_use": "external_HBFMID_evaluation",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "A detail-enhanced, rotation-aware detector is trained on clinical radiographs and evaluated on the HBFMID X-ray subset without further fitting.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Subtle fracture cues, variable orientation and cross-dataset shift.",
+      "methodology": "Fracture detail enhancement and rotation-aware feature encoding; clinical training and direct HBFMID X-ray evaluation.",
+      "claimed_contribution_or_novelty": "Joint detail and orientation-sensitive representations for robust localization.",
+      "experimental_protocol": {
+        "task": "object detection",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": "Clinical training set; HBFMID X-ray subset evaluated without fine-tuning; subset size not confirmed",
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "reported_release_images": 1539
+      },
+      "reported_results": [
+        {
+          "model": "FDEA-Net",
+          "evaluation_scope": "HBFMID X-ray subset, Table 3",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 96.1,
+          "recall": 96.3,
+          "mAP50": 97.5,
+          "mAP50_95": 66.4
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Exact class mapping, HBFMID X-ray subset size and training-source overlap require verification; not a nine-subtype S6 comparator.",
+      "relevance_to_our_project": "Important external-evaluation and localization baseline.",
+      "source_evidence": [
+        {
+          "url": "https://www.mdpi.com/2227-7390/14/3/567",
+          "scope": "abstract_plus_section_4_6"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "bibliography": {
+        "title": "Long Bone Fracture Detection Using Detection Transformers",
+        "authors": [
+          "Kadry, Soaad Nasser Eldin Ali"
+        ],
+        "year": 2026,
+        "publication_date": "2026-02-11",
+        "venue": "The International Journal for Engineering and Modern Science",
+        "publication_type": "journal_article",
+        "doi": null,
+        "url": "https://modernacademy-journal.synceg.net/index.php/journal/en/article/view/108",
+        "volume": "5",
+        "issue": null,
+        "pages_or_article_number": "26001",
+        "publisher": null,
+        "issn": "2812-5304",
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "full_text_extracted",
+      "dataset_use": "composite_dataset",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "DETR is assessed on a pooled long-bone radiograph dataset, with expert annotation and augmentation.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Reliable localization of subtle and complex long-bone fractures.",
+      "methodology": "DETR global context, set-based matching; manual annotations, augmentation.",
+      "claimed_contribution_or_novelty": "Application of DETR to a combined long-bone localization dataset.",
+      "experimental_protocol": {
+        "task": "binary fracture recognition and bounding-box localization",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "combined_raw_images": 3000,
+        "combined_augmented_images": 6000,
+        "HBFMID_mirror_images": 304,
+        "other_sources": {
+          "MURA_normal": 2339,
+          "MURA_fracture": 275,
+          "bones_getthediagnosis_normal": 82
+        }
+      },
+      "reported_results": [
+        {
+          "model": "DETR",
+          "evaluation_scope": "combined dataset; IoU threshold not confirmed here",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP_as_labelled": 80.9
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Composite score cannot isolate HBFMID. Augmentation order and source independence need checking; online date differs between PDF and landing page.",
+      "relevance_to_our_project": "Alternative transformer detector and coarse task reference.",
+      "source_evidence": [
+        {
+          "url": "https://modernacademy-journal.synceg.net/index.php/journal/en/article/download/108/30",
+          "scope": "PDF Table 1 and methods; screenshot unavailable"
+        },
+        {
+          "url": "https://modernacademy-journal.synceg.net/index.php/journal/en/article/view/108",
+          "scope": "landing page"
+        }
+      ],
+      "online_date_reported_in_pdf": "2026-01-11"
+    },
+    {
+      "id": "H08",
+      "bibliography": {
+        "title": "A Comprehensive Hybrid Deep Learning Approach for Bone Fracture Detection in X-Ray Images Using Optimized CNNs and Transfer Learning",
+        "authors": [
+          "Shova, S. H.",
+          "Islam, R.",
+          "Hossain, S.",
+          "Ahmed, M. I.",
+          "Malek, M. Abdul",
+          "Akter, M. Mohona",
+          "Shihab, S.",
+          "Al Bassam, A."
+        ],
+        "year": 2026,
+        "publication_date": "2026-06-11",
+        "venue": "2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN)",
+        "publication_type": "conference_paper",
+        "doi": "10.1109/QPAIN69676.2026.11546433",
+        "url": "https://doi.org/10.1109/QPAIN69676.2026.11546433",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": null,
+        "publisher": "IEEE",
+        "issn": null,
+        "isbn": "9798331549909",
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "Transfer-learned CNN representations and multiple classifiers are evaluated for fracture recognition.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Data scarcity, errors in manual diagnosis and computational cost.",
+      "methodology": "ResNet101 and DenseNet121, pruning, channel attention, adaptive pooling and augmentation; custom classifier, SVM, RF, logistic regression and XGBoost.",
+      "claimed_contribution_or_novelty": "Hybrid optimized feature extraction and classical classification comparison.",
+      "experimental_protocol": {
+        "task": "classification; class granularity not confirmed",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null
+      },
+      "reported_results": [
+        {
+          "model": "Custom classifier",
+          "evaluation_scope": "HBFMID, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 95.66,
+          "AUC": 95.54
+        },
+        {
+          "model": "SVM",
+          "evaluation_scope": "HBFMID, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 99.41,
+          "AUC": 99.98
+        },
+        {
+          "model": "RF",
+          "evaluation_scope": "HBFMID, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 97.7,
+          "AUC": 99.78
+        },
+        {
+          "model": "LR",
+          "evaluation_scope": "HBFMID, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 99.67,
+          "AUC": 99.99
+        },
+        {
+          "model": "XGBoost",
+          "evaluation_scope": "HBFMID, reported abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 99.41,
+          "AUC": 99.98
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Author initials from bibliographic index, full names not confirmed; task details and split unknown. Classification accuracy is not AP.",
+      "relevance_to_our_project": "Hybrid classification baseline.",
+      "source_evidence": [
+        {
+          "url": "https://doi.org/10.1109/QPAIN69676.2026.11546433",
+          "scope": "IEEE abstract/results"
+        },
+        {
+          "url": "https://jitsi.eurekamag.com/research/108/118/108118231.php",
+          "scope": "author initials, ISBN"
+        }
+      ],
+      "conference_dates": "2026-04-16 to 2026-04-18"
+    },
+    {
+      "id": "H05",
+      "bibliography": {
+        "title": "LiteFracNet: An Efficient Feature Interaction Network for Fracture Detection in Medical Images",
+        "authors": [
+          "Chen, Xi",
+          "Wang, Guohui",
+          "Lu, Yanting"
+        ],
+        "year": 2026,
+        "publication_date": "2026-07-27",
+        "venue": "Applied Sciences",
+        "publication_type": "journal_article",
+        "doi": "10.3390/app16157484",
+        "url": "https://www.mdpi.com/2076-3417/16/15/7484",
+        "volume": "16",
+        "issue": "15",
+        "pages_or_article_number": "7484",
+        "publisher": null,
+        "issn": "2076-3417",
+        "isbn": null,
+        "language": "en",
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null,
+        "existing_zotero_item_key": "NBB2YKKH"
+      },
+      "already_in_user_csv": true,
+      "evidence_level": "abstract_plus_methods_and_tables",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": "Automated fracture detection remains challenging because fracture regions often exhibit low contrast, blurred boundaries, large scale variations, and substantial morphological diversity. Although deep learning-based detectors show promising performance, they often suffer from limited category coverage and insufficient multi-scale feature representation. To address these issues, we propose LiteFracNet, a lightweight framework for accurate and efficient fracture detection. C3-CFormer enhances feature representation via residual aggregation, gated dynamic modeling, and long-range dependency extraction. C2Mona improves fine-grained fracture perception using multi-scale convolution and feature separation–reconstruction. The OmniKernel Fusion Pyramid Network (OFPN) promotes cross-level feature interaction and multi-scale information propagation, improving detection of subtle fractures. The Fusion-Enhanced Detection Head (FED-Head) employs channel alignment and shared convolutions to unify multi-scale features, reducing redundancy in conventional multi-branch heads. On the HBFMID, LiteFracNet achieves a mAP50 of 93.53% with 2.41 M parameters, 8.1 GFLOPs, a 4.9 MB model size, and 87.1 FPS inference speed. It also achieves a mAP50 of 61.43% on the pediatric GRAZPEDWRI-DX dataset, demonstrating competitive cross-dataset adaptability. These results indicate that LiteFracNet has the potential to efficiently assist computers in detecting fractures.",
+        "summary": "A lightweight detector combines four feature-extraction/fusion modules, with HBFMID and pediatric wrist experiments.",
+        "note": "Original text retained from supplied CSV; summary is paraphrased."
+      },
+      "problem_statement": "Low contrast, uncertain boundaries, scale variation and heterogeneous fracture morphology.",
+      "methodology": "C3-CFormer contextual representation; C2Mona fine detail; OFPN cross-scale fusion; FED-Head shared convolution/alignment.",
+      "claimed_contribution_or_novelty": "Lightweight contextual and multiscale feature interaction architecture.",
+      "experimental_protocol": {
+        "task": "bounding-box detection",
+        "training_images": 1347,
+        "validation_images": 128,
+        "test_images": 64,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "additional_data": "GRAZPEDWRI-DX: 16233 train/4094 validation; additional dataset experiment, not established zero-shot"
+      },
+      "reported_results": [
+        {
+          "model": "LiteFracNet",
+          "evaluation_scope": "HBFMID aggregate mixed-modality",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50": 93.53,
+          "parameters_M": 2.41,
+          "GFLOPs": 8.1,
+          "model_size_MB": 4.9,
+          "FPS": 87.1
+        },
+        {
+          "model": "LiteFracNet",
+          "evaluation_scope": "GRAZPEDWRI-DX",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50": 61.43
+        },
+        {
+          "model": "LiteFracNet",
+          "evaluation_scope": "HBFMID five-run Table 8",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50_mean": 93.46,
+          "mAP50_SD_pp": 0.34,
+          "n": 5
+        },
+        {
+          "model": "YOLO11",
+          "evaluation_scope": "HBFMID five-run Table 8",
+          "metric_units": "percent unless explicitly indicated",
+          "mAP50_mean": 90.03,
+          "mAP50_SD_pp": 0.31,
+          "n": 5
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Five-run significance is reported for original partition; source grouping and modality-specific scores not verified. Additional-dataset training is not necessarily external inference.",
+      "relevance_to_our_project": "Architecture and efficiency comparison; multi-seed evaluation reference.",
+      "source_evidence": [
+        {
+          "url": "https://www.mdpi.com/2076-3417/16/15/7484",
+          "scope": "abstract_plus_methods_and_tables"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "bibliography": {
+        "title": "Human Bone Fracture Detection Using Attention-Enhanced EfficientNet with Hybrid Loss Optimization",
+        "authors": [
+          "Nasra, P.",
+          "Ravindar, B.",
+          "Kumar, D.",
+          "Negi, T.",
+          "Jaitly, G.",
+          "Kumari, B."
+        ],
+        "year": 2026,
+        "publication_date": "2026-08-11",
+        "venue": "2026 5th OPJU International Technology Conference (OTCON)",
+        "publication_type": "conference_paper",
+        "doi": "10.1109/OTCON69332.2026.11629685",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11629685/",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": null,
+        "publisher": "IEEE",
+        "issn": null,
+        "isbn": "9798331561499",
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "EfficientNet-B4 with attention and a combined weighted cross-entropy/focal objective is used for ten-category recognition.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Manual diagnostic burden and imbalanced classes.",
+      "methodology": "EfficientNet-B4, attention gating, weighted cross-entropy plus focal loss and extensive augmentation.",
+      "claimed_contribution_or_novelty": "Hybrid imbalance-aware classification objective with attention.",
+      "experimental_protocol": {
+        "task": "10-class classification",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null
+      },
+      "reported_results": [
+        {
+          "model": "Attention-enhanced EfficientNet-B4",
+          "evaluation_scope": "validation",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 96.88
+        },
+        {
+          "model": "Attention-enhanced EfficientNet-B4",
+          "evaluation_scope": "test",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 98
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "No confirmed object localization AP or split provenance. Author initials from secondary bibliographic index.",
+      "relevance_to_our_project": "Directly relevant to M03 and M05-B1; weighting alone is established.",
+      "source_evidence": [
+        {
+          "url": "https://ieeexplore.ieee.org/abstract/document/11629685/",
+          "scope": "IEEE abstract"
+        },
+        {
+          "url": "https://eurekamag.com/research/109/863/109863298.php",
+          "scope": "authors and ISBN"
+        }
+      ],
+      "conference_dates": "2026-06-26 to 2026-06-28"
+    },
+    {
+      "id": "H14",
+      "bibliography": {
+        "title": "Agentic AI for Multimodal Bone Fracture Detection",
+        "authors": [
+          "Sudaraka, K.",
+          "Ishanka, U. A. P."
+        ],
+        "year": 2026,
+        "publication_date": "2026-08-20",
+        "venue": "Applied Sciences Undergraduate Research Symposium (APSURS 2026)",
+        "publication_type": "symposium_abstract",
+        "doi": null,
+        "url": "https://www.sab.ac.lk/app/apsurs/assets/documents/APSURS_2026_Proceeding.pdf",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": "31 (contents; extraction pagination inconsistent)",
+        "publisher": "Sabaragamuwa University of Sri Lanka",
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "proceedings_abstract_extracted",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "Three YOLOv8n models are combined by modality-aware fusion with Grad-CAM and rule-based explanation. Synthetic-image augmentation was investigated but not adopted.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Modality limitations, imbalance and insufficient reasoning/interpretability.",
+      "methodology": "Mixed and separate X-ray/MRI YOLOv8n models, late fusion, real-image augmentation after DCGAN quality check, rule-based reasoning.",
+      "claimed_contribution_or_novelty": "Combines modality-specific detection and explainability with rules for decision support.",
+      "experimental_protocol": {
+        "task": "object detection",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": "80/10/10 stratified",
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "reported_images": 1539
+      },
+      "reported_results": [
+        {
+          "model": "YOLOv8n fusion",
+          "evaluation_scope": "symposium abstract",
+          "metric_units": "percent unless explicitly indicated",
+          "precision": 93.63,
+          "recall": 92.14,
+          "F1": 92.88,
+          "mAP50": 96.98,
+          "mAP50_95": 59.77,
+          "reasoning_coherence": 86.88,
+          "evidence_consistency": 100,
+          "agentic_score": 93.44
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Abstract only; independent patient/source grouping, fusion pairing and rule evaluation unverified. PDF extraction available; screenshot failed.",
+      "relevance_to_our_project": "Modality-aware fusion already investigated; no evidence of verified paired views.",
+      "source_evidence": [
+        {
+          "url": "https://www.sab.ac.lk/app/apsurs/assets/documents/APSURS_2026_Proceeding.pdf",
+          "scope": "proceedings_abstract_extracted"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "bibliography": {
+        "title": "Adaptive Feature Selection for Hybrid EfficientNet–Residual Learning with Margin-Based Classification for Bone Fracture Detection (AFS-HERMS)",
+        "authors": [
+          "Majouri, Hatem",
+          "Gaddour, Olfa",
+          "Hadj Kacem, Yessine"
+        ],
+        "year": 2026,
+        "publication_date": "2026-08-26",
+        "venue": "Journal of Imaging Informatics in Medicine",
+        "publication_type": "journal_article",
+        "doi": "10.1007/s10278-026-02216-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42649340/",
+        "volume": null,
+        "issue": null,
+        "pages_or_article_number": null,
+        "publisher": "Springer Nature",
+        "issn": "2948-2933",
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "A hybrid CNN/residual feature learner with adaptive latent feature weighting and SVM is assessed on four radiographic datasets.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Anatomical and imaging variation, imbalance and limited generalization.",
+      "methodology": "EfficientNet-B4, residual MLP, adaptive feature selection and RBF-SVM.",
+      "claimed_contribution_or_novelty": "Adaptive representation reweighting coupled to margin-based classification.",
+      "experimental_protocol": {
+        "task": "classification",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "additional_data": "FracAtlas, BFMRD, MURA-v1.1"
+      },
+      "reported_results": [
+        {
+          "model": "AFS-HERMS RBF-SVM",
+          "evaluation_scope": "HBFMID test",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 96.97
+        },
+        {
+          "model": "AFS-HERMS RBF-SVM",
+          "evaluation_scope": "FracAtlas test",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 89.49
+        },
+        {
+          "model": "AFS-HERMS RBF-SVM",
+          "evaluation_scope": "BFMRD test",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 99.72
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Crop construction and exact split need full text; prior AUC claim not reverified in current sources, omitted. No detection AP established.",
+      "relevance_to_our_project": "Feature discrimination, cross-dataset evaluation.",
+      "source_evidence": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42649340/",
+          "scope": "abstract_and_metadata"
+        }
+      ],
+      "pmid": "42649340"
+    },
+    {
+      "id": "H06",
+      "bibliography": {
+        "title": "Calibrated and interpretable deep learning framework for automated bone fracture detection",
+        "authors": [
+          "Triwijoyo, Bambang Krismono",
+          "Martono, Galih Hendro",
+          "Sulistianingsih, Neny",
+          "Priyanto, Dadang"
+        ],
+        "year": 2026,
+        "publication_date": "2026-09",
+        "venue": "Intelligence-Based Medicine",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.ibmed.2026.100438",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2666521226000967",
+        "volume": "15",
+        "issue": null,
+        "pages_or_article_number": "100438",
+        "publisher": null,
+        "issn": "26665212",
+        "isbn": null,
+        "language": "en",
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null,
+        "existing_zotero_item_key": "LZFAQQZH"
+      },
+      "already_in_user_csv": true,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "direct_HBFMID",
+      "abstract": {
+        "original_user_supplied": "Automatic bone fracture detection is increasingly important because conventional radiographic diagnosis is prone to misinterpretation, particularly in high-pressure conditions or in cases of subtle fractures, thereby encouraging the adoption of artificial intelligence systems to improve diagnostic accuracy and efficiency. The aim of this study was to develop and evaluate an explainable deep learning-based bone fracture classification system using ROIs from the multimodal HBFMID dataset, with exploratory analysis of probability calibration to improve reliability and interpretability in pre-clinical diagnosis. This dataset comprises 1920 images and 5842 ROI samples extracted from 10 fracture classes, with an imbalanced class distribution. The data was split using a patient-level strategy (70/15/15 for training, validation, and testing) to prevent data leakage, and model performance was evaluated through repeated experiments and statistical validation. The proposed methodology includes: (1) converting fracture detection annotations from the HBFMID dataset into an ROI classification dataset with a controlled truncation strategy; (2) training seven leading deep learning models including ResNet50, DenseNet121, EfficientNet-B3, ConvNeXt-Base, MobileNetV3-Large, ViT-Base, and Swin-Base using a standardized training pipeline with data augmentation and early stopping; (3) applying post-hoc temperature scaling to calibrate model output probabilities; and (4) visualizing model interpretability with Grad-CAM and Integrated Gradients to ensure transparency in clinical decision-making. The main findings of this study indicate that the ViT-Base model achieves the best performance in ROI fracture classification, with 97% accuracy and a weighted F1-score of 0.977, while lightweight models such as MobileNetV3-Large remain competitive for preclinical proof-of-concept, though they require further external and clinical validation before real-world deployment. These findings indicate that the proposed approach exhibits promising performance for automated fracture classification; however, it requires further validation in clinical settings before practical application can be considered.",
+        "summary": "Seven classifiers are compared on fracture ROIs, with temperature scaling and attribution maps.",
+        "note": "Original text retained from supplied CSV; summary is paraphrased."
+      },
+      "problem_statement": "Unreliable predictions and uncertainty for subtle fractures; class imbalance.",
+      "methodology": "YOLO-label-derived ROI crops, controlled truncation, ResNet50, DenseNet121, EfficientNet-B3, ConvNeXt-Base, MobileNetV3-Large, ViT-Base, Swin-Base; temperature scaling, Grad-CAM, Integrated Gradients.",
+      "claimed_contribution_or_novelty": "Standardized ROI benchmark integrating calibration and interpretability.",
+      "experimental_protocol": {
+        "task": "ROI classification",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": "70/15/15",
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": "Authors report patient-level partitioning; identifiers and code not authenticated",
+        "augmentation_order": null,
+        "training_settings": null,
+        "reported_images": 1920,
+        "roi_samples": 5842
+      },
+      "reported_results": [
+        {
+          "model": "ViT-Base",
+          "evaluation_scope": "ROI test classification",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 97,
+          "weighted_F1": 97.7
+        },
+        {
+          "model": "Temperature scaling",
+          "evaluation_scope": "reported calibration effect",
+          "metric_units": "percent unless explicitly indicated",
+          "Brier_score": null,
+          "effect": "Lower Brier score, unchanged accuracy"
+        }
+      ],
+      "author_limitations": "External and clinical validation required.",
+      "critical_review": "1920 images differ from release count. Need raw identifiers and crop/augmentation provenance. GT-crop classification is not end-to-end detection.",
+      "relevance_to_our_project": "Highest priority for verifying grouping claims and coarse-to-fine design.",
+      "source_evidence": [
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S2666521226000967",
+          "scope": "abstract_and_metadata"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "bibliography": {
+        "title": "Attention-Guided EfficientNet-B3 with Grad-CAM Visualization for 22-Class Bone Fracture and Anatomical-Region Classification on the MultiBoneX Dataset",
+        "authors": [
+          "Ahmad, Irshad",
+          "Ur Rehman, Mian Hafeez",
+          "Altowaijri, Saleh M."
+        ],
+        "year": 2026,
+        "publication_date": "2026-09-03",
+        "venue": "Diagnostics",
+        "publication_type": "journal_article",
+        "doi": "10.3390/diagnostics16172841",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565622/",
+        "volume": "16",
+        "issue": "17",
+        "pages_or_article_number": "2841",
+        "publisher": "MDPI",
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_plus_selected_full_text",
+      "dataset_use": "composite_dataset",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "A joint anatomical-region and fracture-status classifier is evaluated on MultiBoneX and interpreted with Grad-CAM.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Multiple anatomical sites and limited interpretability.",
+      "methodology": "Attention-guided EfficientNet-B3; 22 categories from 11 anatomical sites with normal/fractured states; Grad-CAM.",
+      "claimed_contribution_or_novelty": "Unified anatomy/status recognition and explainability.",
+      "experimental_protocol": {
+        "task": "22-class image classification",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": 3280,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "additional_data": "MultiBoneX compilation of MURA, FracAtlas, HBFMID and LERA; HBFMID contribution not isolated"
+      },
+      "reported_results": [
+        {
+          "model": "EfficientNet-B3",
+          "evaluation_scope": "combined 22-class test",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 75.03,
+          "accuracy_CI95": [
+            73.57,
+            76.43
+          ],
+          "precision": 77.09,
+          "recall": 72.85,
+          "F1": 73.45,
+          "MCC": 0.7361
+        },
+        {
+          "model": "EfficientNet-B3",
+          "evaluation_scope": "aggregated binary fracture task",
+          "metric_units": "percent unless explicitly indicated",
+          "accuracy": 78.02,
+          "sensitivity": 73.17,
+          "specificity": 82.34,
+          "precision": 78.72,
+          "F1": 75.85
+        }
+      ],
+      "author_limitations": null,
+      "critical_review": "Composite performance; no isolated HBFMID score; patient identifiers not authenticated.",
+      "relevance_to_our_project": "Anatomy-aware comparison and provenance caution.",
+      "source_evidence": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565622/",
+          "scope": "abstract_plus_selected_full_text"
+        }
+      ],
+      "pmid": "42739271",
+      "pmcid": "PMC13565622"
+    },
+    {
+      "id": "H13",
+      "bibliography": {
+        "title": "Finger Bone Fracture Classification in X-ray Images Using Convolutional Neural Network with Transfer Learning",
+        "authors": [
+          "Nabila, Putri",
+          "Khadafi, Muhammad",
+          "Hendrawaty, Hendrawaty",
+          "Juneidy, Juneidy"
+        ],
+        "year": 2026,
+        "publication_date": null,
+        "venue": "Jurnal Teknologi Rekayasa Informasi dan Komputer",
+        "publication_type": "journal_article",
+        "doi": "10.30811/jtrik.v9i2.10595",
+        "url": "https://e-jurnal.pnl.ac.id/TRIK/article/view/10595",
+        "volume": "9",
+        "issue": "2",
+        "pages_or_article_number": "71–81",
+        "publisher": null,
+        "issn": null,
+        "isbn": null,
+        "language": null,
+        "orcid": null,
+        "indexing_verified": null,
+        "quartile_verified": null
+      },
+      "already_in_user_csv": false,
+      "evidence_level": "abstract_and_metadata",
+      "dataset_use": "composite_dataset",
+      "abstract": {
+        "original_user_supplied": null,
+        "summary": "Describes a finger-fracture classification system using EfficientNet-B0 and a web interface with Grad-CAM and physician verification.",
+        "note": "Paraphrased summary of available source, not a verbatim publisher abstract."
+      },
+      "problem_statement": "Subtle finger fractures and manual interpretation errors.",
+      "methodology": "FracAtlas and HBFMID finger images; verification, preprocessing, transfer learning, web workflow.",
+      "claimed_contribution_or_novelty": "Finger-specific classification and clinician-facing software.",
+      "experimental_protocol": {
+        "task": "finger X-ray classification",
+        "training_images": null,
+        "validation_images": null,
+        "test_images": null,
+        "split": null,
+        "patient_grouping_verified": false,
+        "patient_grouping_reported": null,
+        "augmentation_order": null,
+        "training_settings": null,
+        "additional_data": "FracAtlas and HBFMID"
+      },
+      "reported_results": [],
+      "author_limitations": null,
+      "critical_review": "Abstract frames results as expected outcomes and gives no numeric findings. Published article and declared use verified, completed experiments not confirmed without full text.",
+      "relevance_to_our_project": "Supporting niche classification reference; do not include in quantitative synthesis yet.",
+      "source_evidence": [
+        {
+          "url": "https://e-jurnal.pnl.ac.id/TRIK/article/view/10595",
+          "scope": "abstract_and_metadata"
+        }
+      ],
+      "experiment_completion_verified": false
+    }
+  ],
+  "watchlist": [
+    {
+      "title": "Architecture-Dependent Effects of CLAHE Enhancement Across YOLOv5, YOLOv8, YOLOv10, and YOLOv11 for Bone Fracture Detection",
+      "authors": [
+        "Aldi, Febri",
+        "Nozomi, Irohito",
+        "Syahputra, Ronaldo"
+      ],
+      "year": 2026,
+      "doi": "10.47709/cnahpc.v8i3.8572",
+      "url": "https://jurnal.itscience.org/index.php/CNAPC/article/download/8572/6102/46125",
+      "status": "candidate_not_counted",
+      "reason": "1539 images, nine fracture labels and augmentations match characteristics of HBFMID, but inspected methods do not explicitly identify HBFMID; request source manifest.",
+      "method": "Original versus CLAHE, four YOLO variants, 70/20/10 split, 100 epochs, 640 resolution, batch 64, seed 42, clip 2, tile 8x8.",
+      "results": "YOLOv8 original leads mAP50 and recall; YOLOv11 CLAHE leads mAP50–95; numeric results not transcribed.",
+      "venue": "Journal of Computer Networks, Architecture and High Performance Computing",
+      "pages": "366–380"
+    },
+    {
+      "title": "FedAgentBench: Towards Automating Real-World Federated Medical Image Analysis with Server–Client LLM Agents",
+      "url": "https://arxiv.org/abs/2509.23803",
+      "status": "not_counted",
+      "reason": "HBFMID catalogue entry; separate empirical result and final publication status not verified."
+    },
+    {
+      "title": "Case-Level Reader Data and SPSS 26 Analysis Files: ChatGPT-4o and Gemini Pro versus Physicians on Trauma Radiographs",
+      "url": "https://zenodo.org/records/23624872",
+      "status": "not_counted",
+      "reason": "Prior search identified research data; associated full paper not confirmed."
+    },
+    {
+      "title": "Toward End-to-End Artificial Intelligence Systems for Radiographic Fracture Assessment: A Critical Review of Detection, Explainability, and Prognosis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13675012/",
+      "status": "not_counted",
+      "reason": "Review; no original HBFMID experiment verified."
+    },
+    {
+      "title": "Comparative analysis of YOLO variants and EfficientNet for detecting bone fractures in X-ray images",
+      "doi": "10.11591/ijaas.v15.i1.pp155-167",
+      "url": "https://ijaas.iaescore.com/index.php/IJAAS/article/view/21866/0",
+      "status": "candidate_not_counted",
+      "reason": "17-class dataset; HBFMID experimental use not established."
+    }
+  ]
+}

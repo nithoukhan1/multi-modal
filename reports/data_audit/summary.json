@@ -1,0 +1,81 @@
+{
+ "root": "..\\Bone Fractures Detection",
+ "n_images": {
+  "train": 1347,
+  "valid": 128,
+  "test": 64
+ },
+ "n_boxes": {
+  "train": 1548,
+  "valid": 157,
+  "test": 66
+ },
+ "issues": 0,
+ "image_sizes": [
+  [
+   "640x640",
+   1539
+  ]
+ ],
+ "image_modes": [
+  [
+   "RGB",
+   1539
+  ]
+ ],
+ "empty_label_images": [
+  [
+   "train",
+   "114_jpg.rf.8fb68ebceb36b9a54b444df085eee45b.jpg"
+  ],
+  [
+   "train",
+   "114_jpg.rf.9cc2885ecffd2ec5163828c485f30956.jpg"
+  ],
+  [
+   "train",
+   "114_jpg.rf.d9ca08ff087f9fd2f14d8c1403e16f19.jpg"
+  ]
+ ],
+ "multi_box_images": 220,
+ "multi_class_images": 113,
+ "max_boxes_per_image": 3,
+ "boxes_out_of_frame": 0,
+ "total_boxes": 1771,
+ "train_imbalance_ratio_max_over_min": 35.0,
+ "unique_source_stems": {
+  "train": 214,
+  "valid": 90,
+  "test": 59
+ },
+ "unique_source_stems_total": 245,
+ "modality_hint_by_split": {
+  "train": {
+   "unknown": 1170,
+   "MRI(name)": 174,
+   "Xray(name)": 3
+  },
+  "valid": {
+   "unknown": 110,
+   "MRI(name)": 18
+  },
+  "test": {
+   "unknown": 54,
+   "MRI(name)": 10
+  }
+ },
+ "grayscale_like_images(chroma<1)": {
+  "train": 1286,
+  "valid": 125,
+  "test": 62
+ },
+ "exact_duplicate_groups": [],
+ "train_images_per_stem": {
+  "3": 92,
+  "6": 53,
+  "9": 42,
+  "12": 14,
+  "15": 9,
+  "18": 4
+ }
+}

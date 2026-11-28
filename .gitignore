@@ -1,0 +1,10 @@
+# data and large artifacts stay out of git
+*.pt
+*.pth
+*.onnx
+*.zip
+runs/
+datasets/
+Bone Fractures Detection/
+**/__pycache__/
+.ipynb_checkpoints/

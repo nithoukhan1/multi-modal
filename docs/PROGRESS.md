@@ -1,0 +1,30 @@
+# Progress Log
+
+Newest first. One entry per working session.
+
+## 2026-11-28 (later) — Your answers applied
+
+* Official publisher split used as-is; split-similarity analysis removed from the repo.
+* FracAtlas approved as the external generalization set.
+* Repo pushed to GitHub (push approved).
+* Waiting: final idea choice (I1 recommended).
+
+## 2026-11-28 — Phase 1 (data, base article, literature, ideas)
+
+**Done**
+1. Cloned `nithoukhan1/multi-modal` (was empty) into `E:\PhD\Admitted\Research\Project 3\HBFMID\multi-modal`; created `docs/ notes/ literature/ experiments/ manuscript/ notebooks/ scripts/ reports/`.
+2. Wrote and ran `scripts/data_audit.py` (read-only) → `reports/data_audit/`.
+3. Data report `notes/01_DATA_REPORT.md`. Key findings: 35:1 long tail; test lacks Linear/Segmental; Healthy boxes ~55% of image vs ~2% for fractures; Comminuted–MRI confound.
+4. Read the full base article (Parvin & Rahman 2024) → `notes/02_BASE_ARTICLE_SUMMARY.md` with 11 limitations.
+5. Analysed the 15-paper inventory `HBFMID_Literature.json` + web novelty checks → `literature/03_LITERATURE_REVIEW_AND_GAPS.md` (gaps G1–G7).
+6. Five candidate ideas with scoring → `notes/04_CANDIDATE_IDEAS.md`; recommended I1 (morphology-factorized detection head) with FracAtlas external test.
+
+**Also reviewed:** your earlier material in `..\..\HMFMID\` (LiteFracNet fresh-start plan, ECR-Frac and CM-FracNet concepts). I1 generalises CM-FracNet; ECR-Frac and LiteFracNet extension are kept as reserves (I4, I5).
+
+**Not done / skipped**
+* González et al. 2025 hip-fracture paper: not found locally or in the project library; skipped.
+* No training.
+
+**Next**
+* Your decision on the main idea and the morphology mapping.
+* Then Phase 2: full-text novelty matrix for the chosen idea.
