@@ -32,6 +32,9 @@ def list_tree(base: str = "/kaggle/input", depth: int = 4, max_lines: int = 80) 
         if len(rel.parts) >= depth:
             dirnames[:] = []
         lines.append("  " * len(rel.parts) + (rel.name or str(base_p)) + "/")
+        leaf = [d for d in dirnames if d in {"images", "labels"}]
+        for d in sorted(leaf):  # show, but do not descend into, image/label folders
+            lines.append("  " * (len(rel.parts) + 1) + d + "/")
         dirnames[:] = sorted(d for d in dirnames if d not in {"images", "labels"})
         if len(lines) >= max_lines:
             lines.append("  ...")
