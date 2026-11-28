@@ -1,0 +1,28 @@
+# H1_flat_aux_group: Control: flat head + auxiliary group classifier (hierarchy supervision only).
+# Same `train` block as all baselines (shared protocol).
+id: H1_flat_aux_group
+method: head
+model: yolo11n.pt
+head:
+  mode: flat_aux
+  taxonomy: clinical
+  lambda_a: 0.5
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

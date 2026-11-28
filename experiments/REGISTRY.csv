@@ -1,7 +1,53 @@
 run_id,stage,config,seed,status,commit,notes
-B2_yolo11n_flat_s0,S1,configs/B2_yolo11n_flat.yaml,0,READY,,first run; also measures time per epoch
-B1_yolov8n_flat_s0,S6,configs/B1_yolov8n_flat.yaml,0,READY,,can run in parallel with B2
-B3_yolo11s_flat_s0,S6,configs/B3_yolo11s_flat.yaml,0,READY,,can run in parallel with B2
-M1_mf_yolo11n_s0,S2,configs/M1_mf_yolo11n.yaml,0,PLANNED,,needs P4 implementation
-R1_random_grouping_s0,S2,configs/R1_random_grouping.yaml,0,PLANNED,,needs P4 implementation
-H1_flat_aux_group_s0,S2,configs/H1_flat_aux_group.yaml,0,PLANNED,,needs P4 implementation
+B2_yolo11n_flat_s0,S1,configs/B2_yolo11n_flat.yaml,0,READY,,first run; measures time per epoch
+M1_mf_yolo11n_s0,S2,configs/M1_mf_yolo11n.yaml,0,READY,,go/no-go
+R1_random_grouping_s0,S2,configs/R1_random_grouping.yaml,0,READY,,go/no-go
+H1_flat_aux_group_s0,S2,configs/H1_flat_aux_group.yaml,0,READY,,go/no-go
+B2_yolo11n_flat_s1,S3,configs/B2_yolo11n_flat.yaml,1,READY,,
+B2_yolo11n_flat_s2,S3,configs/B2_yolo11n_flat.yaml,2,READY,,
+M1_mf_yolo11n_s1,S3,configs/M1_mf_yolo11n.yaml,1,READY,,
+M1_mf_yolo11n_s2,S3,configs/M1_mf_yolo11n.yaml,2,READY,,
+R1_random_grouping_s1,S3,configs/R1_random_grouping.yaml,1,READY,,
+R1_random_grouping_s2,S3,configs/R1_random_grouping.yaml,2,READY,,
+H1_flat_aux_group_s1,S3,configs/H1_flat_aux_group.yaml,1,READY,,
+H1_flat_aux_group_s2,S3,configs/H1_flat_aux_group.yaml,2,READY,,
+W1_wordtree_style_s0,S3,configs/W1_wordtree_style.yaml,0,READY,,
+W1_wordtree_style_s1,S3,configs/W1_wordtree_style.yaml,1,READY,,
+W1_wordtree_style_s2,S3,configs/W1_wordtree_style.yaml,2,READY,,
+L1_class_weighted_s0,S4,configs/L1_class_weighted.yaml,0,READY,,
+L1_class_weighted_s1,S4,configs/L1_class_weighted.yaml,1,READY,,
+L1_class_weighted_s2,S4,configs/L1_class_weighted.yaml,2,READY,,
+L2_focal_s0,S4,configs/L2_focal.yaml,0,READY,,
+L2_focal_s1,S4,configs/L2_focal.yaml,1,READY,,
+L2_focal_s2,S4,configs/L2_focal.yaml,2,READY,,
+L3_flat_logit_adj_s0,S4,configs/L3_flat_logit_adj.yaml,0,READY,,
+L3_flat_logit_adj_s1,S4,configs/L3_flat_logit_adj.yaml,1,READY,,
+L3_flat_logit_adj_s2,S4,configs/L3_flat_logit_adj.yaml,2,READY,,
+A1_no_root_s0,S5,configs/A1_no_root.yaml,0,READY,,3rd seed if within 1 SD of M1
+A1_no_root_s1,S5,configs/A1_no_root.yaml,1,READY,,3rd seed if within 1 SD of M1
+A2_no_group_s0,S5,configs/A2_no_group.yaml,0,READY,,3rd seed if within 1 SD of M1
+A2_no_group_s1,S5,configs/A2_no_group.yaml,1,READY,,3rd seed if within 1 SD of M1
+A3_no_disp_s0,S5,configs/A3_no_disp.yaml,0,READY,,3rd seed if within 1 SD of M1
+A3_no_disp_s1,S5,configs/A3_no_disp.yaml,1,READY,,3rd seed if within 1 SD of M1
+A4_no_logit_adj_s0,S5,configs/A4_no_logit_adj.yaml,0,READY,,3rd seed if within 1 SD of M1
+A4_no_logit_adj_s1,S5,configs/A4_no_logit_adj.yaml,1,READY,,3rd seed if within 1 SD of M1
+A5_no_aux_s0,S5,configs/A5_no_aux.yaml,0,READY,,3rd seed if within 1 SD of M1
+A5_no_aux_s1,S5,configs/A5_no_aux.yaml,1,READY,,3rd seed if within 1 SD of M1
+S1_linear_own_group_s0,S5,configs/S1_linear_own_group.yaml,0,READY,,3rd seed if within 1 SD of M1
+S1_linear_own_group_s1,S5,configs/S1_linear_own_group.yaml,1,READY,,3rd seed if within 1 SD of M1
+S2_linear_in_simple_s0,S5,configs/S2_linear_in_simple.yaml,0,READY,,3rd seed if within 1 SD of M1
+S2_linear_in_simple_s1,S5,configs/S2_linear_in_simple.yaml,1,READY,,3rd seed if within 1 SD of M1
+B1_yolov8n_flat_s0,S6,configs/B1_yolov8n_flat.yaml,0,READY,,B1/B3 can run any time
+B1_yolov8n_flat_s1,S6,configs/B1_yolov8n_flat.yaml,1,READY,,B1/B3 can run any time
+B1_yolov8n_flat_s2,S6,configs/B1_yolov8n_flat.yaml,2,READY,,B1/B3 can run any time
+M1_mf_yolov8n_s0,S6,configs/M1_mf_yolov8n.yaml,0,READY,,B1/B3 can run any time
+M1_mf_yolov8n_s1,S6,configs/M1_mf_yolov8n.yaml,1,READY,,B1/B3 can run any time
+M1_mf_yolov8n_s2,S6,configs/M1_mf_yolov8n.yaml,2,READY,,B1/B3 can run any time
+B3_yolo11s_flat_s0,S6,configs/B3_yolo11s_flat.yaml,0,READY,,B1/B3 can run any time
+B3_yolo11s_flat_s1,S6,configs/B3_yolo11s_flat.yaml,1,READY,,B1/B3 can run any time
+B3_yolo11s_flat_s2,S6,configs/B3_yolo11s_flat.yaml,2,READY,,B1/B3 can run any time
+M1_mf_yolo11s_s0,S6,configs/M1_mf_yolo11s.yaml,0,READY,,B1/B3 can run any time
+M1_mf_yolo11s_s1,S6,configs/M1_mf_yolo11s.yaml,1,READY,,B1/B3 can run any time
+M1_mf_yolo11s_s2,S6,configs/M1_mf_yolo11s.yaml,2,READY,,B1/B3 can run any time
+S7_fracatlas,S7,(inference notebook),,PLANNED,,"B2, L3, H1, M1, W1 best.pt on FracAtlas"
+S8_test,S8,(inference notebook),,PLANNED,,"all frozen models on 64 test images, once"

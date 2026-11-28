@@ -1,0 +1,27 @@
+# L3_flat_logit_adj: Long-tail baseline: flat head with logit adjustment (tau 1).
+# Same `train` block as all baselines (shared protocol).
+id: L3_flat_logit_adj
+method: head
+model: yolo11n.pt
+head:
+  mode: flat_la
+  tau: 1.0
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

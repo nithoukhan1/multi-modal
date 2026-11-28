@@ -1,0 +1,28 @@
+# L2_focal: Long-tail baseline: focal-modulated BCE (gamma 1.5).
+# Same `train` block as all baselines (shared protocol).
+id: L2_focal
+method: head
+model: yolo11n.pt
+head:
+  mode: flat
+  loss_kind: focal
+  focal_gamma: 1.5
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

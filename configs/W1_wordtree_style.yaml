@@ -1,0 +1,29 @@
+# W1_wordtree_style: Control: tree-only product (YOLO9000-style), no displacement factor, no logit adjustment, no aux loss.
+# Same `train` block as all baselines (shared protocol).
+id: W1_wordtree_style
+method: head
+model: yolo11n.pt
+head:
+  mode: mf
+  taxonomy: wordtree
+  tau: 0.0
+  lambda_a: 0.0
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

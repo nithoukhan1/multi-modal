@@ -6,7 +6,10 @@ Newest first. One entry per working session.
 
 * Built `src/mf_yolo/` (data helpers, training entry point), baseline configs B1/B2/B3, and the Kaggle notebook `notebooks/S0_S1_preflight_baseline.ipynb`.
 * Local smoke test (Ultralytics 8.4.220, 1 epoch, 5% data, local GPU): pipeline trains, saves, reloads and validates; report zip ≈ 3 MB.
-* Next (you): run B2 seed 0 on Kaggle. Next (me): P2 novelty lock and P4 MF implementation in parallel.
+* P2 novelty lock done: `literature/NOVELTY_MATRIX.md`. Closest mechanism is YOLO9000/WordTree (2017); contribution scoped to the fracture-morphology tree × displacement factor graph, TAL-compatible pseudo-logits, long-tail correction, and FracAtlas test. Added control W1 (WordTree-style).
+* P4 implementation done: `taxonomy.py`, `compose.py`, `head.py`, `loss.py`, `model.py`, 16 head/loss configs; 33 unit tests pass (incl. worked example); M1 1-epoch GPU smoke run trains, saves, reloads, validates.
+* P3 draft protocol `experiments/PROTOCOL.md`; full registry of 50 training runs + 2 inference notebooks.
+* Local 20-epoch sanity runs (B2 vs M1, not part of the protocol) started on the local GTX 1660 Ti.
 
 ## 2026-11-28 (later) — Your answers applied
 

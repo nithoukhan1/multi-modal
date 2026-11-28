@@ -63,10 +63,11 @@ def main():
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--smoke", action="store_true", help="1 epoch on 5%% of train images, for testing only")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--epochs", type=int, default=None, help="override epochs (sanity checks only)")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
-    run_id = args.run_id or f"{cfg['id']}_s{args.seed}" + ("_smoke" if args.smoke else "")
+    run_id = args.run_id or f"{cfg['id']}_s{args.seed}" + ("_smoke" if args.smoke else "") +         (f"_e{args.epochs}" if args.epochs else "")
     out = Path(args.project) / run_id
     out.mkdir(parents=True, exist_ok=True)
 
@@ -84,17 +85,25 @@ def main():
 
     from ultralytics import YOLO
     method = cfg.get("method", "flat")
-    if method != "flat":
-        raise NotImplementedError(f"method '{method}' is added in Phase 4 (MF head)")
     model = YOLO(cfg["model"])
+    extra = {}
+    if method == "head":  # MF-YOLO and all controls that change the head or the loss
+        from .model import MFTrainer
+        MFTrainer.opts = dict(cfg["head"])
+        extra["trainer"] = MFTrainer
+    elif method != "flat":
+        raise ValueError(f"unknown method '{method}'")
 
     train_args = dict(cfg["train"])
     if args.smoke:
         train_args.update(epochs=1, fraction=0.05, plots=False)
+    if args.epochs is not None:
+        train_args["epochs"] = args.epochs
     if args.device is not None:
         train_args["device"] = args.device
     t0 = time.time()
-    model.train(data=str(data_yaml), seed=args.seed, project=str(out), name="train", exist_ok=True, **train_args)
+    model.train(data=str(data_yaml), seed=args.seed, project=str(out), name="train", exist_ok=True,
+                **train_args, **extra)
     train_sec = time.time() - t0
 
     best = out / "train" / "weights" / "best.pt"

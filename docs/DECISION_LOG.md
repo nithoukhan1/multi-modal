@@ -13,6 +13,9 @@
 | 2026-11-28 | No clinicians/radiologists available: justify the morphology grouping from published standards (AO/OTA 2018, AO PCCF 2006) and test it with a random-grouping control and Linear sensitivity runs | Adopted (your constraint) | Your instruction |
 | 2026-11-28 | Training on Kaggle (clone repo, Save Version); local machine for analysis/code; push approved | Adopted | Your instructions |
 
+| 2026-11-28 | Novelty gate G2 passed with scoped contribution; add W1 (YOLO9000/WordTree-style) control | Adopted | `literature/NOVELTY_MATRIX.md` |
+| 2026-11-28 | τ = 1.0 and λ_a = 0.5 fixed in advance (no tuning) | Proposed in PROTOCOL.md | Saves quota; avoids over-fitting the small validation set |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).
