@@ -38,6 +38,14 @@ After approval, any change is logged in `docs/DECISION_LOG.md` as a deviation, a
 | Generalization | FracAtlas class-agnostic AP50 (717 fractured images); false positives per normal image (3,366 images) at the confidence threshold that maximises F1 on HBFMID validation |
 | Cost | parameters, GFLOPs, T4 batch-1 latency (median of 200 runs after 50 warm-up) |
 
+### 5a. How the extra metrics are computed (`src/mf_yolo/evaluate.py`, same for every model)
+* Predictions from `best.pt` at conf 0.001, NMS IoU 0.7, max 300 boxes; greedy matching as in Ultralytics' validator; AP via Ultralytics `ap_per_class`. (Standard mAP from this script differs from Ultralytics' `val()` by < 0.01 because `val()` uses rectangular batches; the paper reports Ultralytics `val()` for standard metrics.)
+* **Group AP:** predicted and true classes mapped to simple / multifragmentary / incomplete / healthy, then NMS per group, then AP.
+* **Class-agnostic fracture AP:** all 9 fracture classes mapped to "fracture", Healthy dropped.
+* **Operating threshold:** confidence that maximises class-agnostic F1 on HBFMID validation; reused unchanged on FracAtlas.
+* **Within-pair accuracy:** for T/TD and O/OD ground-truth boxes, among those localised (IoU ≥ 0.5) by a same-pattern prediction above the threshold, the fraction with the correct displacement label.
+* **FracAtlas:** images resized to 640×640 by stretching (the same preprocessing the HBFMID authors used); 25 images with an EXIF rotation tag excluded (box orientation ambiguous); ~59 slightly truncated JPEGs read normally. Metrics: class-agnostic AP50 / AP50-95 on fractured images, false positives per normal image, image-level sensitivity and specificity at the operating threshold.
+
 ## 6. Statistics
 * Report mean ± SD over seeds for every model.
 * Paired differences per seed (M1 − comparator) with 95% t-interval; n = 3 is small, so intervals are reported, not only p-values.

@@ -107,11 +107,23 @@ subprocess.run(cmd, check=True, env=env)
 """)
 
 code("""
-# 6. Package the report (no weights) and keep best.pt in Output
-import shutil, zipfile, yaml
+# 5b. Extra evaluation from best.pt: group AP, displacement accuracy, FracAtlas zero-shot (test set NOT used)
+import yaml
 cfg_id = yaml.safe_load(open(CONFIG))["id"]
 RUN_ID = f"{cfg_id}_s{SEED}" + ("_smoke" if SMOKE else "")
 run_dir = Path(RUNS) / RUN_ID
+best = run_dir / "train" / "weights" / "best.pt"
+ev = [sys.executable, "-m", "mf_yolo.evaluate", "--weights", str(best), "--device", "0"]
+subprocess.run(ev + ["--dataset", "hbfmid", "--split", "valid", "--root", str(root),
+                     "--out", str(run_dir / "eval_val.json")], check=True, env=env)
+if fa:
+    subprocess.run(ev + ["--dataset", "fracatlas", "--root", str(fa.parent), "--thr-from", str(run_dir / "eval_val.json"),
+                         "--out", str(run_dir / "eval_fracatlas.json")], check=True, env=env)
+""")
+
+code("""
+# 6. Package the report (no weights) and keep best.pt in Output
+import shutil, zipfile
 (run_dir / "preflight.json").write_text(json.dumps(pre, indent=1))
 
 os.makedirs("/kaggle/working/weights", exist_ok=True)
