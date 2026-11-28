@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-11-28 (evening) — Go/no-go round S1–S2 analysed
+
+* 6 Kaggle runs (B1, B2, B3, H1, M1, R1; seed 0) verified: same commit 8aa30a0, T4, correct counts, 200 epochs, tests passed. ~0.65 GPU-h per YOLO11n run.
+* Result: weak signal. M1 ≈ B2 (best-checkpoint mAP50-95 0.501 vs 0.517; last-20-epoch mean 0.478 vs 0.474). M1 > R1 on all main metrics (clinical > random grouping). FracAtlas zero-shot uninformative (AP50 ~0.07 for all).
+* Next: B2/M1 seeds 1–2, A4, A5, W1 (7 runs). Report: `experiments/S2_GO_NOGO_REPORT.md`.
+
 ## 2026-11-28 (afternoon) — I1 locked, parallel start
 
 * Built `src/mf_yolo/` (data helpers, training entry point), baseline configs B1/B2/B3, and the Kaggle notebook `notebooks/kaggle_train.ipynb`.

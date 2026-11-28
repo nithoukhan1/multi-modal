@@ -8,3 +8,4 @@ datasets/
 Bone Fractures Detection/
 **/__pycache__/
 .ipynb_checkpoints/
+results/
