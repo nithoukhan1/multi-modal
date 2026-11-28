@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28 · **Status:** APPROVED 2026-11-28 (work in parallel). I1 locked.
 **Kaggle inputs:** HBFMID `/kaggle/input/datasets/nithoukhan2/hbfmid/Human Bone Fractures Multi-modal Image Dataset (HBFMID)/Bone Fractures Detection`; FracAtlas `/kaggle/input/datasets/nithoukhan/fracatlasfigshare`.
-**Parallel start:** baselines B1/B2/B3 run on Kaggle (notebook `notebooks/S0_S1_preflight_baseline.ipynb`) while P2 (novelty) and P4 (implementation) proceed locally.
+**Parallel start:** baselines B1/B2/B3 run on Kaggle (notebook `notebooks/kaggle_train.ipynb`) while P2 (novelty) and P4 (implementation) proceed locally.
 **Method:** I1, morphology-factorized detection head (`notes/05_I1_DETAILED_DESIGN.md`, `notes/06_I1_WALKTHROUGH.md`).
 **Standing rules:** official HBFMID split unchanged; FracAtlas is test-only; no clinicians are available, so every clinical choice is justified from the literature and tested with data; training runs on Kaggle (clone repo → Save Version); push to GitHub after each step; trackers updated at every step.
 

@@ -24,7 +24,7 @@ PhD research project on the **Human Bone Fractures Multi-modal Image Dataset (HB
 
 ## Run on Kaggle
 
-Open `notebooks/S0_S1_preflight_baseline.ipynb` on Kaggle, add both datasets, GPU T4 x1, Internet ON, set `CONFIG`/`SEED` in cell 1, then **Save Version → Save & Run All**. Send back `<RUN_ID>_report.zip`.
+Open `notebooks/kaggle_train.ipynb` on Kaggle, add both datasets, GPU T4 x1, Internet ON, set `CONFIG`/`SEED` in cell 1, then **Save Version → Save & Run All**. Send back `<RUN_ID>_report.zip`.
 
 ## Reproduce the data audit
 

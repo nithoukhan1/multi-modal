@@ -4,7 +4,7 @@ Newest first. One entry per working session.
 
 ## 2026-11-28 (afternoon) — I1 locked, parallel start
 
-* Built `src/mf_yolo/` (data helpers, training entry point), baseline configs B1/B2/B3, and the Kaggle notebook `notebooks/S0_S1_preflight_baseline.ipynb`.
+* Built `src/mf_yolo/` (data helpers, training entry point), baseline configs B1/B2/B3, and the Kaggle notebook `notebooks/kaggle_train.ipynb`.
 * Local smoke test (Ultralytics 8.4.220, 1 epoch, 5% data, local GPU): pipeline trains, saves, reloads and validates; report zip ≈ 3 MB.
 * P2 novelty lock done: `literature/NOVELTY_MATRIX.md`. Closest mechanism is YOLO9000/WordTree (2017); contribution scoped to the fracture-morphology tree × displacement factor graph, TAL-compatible pseudo-logits, long-tail correction, and FracAtlas test. Added control W1 (WordTree-style).
 * P4 implementation done: `taxonomy.py`, `compose.py`, `head.py`, `loss.py`, `model.py`, 16 head/loss configs; 33 unit tests pass (incl. worked example); M1 1-epoch GPU smoke run trains, saves, reloads, validates.

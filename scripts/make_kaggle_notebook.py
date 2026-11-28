@@ -1,0 +1,133 @@
+import json, sys
+
+cells = []
+
+
+def md(s):
+    cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n").splitlines(True)})
+
+
+def code(s):
+    cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+                  "source": s.strip("\n").splitlines(True)})
+
+
+md("""
+# HBFMID · S0 preflight + baseline training (one run per saved version)
+
+**Before running**
+1. *Add Input*: dataset `nithoukhan2/hbfmid` and dataset `nithoukhan/fracatlasfigshare`.
+2. *Settings → Accelerator*: **GPU T4 x1** (or P100). *Internet*: **ON**.
+3. Edit only cell 1 (`CONFIG`, `SEED`).
+4. **Save Version → Save & Run All (Commit)**.
+5. When it finishes, download `<RUN_ID>_report.zip` from the Output tab and send it back.
+
+The notebook stops with an error if any preflight check fails. Weights stay in the notebook Output (`weights/`); the report zip has metrics, logs and plots only.
+""")
+
+code("""
+# 1. Settings (edit here only)
+CONFIG = "configs/B2_yolo11n_flat.yaml"   # one file from configs/ (see experiments/REGISTRY.csv), e.g. M1_mf_yolo11n.yaml
+SEED = 0
+GIT_REF = "main"                          # branch or exact commit
+ULTRALYTICS_VERSION = "8.4.220"           # pinned for the whole project
+SMOKE = False                             # True = 1 epoch on 5% of images (pipeline test only)
+""")
+
+code("""
+# 2. Get the project code
+import os, subprocess, sys
+REPO = "/tmp/multi-modal"
+if not os.path.isdir(REPO):
+    subprocess.run(["git", "clone", "-q", "https://github.com/nithoukhan1/multi-modal.git", REPO], check=True)
+subprocess.run(["git", "-C", REPO, "fetch", "-q", "--all"], check=True)
+subprocess.run(["git", "-C", REPO, "checkout", "-q", GIT_REF], check=True)
+COMMIT = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
+print("commit:", COMMIT)
+sys.path.insert(0, os.path.join(REPO, "src"))
+os.chdir(REPO)
+""")
+
+code("""
+# 3. Install the pinned Ultralytics version
+!pip install -q ultralytics=={ULTRALYTICS_VERSION}
+import ultralytics, torch
+print("ultralytics", ultralytics.__version__, "| torch", torch.__version__, "| cuda", torch.cuda.is_available())
+assert ultralytics.__version__ == ULTRALYTICS_VERSION, "wrong Ultralytics version"
+""")
+
+code("""
+# 4. S0 preflight: GPU, HBFMID counts, FracAtlas presence (read-only checks)
+import json, glob
+from pathlib import Path
+from mf_yolo.data import find_hbfmid, count_split, check_counts, find_fracatlas
+
+pre = {"commit": COMMIT, "config": CONFIG, "seed": SEED}
+pre["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NONE"
+assert torch.cuda.is_available(), "No GPU: set Accelerator to GPU T4 x1"
+
+root = find_hbfmid()
+pre["hbfmid_root"] = str(root)
+pre["hbfmid_counts"] = count_split(root)
+problems = check_counts(pre["hbfmid_counts"])
+assert not problems, f"HBFMID check failed: {problems}"
+
+fa = find_fracatlas()
+pre["fracatlas_root"] = str(fa) if fa else None
+if fa:
+    imgs = [p for p in glob.glob(str(fa / "images" / "**" / "*.*"), recursive=True)]
+    pre["fracatlas_images"] = len(imgs)
+    pre["fracatlas_fractured"] = len(glob.glob(str(fa / "images" / "Fractured" / "*")))
+    pre["fracatlas_nonfractured"] = len(glob.glob(str(fa / "images" / "Non_fractured" / "*")))
+    pre["fracatlas_yolo_labels"] = len(glob.glob(str(fa / "Annotations" / "YOLO" / "*.txt")))
+else:
+    print("WARNING: FracAtlas not found (needed later, not for this run)")
+
+print(json.dumps(pre, indent=1))
+""")
+
+code("""
+# 4b. Unit tests (stop if any fails)
+r = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"],
+                   env=dict(os.environ, PYTHONPATH=os.path.join(REPO, "src")), capture_output=True, text=True)
+print(r.stdout[-2000:], r.stderr[-1000:])
+assert r.returncode == 0, "unit tests failed"
+pre["unit_tests"] = r.stdout.strip().splitlines()[-1]
+""")
+
+code("""
+# 5. Train + validate (S1 baseline). Test set is NOT evaluated here.
+RUNS = "/kaggle/working/runs"
+cmd = [sys.executable, "-m", "mf_yolo.train", "--config", CONFIG, "--seed", str(SEED),
+       "--project", RUNS, "--data-root", str(root), "--device", "0"]
+if SMOKE:
+    cmd.append("--smoke")
+env = dict(os.environ, PYTHONPATH=os.path.join(REPO, "src"))
+subprocess.run(cmd, check=True, env=env)
+""")
+
+code("""
+# 6. Package the report (no weights) and keep best.pt in Output
+import shutil, zipfile, yaml
+cfg_id = yaml.safe_load(open(CONFIG))["id"]
+RUN_ID = f"{cfg_id}_s{SEED}" + ("_smoke" if SMOKE else "")
+run_dir = Path(RUNS) / RUN_ID
+(run_dir / "preflight.json").write_text(json.dumps(pre, indent=1))
+
+os.makedirs("/kaggle/working/weights", exist_ok=True)
+shutil.copy(run_dir / "train" / "weights" / "best.pt", f"/kaggle/working/weights/{RUN_ID}_best.pt")
+
+zip_path = f"/kaggle/working/{RUN_ID}_report.zip"
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    for p in run_dir.rglob("*"):
+        if p.is_file() and p.suffix not in {".pt", ".cache"}:
+            z.write(p, p.relative_to(run_dir.parent))
+print("report:", zip_path, round(os.path.getsize(zip_path) / 1e6, 2), "MB")
+print(open(run_dir / "val_metrics.json").read()[:1500])
+""")
+
+nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                                   "language_info": {"name": "python"}},
+      "nbformat": 4, "nbformat_minor": 5}
+json.dump(nb, open(sys.argv[1], "w", encoding="utf-8"), indent=1)
+print("written", sys.argv[1])
