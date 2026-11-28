@@ -55,5 +55,13 @@ After approval, any change is logged in `docs/DECISION_LOG.md` as a deviation, a
 
 Criteria 1 and 2 are required for the planned paper.
 
+## 7b. Proposed change before approval (from the local sanity check, see `experiments/sanity_local/`)
+
+The local 20-epoch check showed that the 9-class fracture macro mAP50-95 is dominated by Segmental (3 validation boxes) and Linear (1 box). To keep the primary decision stable, **proposed**:
+* **Primary:** standard 10-class **mAP50-95** on validation (also the metric every HBFMID paper reports), mean over 3 seeds.
+* **Co-primary for the mechanism:** **group-level AP50-95** (simple / multifragmentary / incomplete; 157 validation boxes pooled into 3 well-supported groups).
+* Fracture-only macro mAP50-95 moves to secondary and is reported with per-class box counts.
+This change is made before any official (Kaggle, 200-epoch) result exists. Your decision.
+
 ## 8. Run list
 See `experiments/REGISTRY.csv` (stages S1–S8, configs and seeds).

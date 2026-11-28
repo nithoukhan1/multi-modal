@@ -9,7 +9,8 @@ Newest first. One entry per working session.
 * P2 novelty lock done: `literature/NOVELTY_MATRIX.md`. Closest mechanism is YOLO9000/WordTree (2017); contribution scoped to the fracture-morphology tree × displacement factor graph, TAL-compatible pseudo-logits, long-tail correction, and FracAtlas test. Added control W1 (WordTree-style).
 * P4 implementation done: `taxonomy.py`, `compose.py`, `head.py`, `loss.py`, `model.py`, 16 head/loss configs; 33 unit tests pass (incl. worked example); M1 1-epoch GPU smoke run trains, saves, reloads, validates.
 * P3 draft protocol `experiments/PROTOCOL.md`; full registry of 50 training runs + 2 inference notebooks.
-* Local 20-epoch sanity runs (B2 vs M1, not part of the protocol) started on the local GTX 1660 Ti.
+* Local 20-epoch sanity runs (not protocol): pipeline OK for both; M1 slightly behind B2 mostly because of Segmental (3 val boxes). Proposed a more stable primary metric in PROTOCOL.md §7b. Details `experiments/sanity_local/README.md`.
+* Kaggle: first B2 attempt failed (HBFMID not attached); finder made robust; user re-running.
 
 ## 2026-11-28 (later) — Your answers applied
 

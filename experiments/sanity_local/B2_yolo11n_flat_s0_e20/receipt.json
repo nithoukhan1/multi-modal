@@ -1,0 +1,60 @@
+{
+ "run_id": "B2_yolo11n_flat_s0_e20",
+ "config_file": "configs/B2_yolo11n_flat.yaml",
+ "config": {
+  "id": "B2_yolo11n_flat",
+  "method": "flat",
+  "model": "yolo11n.pt",
+  "train": {
+   "epochs": 200,
+   "imgsz": 640,
+   "batch": 16,
+   "optimizer": "SGD",
+   "lr0": 0.01,
+   "lrf": 0.01,
+   "momentum": 0.937,
+   "weight_decay": 0.0005,
+   "warmup_epochs": 3,
+   "cos_lr": false,
+   "patience": 0,
+   "close_mosaic": 10,
+   "deterministic": true,
+   "workers": 4,
+   "cache": "ram",
+   "amp": true,
+   "plots": true,
+   "val": true
+  }
+ },
+ "seed": 0,
+ "smoke": false,
+ "data_root": "..\\Bone Fractures Detection",
+ "counts": {
+  "train": {
+   "images": 1347,
+   "labels": 1347,
+   "boxes": 1548
+  },
+  "valid": {
+   "images": 128,
+   "labels": 128,
+   "boxes": 157
+  },
+  "test": {
+   "images": 64,
+   "labels": 64,
+   "boxes": 66
+  }
+ },
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "ultralytics": "8.4.220",
+  "gpu": "NVIDIA GeForce GTX 1660 Ti",
+  "gpu_count": 1,
+  "commit": "81d0a9d2733054a72f32e748c210334112b1c2a1"
+ },
+ "start": "2026-11-28 17:23:05",
+ "end": "2026-11-28 17:33:25"
+}
