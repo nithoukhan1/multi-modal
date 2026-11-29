@@ -84,12 +84,25 @@ def count_split(root: Path) -> dict:
     return out
 
 
-def write_data_yaml(root: Path, out_path: Path) -> Path:
-    """Write an Ultralytics data YAML with absolute paths to the untouched dataset."""
+def write_data_yaml(root: Path, out_path: Path, train_subset: str | None = None) -> Path:
+    """Write an Ultralytics data YAML with absolute paths to the untouched dataset.
+
+    train_subset: optional text file with training image file names (one per line, from configs/subsets/);
+    the YAML then trains on that fixed subset of the official train split. Validation/test are unchanged.
+    """
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    train_entry = '"train/images"'
+    if train_subset:
+        names = [n.strip() for n in Path(train_subset).read_text().splitlines() if n.strip()]
+        lst = out_path.parent / "train_subset_paths.txt"
+        lst.write_text("\n".join((root / "train" / "images" / n).as_posix() for n in names) + "\n")
+        missing = [n for n in names if not (root / "train" / "images" / n).exists()]
+        if missing:
+            raise FileNotFoundError(f"{len(missing)} subset images not found, e.g. {missing[:3]}")
+        train_entry = f'"{lst.resolve().as_posix()}"'
     lines = [
         f'path: "{root.as_posix()}"',
-        'train: "train/images"',
+        f"train: {train_entry}",
         'val: "valid/images"',
         'test: "test/images"',
         f"nc: {len(CLASS_NAMES)}",

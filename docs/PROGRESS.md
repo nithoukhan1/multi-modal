@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-11-29 — Round 2 analysed (3-seed verdict)
+
+* 7 runs verified (B2 s1–2, M1 s1–2, A4, A5, W1; commit d1229f4, no code change).
+* 3-seed result: M1 ≈ B2 on every metric (mAP50-95 0.504 vs 0.507, paired diff −0.003, CI ±0.05; last-20 mean identical). A4/A5/W1 do not change this. Criterion 1 not met.
+* Prepared option A (low-data test): fixed 25%/50% family subsets (`configs/subsets/`, `scripts/make_subsets.py`), subset support in `data.py`/`train.py`, 4 configs; smoke test passed; 33 tests pass.
+* Waiting: your choice among options A/B/C (`experiments/S3_ROUND2_REPORT.md`).
+
 ## 2026-11-28 (evening) — Go/no-go round S1–S2 analysed
 
 * 6 Kaggle runs (B1, B2, B3, H1, M1, R1; seed 0) verified: same commit 8aa30a0, T4, correct counts, 200 epochs, tests passed. ~0.65 GPU-h per YOLO11n run.

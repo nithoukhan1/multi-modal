@@ -1,0 +1,26 @@
+# Low-data regime: fixed 50% of training source families (configs/subsets/train_frac50.txt).
+# B2: main baseline, standard YOLO11n (flat 10-class head), COCO-pretrained.
+# Shared protocol (to be frozen in experiments/PROTOCOL.md). Every model uses the same `train` block.
+id: B2_yolo11n_flat_frac50
+train_subset: configs/subsets/train_frac50.txt
+method: flat
+model: yolo11n.pt
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

@@ -3,51 +3,63 @@ B2_yolo11n_flat_s0,S1,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8aa30a0,f
 M1_mf_yolo11n_s0,S2,configs/M1_mf_yolo11n.yaml,0,COMPLETE_VERIFIED,8aa30a0,go/no-go; see experiments/S2_GO_NOGO_REPORT.md
 R1_random_grouping_s0,S2,configs/R1_random_grouping.yaml,0,COMPLETE_VERIFIED,8aa30a0,go/no-go; see experiments/S2_GO_NOGO_REPORT.md
 H1_flat_aux_group_s0,S2,configs/H1_flat_aux_group.yaml,0,COMPLETE_VERIFIED,8aa30a0,go/no-go; see experiments/S2_GO_NOGO_REPORT.md
-B2_yolo11n_flat_s1,S3,configs/B2_yolo11n_flat.yaml,1,NEXT,,
-B2_yolo11n_flat_s2,S3,configs/B2_yolo11n_flat.yaml,2,NEXT,,
-M1_mf_yolo11n_s1,S3,configs/M1_mf_yolo11n.yaml,1,NEXT,,
-M1_mf_yolo11n_s2,S3,configs/M1_mf_yolo11n.yaml,2,NEXT,,
-R1_random_grouping_s1,S3,configs/R1_random_grouping.yaml,1,PLANNED,,
-R1_random_grouping_s2,S3,configs/R1_random_grouping.yaml,2,PLANNED,,
-H1_flat_aux_group_s1,S3,configs/H1_flat_aux_group.yaml,1,PLANNED,,
-H1_flat_aux_group_s2,S3,configs/H1_flat_aux_group.yaml,2,PLANNED,,
-W1_wordtree_style_s0,S3,configs/W1_wordtree_style.yaml,0,NEXT,,
-W1_wordtree_style_s1,S3,configs/W1_wordtree_style.yaml,1,PLANNED,,
-W1_wordtree_style_s2,S3,configs/W1_wordtree_style.yaml,2,PLANNED,,
-L1_class_weighted_s0,S4,configs/L1_class_weighted.yaml,0,PLANNED,,
-L1_class_weighted_s1,S4,configs/L1_class_weighted.yaml,1,PLANNED,,
-L1_class_weighted_s2,S4,configs/L1_class_weighted.yaml,2,PLANNED,,
-L2_focal_s0,S4,configs/L2_focal.yaml,0,PLANNED,,
-L2_focal_s1,S4,configs/L2_focal.yaml,1,PLANNED,,
-L2_focal_s2,S4,configs/L2_focal.yaml,2,PLANNED,,
-L3_flat_logit_adj_s0,S4,configs/L3_flat_logit_adj.yaml,0,PLANNED,,
-L3_flat_logit_adj_s1,S4,configs/L3_flat_logit_adj.yaml,1,PLANNED,,
-L3_flat_logit_adj_s2,S4,configs/L3_flat_logit_adj.yaml,2,PLANNED,,
-A1_no_root_s0,S5,configs/A1_no_root.yaml,0,PLANNED,,3rd seed if within 1 SD of M1
-A1_no_root_s1,S5,configs/A1_no_root.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-A2_no_group_s0,S5,configs/A2_no_group.yaml,0,PLANNED,,3rd seed if within 1 SD of M1
-A2_no_group_s1,S5,configs/A2_no_group.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-A3_no_disp_s0,S5,configs/A3_no_disp.yaml,0,PLANNED,,3rd seed if within 1 SD of M1
-A3_no_disp_s1,S5,configs/A3_no_disp.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-A4_no_logit_adj_s0,S5,configs/A4_no_logit_adj.yaml,0,NEXT,,3rd seed if within 1 SD of M1
-A4_no_logit_adj_s1,S5,configs/A4_no_logit_adj.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-A5_no_aux_s0,S5,configs/A5_no_aux.yaml,0,NEXT,,3rd seed if within 1 SD of M1
-A5_no_aux_s1,S5,configs/A5_no_aux.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-S1_linear_own_group_s0,S5,configs/S1_linear_own_group.yaml,0,PLANNED,,3rd seed if within 1 SD of M1
-S1_linear_own_group_s1,S5,configs/S1_linear_own_group.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
-S2_linear_in_simple_s0,S5,configs/S2_linear_in_simple.yaml,0,PLANNED,,3rd seed if within 1 SD of M1
-S2_linear_in_simple_s1,S5,configs/S2_linear_in_simple.yaml,1,PLANNED,,3rd seed if within 1 SD of M1
+B2_yolo11n_flat_s1,S3,configs/B2_yolo11n_flat.yaml,1,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+B2_yolo11n_flat_s2,S3,configs/B2_yolo11n_flat.yaml,2,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+M1_mf_yolo11n_s1,S3,configs/M1_mf_yolo11n.yaml,1,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+M1_mf_yolo11n_s2,S3,configs/M1_mf_yolo11n.yaml,2,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+R1_random_grouping_s1,S3,configs/R1_random_grouping.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+R1_random_grouping_s2,S3,configs/R1_random_grouping.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+H1_flat_aux_group_s1,S3,configs/H1_flat_aux_group.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+H1_flat_aux_group_s2,S3,configs/H1_flat_aux_group.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+W1_wordtree_style_s0,S3,configs/W1_wordtree_style.yaml,0,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+W1_wordtree_style_s1,S3,configs/W1_wordtree_style.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+W1_wordtree_style_s2,S3,configs/W1_wordtree_style.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+L1_class_weighted_s0,S4,configs/L1_class_weighted.yaml,0,ON_HOLD,,on hold pending option A/B/C decision
+L1_class_weighted_s1,S4,configs/L1_class_weighted.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+L1_class_weighted_s2,S4,configs/L1_class_weighted.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+L2_focal_s0,S4,configs/L2_focal.yaml,0,ON_HOLD,,on hold pending option A/B/C decision
+L2_focal_s1,S4,configs/L2_focal.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+L2_focal_s2,S4,configs/L2_focal.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+L3_flat_logit_adj_s0,S4,configs/L3_flat_logit_adj.yaml,0,ON_HOLD,,on hold pending option A/B/C decision
+L3_flat_logit_adj_s1,S4,configs/L3_flat_logit_adj.yaml,1,ON_HOLD,,on hold pending option A/B/C decision
+L3_flat_logit_adj_s2,S4,configs/L3_flat_logit_adj.yaml,2,ON_HOLD,,on hold pending option A/B/C decision
+A1_no_root_s0,S5,configs/A1_no_root.yaml,0,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A1_no_root_s1,S5,configs/A1_no_root.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A2_no_group_s0,S5,configs/A2_no_group.yaml,0,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A2_no_group_s1,S5,configs/A2_no_group.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A3_no_disp_s0,S5,configs/A3_no_disp.yaml,0,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A3_no_disp_s1,S5,configs/A3_no_disp.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A4_no_logit_adj_s0,S5,configs/A4_no_logit_adj.yaml,0,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+A4_no_logit_adj_s1,S5,configs/A4_no_logit_adj.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+A5_no_aux_s0,S5,configs/A5_no_aux.yaml,0,COMPLETE_VERIFIED,d1229f4,see experiments/S3_ROUND2_REPORT.md
+A5_no_aux_s1,S5,configs/A5_no_aux.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+S1_linear_own_group_s0,S5,configs/S1_linear_own_group.yaml,0,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+S1_linear_own_group_s1,S5,configs/S1_linear_own_group.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+S2_linear_in_simple_s0,S5,configs/S2_linear_in_simple.yaml,0,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
+S2_linear_in_simple_s1,S5,configs/S2_linear_in_simple.yaml,1,ON_HOLD,,3rd seed if within 1 SD of M1; on hold pending option A/B/C decision
 B1_yolov8n_flat_s0,S6,configs/B1_yolov8n_flat.yaml,0,COMPLETE_VERIFIED,8aa30a0,B1/B3 can run any time; see experiments/S2_GO_NOGO_REPORT.md
-B1_yolov8n_flat_s1,S6,configs/B1_yolov8n_flat.yaml,1,PLANNED,,B1/B3 can run any time
-B1_yolov8n_flat_s2,S6,configs/B1_yolov8n_flat.yaml,2,PLANNED,,B1/B3 can run any time
-M1_mf_yolov8n_s0,S6,configs/M1_mf_yolov8n.yaml,0,PLANNED,,B1/B3 can run any time
-M1_mf_yolov8n_s1,S6,configs/M1_mf_yolov8n.yaml,1,PLANNED,,B1/B3 can run any time
-M1_mf_yolov8n_s2,S6,configs/M1_mf_yolov8n.yaml,2,PLANNED,,B1/B3 can run any time
+B1_yolov8n_flat_s1,S6,configs/B1_yolov8n_flat.yaml,1,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+B1_yolov8n_flat_s2,S6,configs/B1_yolov8n_flat.yaml,2,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolov8n_s0,S6,configs/M1_mf_yolov8n.yaml,0,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolov8n_s1,S6,configs/M1_mf_yolov8n.yaml,1,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolov8n_s2,S6,configs/M1_mf_yolov8n.yaml,2,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
 B3_yolo11s_flat_s0,S6,configs/B3_yolo11s_flat.yaml,0,COMPLETE_VERIFIED,8aa30a0,B1/B3 can run any time; see experiments/S2_GO_NOGO_REPORT.md
-B3_yolo11s_flat_s1,S6,configs/B3_yolo11s_flat.yaml,1,PLANNED,,B1/B3 can run any time
-B3_yolo11s_flat_s2,S6,configs/B3_yolo11s_flat.yaml,2,PLANNED,,B1/B3 can run any time
-M1_mf_yolo11s_s0,S6,configs/M1_mf_yolo11s.yaml,0,PLANNED,,B1/B3 can run any time
-M1_mf_yolo11s_s1,S6,configs/M1_mf_yolo11s.yaml,1,PLANNED,,B1/B3 can run any time
-M1_mf_yolo11s_s2,S6,configs/M1_mf_yolo11s.yaml,2,PLANNED,,B1/B3 can run any time
-S7_fracatlas,S7,(inference notebook),,PLANNED,,zero-shot uninformative (AP50 ~0.07 all models); decide fine-tuning variant after next round
-S8_test,S8,(inference notebook),,PLANNED,,"all frozen models on 64 test images, once"
+B3_yolo11s_flat_s1,S6,configs/B3_yolo11s_flat.yaml,1,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+B3_yolo11s_flat_s2,S6,configs/B3_yolo11s_flat.yaml,2,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolo11s_s0,S6,configs/M1_mf_yolo11s.yaml,0,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolo11s_s1,S6,configs/M1_mf_yolo11s.yaml,1,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+M1_mf_yolo11s_s2,S6,configs/M1_mf_yolo11s.yaml,2,ON_HOLD,,B1/B3 can run any time; on hold pending option A/B/C decision
+S7_fracatlas,S7,(inference notebook),,ON_HOLD,,zero-shot uninformative (AP50 ~0.07 all models); decide fine-tuning variant after next round; on hold pending option A/B/C decision
+S8_test,S8,(inference notebook),,ON_HOLD,,"all frozen models on 64 test images, once; on hold pending option A/B/C decision"
+B2_yolo11n_flat_frac25_s0,S3b,configs/B2_yolo11n_flat_frac25.yaml,0,PROPOSED,,option A low-data test
+B2_yolo11n_flat_frac25_s1,S3b,configs/B2_yolo11n_flat_frac25.yaml,1,PROPOSED,,option A low-data test
+B2_yolo11n_flat_frac25_s2,S3b,configs/B2_yolo11n_flat_frac25.yaml,2,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac25_s0,S3b,configs/M1_mf_yolo11n_frac25.yaml,0,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac25_s1,S3b,configs/M1_mf_yolo11n_frac25.yaml,1,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac25_s2,S3b,configs/M1_mf_yolo11n_frac25.yaml,2,PROPOSED,,option A low-data test
+B2_yolo11n_flat_frac50_s0,S3b,configs/B2_yolo11n_flat_frac50.yaml,0,PROPOSED,,option A low-data test
+B2_yolo11n_flat_frac50_s1,S3b,configs/B2_yolo11n_flat_frac50.yaml,1,PROPOSED,,option A low-data test
+B2_yolo11n_flat_frac50_s2,S3b,configs/B2_yolo11n_flat_frac50.yaml,2,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac50_s0,S3b,configs/M1_mf_yolo11n_frac50.yaml,0,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac50_s1,S3b,configs/M1_mf_yolo11n_frac50.yaml,1,PROPOSED,,option A low-data test
+M1_mf_yolo11n_frac50_s2,S3b,configs/M1_mf_yolo11n_frac50.yaml,2,PROPOSED,,option A low-data test

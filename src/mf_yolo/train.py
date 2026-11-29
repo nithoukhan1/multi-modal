@@ -76,7 +76,10 @@ def main():
     problems = check_counts(counts)
     if problems:
         raise SystemExit(f"Dataset check FAILED: {problems}")
-    data_yaml = write_data_yaml(root, out / "hbfmid_runtime.yaml")
+    subset = cfg.get("train_subset")
+    if subset and not Path(subset).is_absolute():
+        subset = str(Path(__file__).resolve().parents[2] / subset)
+    data_yaml = write_data_yaml(root, out / "hbfmid_runtime.yaml", train_subset=subset)
 
     receipt = {"run_id": run_id, "config_file": args.config, "config": cfg, "seed": args.seed,
                "smoke": args.smoke, "data_root": str(root), "counts": counts, "env": env_receipt(),

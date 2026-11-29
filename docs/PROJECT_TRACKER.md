@@ -13,7 +13,7 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 2 | Novelty lock (full text of closest works) | ✅ G2 passed (scoped contribution; YOLO9000 closest) | `literature/NOVELTY_MATRIX.md` | G2 no equivalent method | 1 |
 | 3 | Protocol freeze (settings, metrics, success criteria, registry) | 🟡 draft `experiments/PROTOCOL.md`, awaiting your approval | `experiments/PROTOCOL.md`, `REGISTRY.csv` | G3 you approve | 1 |
 | 4 | Implementation + unit tests | ✅ 33/33 tests pass; GPU smoke run passes; 19 configs | `src/mf_yolo/`, `tests/`, `configs/`, notebook | G4 tests + smoke pass | 1–2 |
-| 5 | Kaggle S0–S2 (preflight, baseline, first MF signal) | 🟡 6 runs done; weak signal; 7 follow-up runs (`experiments/S2_GO_NOGO_REPORT.md`) | first results | G5 go / no-go | 2 |
+| 5 | Kaggle S0–S2 (preflight, baseline, first MF signal) + round 2 | ⛔ MF ≈ baseline over 3 seeds; decision A/B/C pending (`experiments/S3_ROUND2_REPORT.md`) | first results | G5 | 2 |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
 | 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
