@@ -24,33 +24,10 @@ from mf_yolo import HEALTHY_ID
 from mf_yolo.data import IMG_EXT, find_hbfmid
 from mf_yolo.evaluate import evaluate_rows, iou_matrix, read_yolo_labels
 
-FAMILIES = {  # severity levels: mild, moderate, severe (images are 640x640, intensities scaled to 0..1)
-    "blur": [1.5, 3.0, 6.0],         # Gaussian sigma in pixels
-    "noise": [0.03, 0.06, 0.12],     # Gaussian noise std
-    "contrast": [0.7, 0.5, 0.3],     # keep this fraction of contrast around the image mean
-    "lowres": [2, 4, 8],             # downsample factor, then upsample back
-}
-SEVERITIES = ["mild", "moderate", "severe"]
+from .corruptions import SEEN as FAMILIES, SEVERITIES, corrupt  # noqa: E402  (same corruptions as training/benchmark)
 MODES = ["whole", "region", "context", "random"]
 MARGIN = 0.10      # protective margin around each fracture box (fraction of box size per side)
 FEATHER = 4.0      # Gaussian feathering of mask edges (pixels)
-
-
-def corrupt(img: np.ndarray, family: str, level, rng: np.random.Generator) -> np.ndarray:
-    """img float32 HxWx3 in [0,1] -> corrupted image (whole image)."""
-    if family == "blur":
-        return cv2.GaussianBlur(img, (0, 0), sigmaX=level)
-    if family == "noise":
-        g = rng.normal(0.0, level, img.shape[:2]).astype(np.float32)[..., None]  # same noise on 3 channels
-        return np.clip(img + g, 0, 1)
-    if family == "contrast":
-        m = img.mean()
-        return np.clip(m + (img - m) * level, 0, 1)
-    if family == "lowres":
-        h, w = img.shape[:2]
-        small = cv2.resize(img, (max(1, w // level), max(1, h // level)), interpolation=cv2.INTER_AREA)
-        return cv2.resize(small, (w, h), interpolation=cv2.INTER_LINEAR)
-    raise ValueError(family)
 
 
 def box_mask(boxes: np.ndarray, h: int, w: int, margin: float = MARGIN) -> np.ndarray:

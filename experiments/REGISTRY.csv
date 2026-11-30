@@ -64,3 +64,6 @@ M1_mf_yolo11n_frac50_s0,S3b,configs/M1_mf_yolo11n_frac50.yaml,0,COMPLETE_VERIFIE
 M1_mf_yolo11n_frac50_s1,S3b,configs/M1_mf_yolo11n_frac50.yaml,1,COMPLETE_VERIFIED,963c56b,see experiments/S4_LOWDATA_AND_ECR_G1_REPORT.md
 M1_mf_yolo11n_frac50_s2,S3b,configs/M1_mf_yolo11n_frac50.yaml,2,COMPLETE_VERIFIED,963c56b,see experiments/S4_LOWDATA_AND_ECR_G1_REPORT.md
 ECR_D00_D01_D02_B2_s0-s2,ECR-G1,src/ecr_frac/diagnostics.py,"0,1,2",COMPLETE_VERIFIED,f5d5881,training-free; Gate ECR-G1 PASS; experiments/ecr_frac/
+ECR_B01_yolo11n_corruptaug_s0,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,0,NEXT,,YOLO11n plain-head baseline + corruption augmentation
+ECR_B01_yolo11n_corruptaug_s1,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,1,NEXT,,YOLO11n plain-head baseline + corruption augmentation
+ECR_B01_yolo11n_corruptaug_s2,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,2,NEXT,,YOLO11n plain-head baseline + corruption augmentation

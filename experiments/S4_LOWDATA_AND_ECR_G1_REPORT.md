@@ -75,3 +75,19 @@ Subtype accuracy among the fractures that are still found stays **0.95–0.99** 
 * The paper's main metric becomes **corruption robustness** (mean mAP50-95 and localisation recall over the corruption families/strengths), with clean mAP as a no-harm check.
 * ECR-Frac must beat two strong, cheap baselines that are needed anyway: **ECR-B01 (YOLO11n trained with standard corruption augmentation)** and **ECR-B03 (uniform clean-vs-corrupted consistency without region conditioning)**. If plain corruption augmentation already closes most of the gap, the room for ECR-Frac is small — this is the next decisive test.
 * Novelty (Gate ECR-G2) is still open until the two paywalled 2026 Scientific Reports papers are read (Xue et al.; Gu & Chen).
+
+## Part C — Robustness benchmark of the current baseline (added 2026-11-30)
+
+`src/ecr_frac/robustness.py` on the validation set, YOLO11n plain-head baseline (B2), 3 seeds, whole-image corruptions, 3 strengths each.
+Seen families (also used by the ECR-B01 corruption-augmentation training): blur, noise, low contrast, low resolution. Held-out families (never used in training): JPEG compression, motion blur, darkening (gamma).
+
+| Summary (mean ± SD over 3 seeds) | Value |
+|---|---|
+| Clean mAP50-95 (this script) | 0.488 ± 0.003 |
+| Seen corruptions: mean mAP50-95 | 0.289 ± 0.033 |
+| Seen corruptions: relative robustness (corrupted / clean) | 0.59 |
+| Held-out corruptions: mean mAP50-95 | 0.327 ± 0.009 |
+| Held-out corruptions: relative robustness | 0.67 |
+| Seen corruptions: mean fracture localisation recall | 0.488 |
+
+The baseline loses about 40% of its accuracy under the seen corruptions and about 33% under the held-out ones. This is the gap that ECR-B01 (corruption augmentation) and later ECR-Frac must close; the seed-to-seed spread (±0.03) is the noise level to beat.

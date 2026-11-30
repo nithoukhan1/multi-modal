@@ -96,6 +96,10 @@ def main():
         extra["trainer"] = MFTrainer
     elif method != "flat":
         raise ValueError(f"unknown method '{method}'")
+    if cfg.get("corrupt_aug"):  # ECR-B01: standard corruption augmentation during training
+        from ultralytics.models.yolo.detect import DetectionTrainer
+        from ecr_frac.robust_train import make_robust_trainer
+        extra["trainer"] = make_robust_trainer(extra.get("trainer", DetectionTrainer), float(cfg["corrupt_aug"]["p"]))
 
     train_args = dict(cfg["train"])
     if args.smoke:
