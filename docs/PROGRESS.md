@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-11-30 — Approved: low-data test, ECR-Frac checks, ECR-Frac novelty
+
+* `docs/GLOSSARY.md`: every short code with its full name (your instruction: always write full names).
+* MF-YOLO (morphology-factorized head) low-data test: 12 runs sent to you (B2 YOLO11n plain-head baseline and M1 MF-YOLO on 25% and 50% of training families, seeds 0–2).
+* ECR-Frac (evidence-conditioned region/context consistency): training-free diagnostics `src/ecr_frac/diagnostics.py` — D00 clean, D01 whole-image corruption, D02 fracture region vs surrounding context vs area-matched random patch; Gate ECR-G1 rule pre-specified in `src/ecr_frac/gate_g1.py` before any real run. Tested on a local 20-epoch model (4 min per model).
+* ECR-Frac concept copied into repo (`notes/07`) with the test-set dependence wording removed; novelty check `notes/08`: novelty rests on separate localisation/subtype weights driven by region vs context; two 2026 Sci Rep papers paywalled (PDFs requested).
+* Waiting on you: 3 baseline weight files, 12 low-data runs, 2 PDFs.
+
 ## 2026-11-29 — Round 2 analysed (3-seed verdict)
 
 * 7 runs verified (B2 s1–2, M1 s1–2, A4, A5, W1; commit d1229f4, no code change).
