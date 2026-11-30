@@ -1,5 +1,7 @@
 # Overall Project Tracker — HBFMID
 
+**All short codes (B2, M1, H1, W1, D00, Gate G1, L04, …) are explained with full names in [`docs/GLOSSARY.md`](GLOSSARY.md).**
+
 **Goal:** a literature-verified novel method on HBFMID, implemented and tested on Kaggle, written up for an SCI/SCIE JCR Q2–Q3 journal.
 **Last updated:** 2026-11-28
 
