@@ -1,0 +1,77 @@
+{
+ "files": [
+  "experiments/ecr_frac/diagnostics_B2_s0.json",
+  "experiments/ecr_frac/diagnostics_B2_s1.json",
+  "experiments/ecr_frac/diagnostics_B2_s2.json"
+ ],
+ "threshold": 0.03,
+ "per_seed": [
+  {
+   "means": {
+    "region": {
+     "dLoc": 0.48416666666666663,
+     "dSub": 0.05133740610502502
+    },
+    "context": {
+     "dLoc": 0.29666666666666663,
+     "dSub": 0.06516905298297049
+    },
+    "random": {
+     "dLoc": 0.0024999999999999745,
+     "dSub": 0.007056317557079528
+    }
+   },
+   "a_region_specificity": 0.4816666666666667,
+   "b_differential_D": -0.20133164687794547
+  },
+  {
+   "means": {
+    "region": {
+     "dLoc": 0.4833333333333334,
+     "dSub": -0.012960130760375868
+    },
+    "context": {
+     "dLoc": 0.26000000000000006,
+     "dSub": 0.005395466721850706
+    },
+    "random": {
+     "dLoc": 0.009166666666666698,
+     "dSub": 0.00042661171259845976
+    }
+   },
+   "a_region_specificity": 0.4741666666666667,
+   "b_differential_D": -0.24168893081555992
+  },
+  {
+   "means": {
+    "region": {
+     "dLoc": 0.5283333333333333,
+     "dSub": 0.019313789495721562
+    },
+    "context": {
+     "dLoc": 0.3141666666666667,
+     "dSub": 0.03142291995849726
+    },
+    "random": {
+     "dLoc": 0.012500000000000039,
+     "dSub": 0.003225956319472159
+    }
+   },
+   "a_region_specificity": 0.5158333333333333,
+   "b_differential_D": -0.2262757971294423
+  }
+ ],
+ "a_values": [
+  0.4816666666666667,
+  0.4741666666666667,
+  0.5158333333333333
+ ],
+ "b_values": [
+  -0.20133164687794547,
+  -0.24168893081555992,
+  -0.2262757971294423
+ ],
+ "a_region_specificity_ok": true,
+ "b_differential_ok": true,
+ "G1": "PASS"
+}

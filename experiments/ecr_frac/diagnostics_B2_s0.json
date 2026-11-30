@@ -1,0 +1,619 @@
+{
+ "weights": "results/weights/B2_yolo11n_flat_s0_best.pt",
+ "families": {
+  "blur": [
+   1.5,
+   3.0,
+   6.0
+  ],
+  "noise": [
+   0.03,
+   0.06,
+   0.12
+  ],
+  "contrast": [
+   0.7,
+   0.5,
+   0.3
+  ],
+  "lowres": [
+   2,
+   4,
+   8
+  ]
+ },
+ "margin": 0.1,
+ "feather_px": 4.0,
+ "mask_info": {
+  "random_mask_overlap_with_region_mean": 0.0011383299985207802
+ },
+ "n_val_images": 128,
+ "n_images_with_fracture": 121,
+ "mean_mask_area": {
+  "region": 0.045832626937218936,
+  "context": 0.9541673182455961,
+  "random": 0.044858737463855054
+ },
+ "operating_threshold": 0.34534534534534533,
+ "D00_clean": {
+  "all_images": {
+   "n_images": 128,
+   "mAP50": 0.8967980556857154,
+   "mAP50_95": 0.4864069867997784,
+   "fracture_AP50": 0.867050822105509,
+   "fracture_AP50_95": 0.4039218293735307,
+   "n_fracture_boxes": 150,
+   "n_localised": 126,
+   "loc_recall": 0.84,
+   "subtype_acc": 0.9841269841269841
+  },
+  "fracture_images": {
+   "n_images": 121,
+   "mAP50": 0.8873985340518471,
+   "mAP50_95": 0.4598230120195606,
+   "fracture_AP50": 0.8670862248680112,
+   "fracture_AP50_95": 0.40393938776292443,
+   "n_fracture_boxes": 150,
+   "n_localised": 126,
+   "loc_recall": 0.84,
+   "subtype_acc": 0.9841269841269841
+  }
+ },
+ "D01_whole": {
+  "blur/mild": {
+   "n_images": 128,
+   "mAP50": 0.8986360052351634,
+   "mAP50_95": 0.4389469896121922,
+   "fracture_AP50": 0.8771819522100751,
+   "fracture_AP50_95": 0.3642512603920111,
+   "n_fracture_boxes": 150,
+   "n_localised": 122,
+   "loc_recall": 0.8133333333333334,
+   "subtype_acc": 0.9508196721311475
+  },
+  "blur/moderate": {
+   "n_images": 128,
+   "mAP50": 0.5254052180315976,
+   "mAP50_95": 0.22534157669691882,
+   "fracture_AP50": 0.610768426818367,
+   "fracture_AP50_95": 0.2132594443058664,
+   "n_fracture_boxes": 150,
+   "n_localised": 79,
+   "loc_recall": 0.5266666666666666,
+   "subtype_acc": 0.8481012658227848
+  },
+  "blur/severe": {
+   "n_images": 128,
+   "mAP50": 0.08392966545238917,
+   "mAP50_95": 0.0351259168126324,
+   "fracture_AP50": 0.12740044177354562,
+   "fracture_AP50_95": 0.040248225274143304,
+   "n_fracture_boxes": 150,
+   "n_localised": 18,
+   "loc_recall": 0.12,
+   "subtype_acc": 0.5
+  },
+  "noise/mild": {
+   "n_images": 128,
+   "mAP50": 0.26569225924104545,
+   "mAP50_95": 0.11877137826638996,
+   "fracture_AP50": 0.3415943660478064,
+   "fracture_AP50_95": 0.12364582413804485,
+   "n_fracture_boxes": 150,
+   "n_localised": 37,
+   "loc_recall": 0.24666666666666667,
+   "subtype_acc": 0.8108108108108109
+  },
+  "noise/moderate": {
+   "n_images": 128,
+   "mAP50": 0.03481967091653551,
+   "mAP50_95": 0.014482679737768463,
+   "fracture_AP50": 0.026779578331015075,
+   "fracture_AP50_95": 0.011440355304559571,
+   "n_fracture_boxes": 150,
+   "n_localised": 3,
+   "loc_recall": 0.02,
+   "subtype_acc": 0.6666666666666666
+  },
+  "noise/severe": {
+   "n_images": 128,
+   "mAP50": 0.0,
+   "mAP50_95": 0.0,
+   "fracture_AP50": 0.0,
+   "fracture_AP50_95": 0.0,
+   "n_fracture_boxes": 150,
+   "n_localised": 0,
+   "loc_recall": 0.0,
+   "subtype_acc": null
+  },
+  "contrast/mild": {
+   "n_images": 128,
+   "mAP50": 0.901986833793725,
+   "mAP50_95": 0.48688213741919467,
+   "fracture_AP50": 0.8758322276390991,
+   "fracture_AP50_95": 0.3933721541528254,
+   "n_fracture_boxes": 150,
+   "n_localised": 120,
+   "loc_recall": 0.8,
+   "subtype_acc": 0.975
+  },
+  "contrast/moderate": {
+   "n_images": 128,
+   "mAP50": 0.8923986738438933,
+   "mAP50_95": 0.47285124058836836,
+   "fracture_AP50": 0.8754940800812873,
+   "fracture_AP50_95": 0.38435580156916255,
+   "n_fracture_boxes": 150,
+   "n_localised": 115,
+   "loc_recall": 0.7666666666666667,
+   "subtype_acc": 0.9652173913043478
+  },
+  "contrast/severe": {
+   "n_images": 128,
+   "mAP50": 0.6765762779858882,
+   "mAP50_95": 0.2962470712138398,
+   "fracture_AP50": 0.6832468812795863,
+   "fracture_AP50_95": 0.27775925511016164,
+   "n_fracture_boxes": 150,
+   "n_localised": 73,
+   "loc_recall": 0.4866666666666667,
+   "subtype_acc": 0.9452054794520548
+  },
+  "lowres/mild": {
+   "n_images": 128,
+   "mAP50": 0.9145864993275312,
+   "mAP50_95": 0.4753661370321675,
+   "fracture_AP50": 0.889736463484783,
+   "fracture_AP50_95": 0.40370933880470766,
+   "n_fracture_boxes": 150,
+   "n_localised": 127,
+   "loc_recall": 0.8466666666666667,
+   "subtype_acc": 0.9763779527559056
+  },
+  "lowres/moderate": {
+   "n_images": 128,
+   "mAP50": 0.7425208387471562,
+   "mAP50_95": 0.38245307465115713,
+   "fracture_AP50": 0.7699506409827533,
+   "fracture_AP50_95": 0.30866434881684934,
+   "n_fracture_boxes": 150,
+   "n_localised": 110,
+   "loc_recall": 0.7333333333333333,
+   "subtype_acc": 0.9454545454545454
+  },
+  "lowres/severe": {
+   "n_images": 128,
+   "mAP50": 0.24092457857988053,
+   "mAP50_95": 0.08628619479869844,
+   "fracture_AP50": 0.38883388504078203,
+   "fracture_AP50_95": 0.12117529432102356,
+   "n_fracture_boxes": 150,
+   "n_localised": 45,
+   "loc_recall": 0.3,
+   "subtype_acc": 0.7777777777777778
+  }
+ },
+ "D02": {
+  "blur/mild": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.9114082449342228,
+    "mAP50_95": 0.4623630907668754,
+    "fracture_AP50": 0.8802858604511243,
+    "fracture_AP50_95": 0.39607415769293053,
+    "n_fracture_boxes": 150,
+    "n_localised": 120,
+    "loc_recall": 0.8,
+    "subtype_acc": 0.9833333333333333
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.8990233006087957,
+    "mAP50_95": 0.45320352473502756,
+    "fracture_AP50": 0.882147936135147,
+    "fracture_AP50_95": 0.39784304413443483,
+    "n_fracture_boxes": 150,
+    "n_localised": 125,
+    "loc_recall": 0.8333333333333334,
+    "subtype_acc": 0.96
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8883365210932812,
+    "mAP50_95": 0.45726930482348693,
+    "fracture_AP50": 0.8650580675786553,
+    "fracture_AP50_95": 0.4015462457216086,
+    "n_fracture_boxes": 150,
+    "n_localised": 127,
+    "loc_recall": 0.8466666666666667,
+    "subtype_acc": 0.984251968503937
+   }
+  },
+  "blur/moderate": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.8162780045845655,
+    "mAP50_95": 0.3681718238079801,
+    "fracture_AP50": 0.723042152694623,
+    "fracture_AP50_95": 0.3025714846263584,
+    "n_fracture_boxes": 150,
+    "n_localised": 96,
+    "loc_recall": 0.64,
+    "subtype_acc": 0.96875
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.8533151921636759,
+    "mAP50_95": 0.4055519981837757,
+    "fracture_AP50": 0.8385749717318914,
+    "fracture_AP50_95": 0.36106573736161673,
+    "n_fracture_boxes": 150,
+    "n_localised": 117,
+    "loc_recall": 0.78,
+    "subtype_acc": 0.9401709401709402
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8875010748529341,
+    "mAP50_95": 0.4575411971675285,
+    "fracture_AP50": 0.8659480428833132,
+    "fracture_AP50_95": 0.4021475242962397,
+    "n_fracture_boxes": 150,
+    "n_localised": 126,
+    "loc_recall": 0.84,
+    "subtype_acc": 0.9841269841269841
+   }
+  },
+  "blur/severe": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.3019964558689004,
+    "mAP50_95": 0.11044809464527224,
+    "fracture_AP50": 0.24816057425082952,
+    "fracture_AP50_95": 0.08396918987383052,
+    "n_fracture_boxes": 150,
+    "n_localised": 30,
+    "loc_recall": 0.2,
+    "subtype_acc": 0.8666666666666667
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.7081073625716088,
+    "mAP50_95": 0.2984769284045256,
+    "fracture_AP50": 0.6469196350621883,
+    "fracture_AP50_95": 0.23380343440708984,
+    "n_fracture_boxes": 150,
+    "n_localised": 84,
+    "loc_recall": 0.56,
+    "subtype_acc": 0.9523809523809523
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8855307724008538,
+    "mAP50_95": 0.45966400608219166,
+    "fracture_AP50": 0.8666237792940075,
+    "fracture_AP50_95": 0.40557338497117784,
+    "n_fracture_boxes": 150,
+    "n_localised": 126,
+    "loc_recall": 0.84,
+    "subtype_acc": 0.9761904761904762
+   }
+  },
+  "noise/mild": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.547713190759008,
+    "mAP50_95": 0.24794864906252442,
+    "fracture_AP50": 0.5531040533767217,
+    "fracture_AP50_95": 0.23071874925611927,
+    "n_fracture_boxes": 150,
+    "n_localised": 70,
+    "loc_recall": 0.4666666666666667,
+    "subtype_acc": 0.9285714285714286
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.7757488035301523,
+    "mAP50_95": 0.3942332527351637,
+    "fracture_AP50": 0.8372629958854602,
+    "fracture_AP50_95": 0.3440872267314831,
+    "n_fracture_boxes": 150,
+    "n_localised": 101,
+    "loc_recall": 0.6733333333333333,
+    "subtype_acc": 0.9306930693069307
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8994619926501337,
+    "mAP50_95": 0.4635535552061529,
+    "fracture_AP50": 0.8780526337139203,
+    "fracture_AP50_95": 0.40622539239428146,
+    "n_fracture_boxes": 150,
+    "n_localised": 127,
+    "loc_recall": 0.8466666666666667,
+    "subtype_acc": 0.9763779527559056
+   }
+  },
+  "noise/moderate": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.1320164396601725,
+    "mAP50_95": 0.0592636220834957,
+    "fracture_AP50": 0.164521578104055,
+    "fracture_AP50_95": 0.06879185414322739,
+    "n_fracture_boxes": 150,
+    "n_localised": 16,
+    "loc_recall": 0.10666666666666667,
+    "subtype_acc": 0.9375
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.6130124150597853,
+    "mAP50_95": 0.298121816644928,
+    "fracture_AP50": 0.6002775832918855,
+    "fracture_AP50_95": 0.25328566511754974,
+    "n_fracture_boxes": 150,
+    "n_localised": 53,
+    "loc_recall": 0.35333333333333333,
+    "subtype_acc": 0.8301886792452831
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8987391464794281,
+    "mAP50_95": 0.464068391544033,
+    "fracture_AP50": 0.8757598541267181,
+    "fracture_AP50_95": 0.404071195141428,
+    "n_fracture_boxes": 150,
+    "n_localised": 126,
+    "loc_recall": 0.84,
+    "subtype_acc": 0.9841269841269841
+   }
+  },
+  "noise/severe": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.0037838413021974043,
+    "mAP50_95": 0.0010583689626685125,
+    "fracture_AP50": 0.005434188691037869,
+    "fracture_AP50_95": 0.002146318822210161,
+    "n_fracture_boxes": 150,
+    "n_localised": 1,
+    "loc_recall": 0.006666666666666667,
+    "subtype_acc": 1.0
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.45905593931706373,
+    "mAP50_95": 0.23110585862733923,
+    "fracture_AP50": 0.4082836286155697,
+    "fracture_AP50_95": 0.16500003277050346,
+    "n_fracture_boxes": 150,
+    "n_localised": 33,
+    "loc_recall": 0.22,
+    "subtype_acc": 0.8484848484848485
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8858530004282,
+    "mAP50_95": 0.4599609532112423,
+    "fracture_AP50": 0.8663104166937202,
+    "fracture_AP50_95": 0.4058601845321692,
+    "n_fracture_boxes": 150,
+    "n_localised": 124,
+    "loc_recall": 0.8266666666666667,
+    "subtype_acc": 0.967741935483871
+   }
+  },
+  "contrast/mild": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.8842082109122507,
+    "mAP50_95": 0.4355987407928803,
+    "fracture_AP50": 0.8370780098206648,
+    "fracture_AP50_95": 0.36553007488978406,
+    "n_fracture_boxes": 150,
+    "n_localised": 111,
+    "loc_recall": 0.74,
+    "subtype_acc": 0.972972972972973
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.850790400737498,
+    "mAP50_95": 0.4154252284288374,
+    "fracture_AP50": 0.8019695461713153,
+    "fracture_AP50_95": 0.34812617297723103,
+    "n_fracture_boxes": 150,
+    "n_localised": 113,
+    "loc_recall": 0.7533333333333333,
+    "subtype_acc": 0.9734513274336283
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8938400201044198,
+    "mAP50_95": 0.4539552423243246,
+    "fracture_AP50": 0.8727144679880334,
+    "fracture_AP50_95": 0.4034279235710267,
+    "n_fracture_boxes": 150,
+    "n_localised": 127,
+    "loc_recall": 0.8466666666666667,
+    "subtype_acc": 0.9763779527559056
+   }
+  },
+  "contrast/moderate": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.669207574602808,
+    "mAP50_95": 0.3370126013694088,
+    "fracture_AP50": 0.5797374663591346,
+    "fracture_AP50_95": 0.2539322464716093,
+    "n_fracture_boxes": 150,
+    "n_localised": 73,
+    "loc_recall": 0.4866666666666667,
+    "subtype_acc": 0.958904109589041
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.6797116186373446,
+    "mAP50_95": 0.28795845156631117,
+    "fracture_AP50": 0.6080287436584952,
+    "fracture_AP50_95": 0.22797334554554394,
+    "n_fracture_boxes": 150,
+    "n_localised": 84,
+    "loc_recall": 0.56,
+    "subtype_acc": 0.9285714285714286
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8931143348131764,
+    "mAP50_95": 0.4566813367200831,
+    "fracture_AP50": 0.8745650968403319,
+    "fracture_AP50_95": 0.4041181376130811,
+    "n_fracture_boxes": 150,
+    "n_localised": 125,
+    "loc_recall": 0.8333333333333334,
+    "subtype_acc": 0.968
+   }
+  },
+  "contrast/severe": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.27966367577789075,
+    "mAP50_95": 0.11852607460292047,
+    "fracture_AP50": 0.25303228266554945,
+    "fracture_AP50_95": 0.08636136501868094,
+    "n_fracture_boxes": 150,
+    "n_localised": 31,
+    "loc_recall": 0.20666666666666667,
+    "subtype_acc": 0.8709677419354839
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.5637226784579688,
+    "mAP50_95": 0.22535904236662094,
+    "fracture_AP50": 0.425494112192751,
+    "fracture_AP50_95": 0.14725235498828995,
+    "n_fracture_boxes": 150,
+    "n_localised": 60,
+    "loc_recall": 0.4,
+    "subtype_acc": 0.9333333333333333
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8893612497319192,
+    "mAP50_95": 0.4493921969913332,
+    "fracture_AP50": 0.8728573759481084,
+    "fracture_AP50_95": 0.40125699020777417,
+    "n_fracture_boxes": 150,
+    "n_localised": 125,
+    "loc_recall": 0.8333333333333334,
+    "subtype_acc": 0.968
+   }
+  },
+  "lowres/mild": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.9181932354946762,
+    "mAP50_95": 0.4734581569996139,
+    "fracture_AP50": 0.8960012412020614,
+    "fracture_AP50_95": 0.409170087443688,
+    "n_fracture_boxes": 150,
+    "n_localised": 125,
+    "loc_recall": 0.8333333333333334,
+    "subtype_acc": 0.992
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.9062875095363123,
+    "mAP50_95": 0.46328575697503,
+    "fracture_AP50": 0.8795304977093767,
+    "fracture_AP50_95": 0.40911145741113897,
+    "n_fracture_boxes": 150,
+    "n_localised": 128,
+    "loc_recall": 0.8533333333333334,
+    "subtype_acc": 0.96875
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8888727891592345,
+    "mAP50_95": 0.45725624441923124,
+    "fracture_AP50": 0.8654007391895248,
+    "fracture_AP50_95": 0.40233998633875423,
+    "n_fracture_boxes": 150,
+    "n_localised": 127,
+    "loc_recall": 0.8466666666666667,
+    "subtype_acc": 0.984251968503937
+   }
+  },
+  "lowres/moderate": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.8933810040146979,
+    "mAP50_95": 0.4310716615961448,
+    "fracture_AP50": 0.8280025544437092,
+    "fracture_AP50_95": 0.3597927276883826,
+    "n_fracture_boxes": 150,
+    "n_localised": 113,
+    "loc_recall": 0.7533333333333333,
+    "subtype_acc": 0.9911504424778761
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.8866823049749892,
+    "mAP50_95": 0.44913267707468096,
+    "fracture_AP50": 0.8683025642313297,
+    "fracture_AP50_95": 0.39814390474054207,
+    "n_fracture_boxes": 150,
+    "n_localised": 123,
+    "loc_recall": 0.82,
+    "subtype_acc": 0.959349593495935
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8881909244164722,
+    "mAP50_95": 0.4574389695117395,
+    "fracture_AP50": 0.8648441652843362,
+    "fracture_AP50_95": 0.40068399921473813,
+    "n_fracture_boxes": 150,
+    "n_localised": 127,
+    "loc_recall": 0.8466666666666667,
+    "subtype_acc": 0.984251968503937
+   }
+  },
+  "lowres/severe": {
+   "region": {
+    "n_images": 121,
+    "mAP50": 0.6842213031575081,
+    "mAP50_95": 0.295865329137454,
+    "fracture_AP50": 0.5627270784485503,
+    "fracture_AP50_95": 0.2185102941967524,
+    "n_fracture_boxes": 150,
+    "n_localised": 67,
+    "loc_recall": 0.44666666666666666,
+    "subtype_acc": 0.9402985074626866
+   },
+   "context": {
+    "n_images": 121,
+    "mAP50": 0.7826343531059748,
+    "mAP50_95": 0.3579280193120151,
+    "fracture_AP50": 0.7701609183416778,
+    "fracture_AP50_95": 0.3105858699101106,
+    "n_fracture_boxes": 150,
+    "n_localised": 98,
+    "loc_recall": 0.6533333333333333,
+    "subtype_acc": 0.9591836734693877
+   },
+   "random": {
+    "n_images": 121,
+    "mAP50": 0.8875684105376659,
+    "mAP50_95": 0.4591307868918944,
+    "fracture_AP50": 0.8662149384051009,
+    "fracture_AP50_95": 0.4038422326514109,
+    "n_fracture_boxes": 150,
+    "n_localised": 126,
+    "loc_recall": 0.84,
+    "subtype_acc": 0.9841269841269841
+   }
+  }
+ },
+ "seconds": 241.6
+}

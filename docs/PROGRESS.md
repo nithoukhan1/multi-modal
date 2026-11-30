@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-11-30 (evening) — MF-YOLO stopped; ECR-Frac Gate G1 passed
+
+* 12 low-data runs verified (commit 963c56b). MF-YOLO (morphology-factorized head) = YOLO11n plain-head baseline at 25% and 50% data (mAP50-95 0.151 vs 0.151; 0.324 vs 0.328). **MF-YOLO stopped as main method.**
+* ECR-Frac (evidence-conditioned region/context consistency) training-free diagnostics on the 3 baseline checkpoints: Gate ECR-G1 (region-vs-context go/no-go) PASS in all seeds. Region-only corruption removes up to half of detections; same-size random patch ≈ no effect; subtype accuracy stays 95–99% → design narrowed to localisation-focused, region-conditioned consistency. Baseline very noise-fragile (mild noise: recall 0.85 → 0.31).
+* Report: `experiments/S4_LOWDATA_AND_ECR_G1_REPORT.md`.
+
 ## 2026-11-30 — Approved: low-data test, ECR-Frac checks, ECR-Frac novelty
 
 * `docs/GLOSSARY.md`: every short code with its full name (your instruction: always write full names).
