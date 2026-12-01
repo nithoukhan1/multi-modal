@@ -1,0 +1,29 @@
+# ECR-B03: uniform clean-vs-corrupted consistency control (whole-image corruption, equal weights).
+# Same `train` block as all baselines. Teacher = same model on the clean view (gradient stopped).
+id: ECR_B03_uniform_consistency
+method: ecr
+model: yolo11n.pt
+ecr:
+  modes: [whole]
+  weighting: uniform
+  lambda_loc: 1.0
+  lambda_sub: 0.25
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

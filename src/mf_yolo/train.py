@@ -94,6 +94,10 @@ def main():
         from .model import MFTrainer
         MFTrainer.opts = dict(cfg["head"])
         extra["trainer"] = MFTrainer
+    elif method == "ecr":  # ECR-Frac and its consistency control (two-view training)
+        from ecr_frac.consistency import ECRTrainer
+        ECRTrainer.ecr = dict(cfg["ecr"])
+        extra["trainer"] = ECRTrainer
     elif method != "flat":
         raise ValueError(f"unknown method '{method}'")
     if cfg.get("corrupt_aug"):  # ECR-B01: standard corruption augmentation during training

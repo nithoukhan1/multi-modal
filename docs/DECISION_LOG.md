@@ -16,6 +16,10 @@
 | 2026-11-28 | Novelty gate G2 passed with scoped contribution; add W1 (YOLO9000/WordTree-style) control | Adopted | `literature/NOVELTY_MATRIX.md` |
 | 2026-11-28 | τ = 1.0 and λ_a = 0.5 fixed in advance (no tuning) | Proposed in PROTOCOL.md | Saves quota; avoids over-fitting the small validation set |
 
+| 2026-12-01 | Proceed with ECR-Frac (your instruction: proceed if it has higher chances) | Adopted | Only novel-method route with measurable headroom; the robustness findings remain as fallback |
+| 2026-12-01 | ECR-Frac teacher = same model on the clean view (gradient stopped), not a separately trained frozen teacher | Adopted (deviation from concept) | Standard in consistency training; no extra weight files on Kaggle |
+| 2026-12-01 | ECR-Frac round-1 go rule: ECR-M ≥ ECR-B01 + 0.03 held-out-corruption mAP50-95, > ECR-B03, clean ≥ ECR-B01 − 0.01 | Fixed before running | `experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md` |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

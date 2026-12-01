@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-01 (later) — ECR-Frac implemented
+
+* `src/ecr_frac/consistency.py`: two-view training (clean + corrupted per batch; region/context/whole corruption on GPU), localisation consistency (DFL KL) weighted by teacher IoU × (1 + γ·evidence degraded), subtype consistency term; `ECRTrainer`.
+* Configs: `ECR_B03_uniform_consistency`, `ECR_M_ecr_frac`. 51/51 unit tests pass; GPU smoke runs pass.
+
 ## 2026-12-01 — ECR-B01 results; Gate ECR-G2 closed
 
 * ECR-B01 (YOLO11n plain-head baseline + corruption augmentation), 3 seeds verified (commit 14f9eed). Seen-corruption mean mAP50-95 0.289 → 0.484 (96% of clean kept); held-out corruptions 0.327 → 0.414 (82%); clean unchanged.
