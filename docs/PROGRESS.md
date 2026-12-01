@@ -6,6 +6,8 @@ Newest first. One entry per working session.
 
 * `src/ecr_frac/consistency.py`: two-view training (clean + corrupted per batch; region/context/whole corruption on GPU), localisation consistency (DFL KL) weighted by teacher IoU × (1 + γ·evidence degraded), subtype consistency term; `ECRTrainer`.
 * Configs: `ECR_B03_uniform_consistency`, `ECR_M_ecr_frac`. 51/51 unit tests pass; GPU smoke runs pass.
+* Local 15-epoch ECR-M stability run: stable (mAP50-95 0.462 at epoch 15). Local slowness = 6 GB VRAM overflow (7.4 GB needed at batch 16 fp32); on T4 with AMP ≈ 2.1× a baseline step (~1.4 h/run).
+* Sent to you: ECR-M seed 0 and ECR-B03 seed 0 (go/no-go round).
 
 ## 2026-12-01 — ECR-B01 results; Gate ECR-G2 closed
 
