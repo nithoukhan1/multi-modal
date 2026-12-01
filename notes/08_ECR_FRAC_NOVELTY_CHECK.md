@@ -1,6 +1,6 @@
 # ECR-Frac (Evidence-Conditioned region/context consistency) — novelty check
 
-**Date:** 2026-11-30 · **Status:** preliminary; two key papers are paywalled (see §4) · **Concept:** `notes/07_ECR_FRAC_CONCEPT.md`
+**Date:** 2026-11-30 · **Status:** UPDATED 2026-12-01 — both 2026 papers read in full; **Gate ECR-G2 (novelty lock) PASS (scoped)**, see `experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md` Part B · **Concept:** `notes/07_ECR_FRAC_CONCEPT.md`
 
 ## 1. What ECR-Frac claims (mechanism elements)
 

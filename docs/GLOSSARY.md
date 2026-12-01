@@ -55,6 +55,11 @@
 | D01 | Diagnostic 1: whole-image corruption severity curves (blur, noise, low contrast, low resolution) |
 | D02 | Diagnostic 2: fracture-region vs surrounding-context vs area-matched random-mask corruption |
 | Gate G1 (ECR) | Go/no-go check on region vs context: do corruptions of the fracture region and of the surrounding context cause different error patterns (localisation vs subtype), beyond an area-matched random-mask control, consistently across seeds? |
+| ECR-B01 | YOLO11n plain-head baseline trained with standard corruption augmentation (blur, noise, low contrast, low resolution) |
+| ECR-B03 | Uniform clean-vs-corrupted consistency control (no region/context conditioning) |
+| ECR-B04 | Training-only degradation-parameter predictor baseline (PDAD-style, Gu & Chen 2026) |
+| ECR-M | ECR-Frac full method (region/context corruption, localisation-focused reliability-weighted consistency) |
+| Seen / held-out corruptions | Corruption types used in training (blur, noise, contrast, low resolution) / never used in training (JPEG, motion blur, darkening) |
 | ECR gates G0–G5 | ECR-Frac plan gates: G0 setup, G1 region-vs-context diagnostic, G2 novelty, G3 code tests, G4 seed-repeated improvement, G5 final test |
 
 ## 4. Literature codes used in the ECR-Frac concept file

@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-01 — ECR-B01 results; Gate ECR-G2 closed
+
+* ECR-B01 (YOLO11n plain-head baseline + corruption augmentation), 3 seeds verified (commit 14f9eed). Seen-corruption mean mAP50-95 0.289 → 0.484 (96% of clean kept); held-out corruptions 0.327 → 0.414 (82%); clean unchanged.
+* Read Xue et al. 2026 (CLAHE/P2 evaluation on FracAtlas; no robustness training) and Gu & Chen 2026 (PDAD: degradation-parameter predictor + restoration branch). Gate ECR-G2 (novelty lock): PASS, scoped to region-evidence-conditioned, localisation-focused consistency.
+* Proposed next round: ECR-B03 (uniform consistency), ECR-M (ECR-Frac), optional ECR-B04 (degradation-parameter predictor). Awaiting your OK. Report: `experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md`.
+
 ## 2026-11-30 (evening) — MF-YOLO stopped; ECR-Frac Gate G1 passed
 
 * 12 low-data runs verified (commit 963c56b). MF-YOLO (morphology-factorized head) = YOLO11n plain-head baseline at 25% and 50% data (mAP50-95 0.151 vs 0.151; 0.324 vs 0.328). **MF-YOLO stopped as main method.**
