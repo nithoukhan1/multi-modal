@@ -20,6 +20,9 @@
 | 2026-12-01 | ECR-Frac teacher = same model on the clean view (gradient stopped), not a separately trained frozen teacher | Adopted (deviation from concept) | Standard in consistency training; no extra weight files on Kaggle |
 | 2026-12-01 | ECR-Frac round-1 go rule: ECR-M ≥ ECR-B01 + 0.03 held-out-corruption mAP50-95, > ECR-B03, clean ≥ ECR-B01 − 0.01 | Fixed before running | `experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md` |
 
+| 2026-12-02 | Do A (robustness benchmark) + B (degradation predictor) now; final goal C = new-method article on HBFMID | Adopted (your decision) | You need a new-method article for SCI JCR Q2/Q3 |
+| 2026-12-02 | New-method track uses the from-scratch protocol of LiteFracNet (300 epochs, SGD, no pretrained weights) | Adopted | Community comparison protocol; architectural priors matter more; smaller seed spread reported |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

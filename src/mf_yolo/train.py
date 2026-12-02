@@ -100,6 +100,9 @@ def main():
         extra["trainer"] = ECRTrainer
     elif method != "flat":
         raise ValueError(f"unknown method '{method}'")
+    if cfg.get("deg_head"):  # ECR-B04: corruption augmentation + training-only degradation predictor
+        from ecr_frac.degradation_head import make_deg_trainer
+        extra["trainer"] = make_deg_trainer(float(cfg["deg_head"]["p"]), float(cfg["deg_head"]["alpha"]))
     if cfg.get("corrupt_aug"):  # ECR-B01: standard corruption augmentation during training
         from ultralytics.models.yolo.detect import DetectionTrainer
         from ecr_frac.robust_train import make_robust_trainer

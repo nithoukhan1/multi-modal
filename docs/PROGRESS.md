@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-02 (later) — Your decision: A + B now, C (new method) as the goal
+
+* ECR-B04 (training-only degradation predictor) implemented (`src/ecr_frac/degradation_head.py`); labels verified to reach the loss; 53/53 tests.
+* LiteFracNet protocol verified from full text: from scratch, 300 epochs, 5 seeds, YOLO11 90.03 ± 0.31 vs 93.46 ± 0.34 mAP50.
+* New-method track: scratch configs `B2_yolo11n_scratch`, `M1_mf_yolo11n_scratch`; gates C-G0 / C1 / C2 in `notes/10_NEW_METHOD_TRACK.md`.
+* Run list (≈13 GPU-h) sent.
+
 ## 2026-12-02 — ECR-Frac go/no-go: NO-GO
 
 * ECR-M (ECR-Frac) and ECR-B03 (uniform consistency control), seed 0, verified (commit fe43c47).

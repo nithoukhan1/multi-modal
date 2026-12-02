@@ -1,0 +1,27 @@
+# ECR-B04: YOLO11n + corruption augmentation (as ECR-B01) + training-only degradation predictor head
+# (predicts corruption type and strength from neck features; after Gu & Chen 2026 PDAD, without its GAN branch).
+id: ECR_B04_degradation_predictor
+method: flat
+model: yolo11n.pt
+deg_head:
+  p: 0.5
+  alpha: 0.5
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true
