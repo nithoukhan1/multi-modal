@@ -69,16 +69,16 @@ ECR_B01_yolo11n_corruptaug_s1,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,1,
 ECR_B01_yolo11n_corruptaug_s2,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,2,COMPLETE_VERIFIED,14f9eed,see experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md
 ECR_B03_uniform_consistency_s0,ECR-round1,configs/ECR_B03_uniform_consistency.yaml,0,COMPLETE_VERIFIED,fe43c47,NO-GO for ECR-Frac; see experiments/S6_ECR_ROUND1_REPORT.md
 ECR_M_ecr_frac_s0,ECR-round1,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,fe43c47,NO-GO for ECR-Frac; see experiments/S6_ECR_ROUND1_REPORT.md
-B2_yolo11n_scratch_s0,C-G0,configs/B2_yolo11n_scratch.yaml,0,NEXT,,scratch baseline (LiteFracNet protocol)
-B2_yolo11n_scratch_s1,C-G0,configs/B2_yolo11n_scratch.yaml,1,NEXT,,scratch baseline (LiteFracNet protocol)
-B2_yolo11n_scratch_s2,C-G0,configs/B2_yolo11n_scratch.yaml,2,NEXT,,scratch baseline (LiteFracNet protocol)
-M1_mf_yolo11n_scratch_s0,C1,configs/M1_mf_yolo11n_scratch.yaml,0,NEXT,,MF-YOLO from scratch
-M1_mf_yolo11n_scratch_s1,C1,configs/M1_mf_yolo11n_scratch.yaml,1,NEXT,,MF-YOLO from scratch
-M1_mf_yolo11n_scratch_s2,C1,configs/M1_mf_yolo11n_scratch.yaml,2,NEXT,,MF-YOLO from scratch
-ECR_B04_degradation_predictor_s0,A+B,configs/ECR_B04_degradation_predictor.yaml,0,NEXT,,degradation predictor (after Gu & Chen 2026)
-ECR_B04_degradation_predictor_s1,A+B,configs/ECR_B04_degradation_predictor.yaml,1,NEXT,,degradation predictor (after Gu & Chen 2026)
-ECR_B04_degradation_predictor_s2,A+B,configs/ECR_B04_degradation_predictor.yaml,2,NEXT,,degradation predictor (after Gu & Chen 2026)
-ECR_B03_uniform_consistency_s1,A,configs/ECR_B03_uniform_consistency.yaml,1,NEXT,,robustness paper seeds
-ECR_B03_uniform_consistency_s2,A,configs/ECR_B03_uniform_consistency.yaml,2,NEXT,,robustness paper seeds
-ECR_M_ecr_frac_s1,A,configs/ECR_M_ecr_frac.yaml,1,NEXT,,robustness paper seeds
-ECR_M_ecr_frac_s2,A,configs/ECR_M_ecr_frac.yaml,2,NEXT,,robustness paper seeds
+B2_yolo11n_scratch_s0,C-G0,configs/B2_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,41fa497,scratch baseline (LiteFracNet protocol); see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+B2_yolo11n_scratch_s1,C-G0,configs/B2_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,41fa497,scratch baseline (LiteFracNet protocol); robustness eval pending (old notebook copy)
+B2_yolo11n_scratch_s2,C-G0,configs/B2_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,41fa497,scratch baseline (LiteFracNet protocol); see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+M1_mf_yolo11n_scratch_s0,C1,configs/M1_mf_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,41fa497,MF-YOLO from scratch; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+M1_mf_yolo11n_scratch_s1,C1,configs/M1_mf_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,41fa497,MF-YOLO from scratch; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+M1_mf_yolo11n_scratch_s2,C1,configs/M1_mf_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,41fa497,MF-YOLO from scratch; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_B04_degradation_predictor_s0,A+B,configs/ECR_B04_degradation_predictor.yaml,0,COMPLETE_VERIFIED,41fa497,degradation predictor (after Gu & Chen 2026); robustness eval pending (old notebook copy)
+ECR_B04_degradation_predictor_s1,A+B,configs/ECR_B04_degradation_predictor.yaml,1,COMPLETE_VERIFIED,41fa497,degradation predictor (after Gu & Chen 2026); see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_B04_degradation_predictor_s2,A+B,configs/ECR_B04_degradation_predictor.yaml,2,COMPLETE_VERIFIED,41fa497,degradation predictor (after Gu & Chen 2026); see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_B03_uniform_consistency_s1,A,configs/ECR_B03_uniform_consistency.yaml,1,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_B03_uniform_consistency_s2,A,configs/ECR_B03_uniform_consistency.yaml,2,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_M_ecr_frac_s1,A,configs/ECR_M_ecr_frac.yaml,1,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
+ECR_M_ecr_frac_s2,A,configs/ECR_M_ecr_frac.yaml,2,COMPLETE_VERIFIED,41fa497,robustness paper seeds; robustness eval pending (old notebook copy)

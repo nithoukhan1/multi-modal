@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-02 (evening) — Gates C-G0 / C1 and full robustness table
+
+* 13 runs verified (commit 41fa497). 3 runs used an old notebook copy (no robustness step): weights requested.
+* Gate C-G0 PASS: B2-scratch mAP50 0.908 ± 0.009 (paper: 0.900 ± 0.003).
+* Gate C1 FAIL: MF-YOLO from scratch mAP50 +0.005, mAP50-95 −0.024 (all seeds), recall +0.049 → MF-YOLO stopped in both regimes.
+* Robustness: corruption augmentation (ECR-B01) remains best on held-out corruptions (0.414); ECR-B03 0.397, ECR-B04 0.394, ECR-M 0.385.
+* Next: C2 new architecture module (from scratch). Report: `experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md`.
+
 ## 2026-12-02 (later) — Your decision: A + B now, C (new method) as the goal
 
 * ECR-B04 (training-only degradation predictor) implemented (`src/ecr_frac/degradation_head.py`); labels verified to reach the loss; 53/53 tests.
