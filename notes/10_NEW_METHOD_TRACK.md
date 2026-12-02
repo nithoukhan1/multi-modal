@@ -40,3 +40,27 @@
 2. `ECR_B04_degradation_predictor` seed 0 (≈ 45 min).
 3. `B2_yolo11n_scratch` and `M1_mf_yolo11n_scratch` seeds 1, 2.
 4. `ECR_B03_uniform_consistency` and `ECR_M_ecr_frac` seeds 1, 2; `ECR_B04_degradation_predictor` seeds 1, 2.
+
+## 5. Update 2026-12-02 (evening): C2 literature check and screening
+
+**Results so far:** Gate C-G0 (scratch baseline) PASS: YOLO11n from scratch 0.908 ± 0.009 mAP50 (paper 0.900). C1 (MF-YOLO from scratch) FAIL: mAP50 +0.005, mAP50-95 −0.024 in every seed (recall +0.049 in every seed).
+
+**C2 candidates after full checks:**
+
+| Candidate | Check | Verdict |
+|---|---|---|
+| Directional cortical-discontinuity module | Zhang & Ji (2025), *Rehabilitation Driven Optimized YOLOv11 Model for Medical X-Ray Fracture Detection*, Sensors 25(18):5793 — "Bone-MSCA": 1×21 / 21×1 / oblique dilated directional convolutions + deformable convolution + Sobel edge enhancement + SE attention in YOLO11n, +0.9 mAP50 (single run, FracAtlas + GRAZPEDWRI-DX + Kaggle data). Also WCAY (2024, dynamic snake convolution), FDEA-Net (2026, detail enhancer + rotation-aware encoder), FMC-Net (strip attention) | **Dropped** — same mechanism already published |
+| Modality-aware (X-ray vs MRI) routing/normalisation | Baseline accuracy on MRI-named validation images (18 images) is equal to or higher than on the rest (mAP50 0.85–0.91 vs 0.86–0.91 over 3 seeds) | **Dropped** — no modality gap to close |
+| Higher-resolution / zoom-in refinement | HBFMID images are all 640 × 640 (resized by the dataset authors), so higher input size adds no detail | **Dropped** |
+| LiteFracNet-style cross-scale neck (C2b) | Paper: neck alone +2.5 mAP50 from scratch (single run); no code | Kept as reserve |
+
+**Next step: architecture-family screening (from scratch, 300 epochs, seed 0, ≈ 1 h each)** to find which design family has measurable room on HBFMID before designing a novel module in it:
+
+| Config | Architecture family |
+|---|---|
+| `ARCH_yolov8n_scratch` | YOLOv8n (C2f backbone) |
+| `ARCH_yolov10n_scratch` | YOLOv10n (NMS-free dual assignment) |
+| `ARCH_yolo12n_scratch` | YOLO12n (area-attention backbone) |
+| `ARCH_yolo26n_scratch` | YOLO26n (latest Ultralytics design) |
+
+Compared against B2-scratch (YOLO11n, 0.908 ± 0.009 mAP50, 0.509 ± 0.014 mAP50-95). A family that beats YOLO11n by ≥ 2 mAP50 points shows where architectural priors matter on HBFMID; our novel module is then designed inside that family (with a novelty matrix), and the final paper uses 5 seeds and paired tests, like LiteFracNet. If no family differs by more than the seed noise, the most realistic method paper follows LiteFracNet's route (C2b, cross-scale neck).

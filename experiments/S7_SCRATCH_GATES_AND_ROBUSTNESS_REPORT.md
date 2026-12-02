@@ -31,15 +31,17 @@ Commit `41fa497`, Tesla T4, correct seeds/configs. Scratch runs: `model: yolo11n
 | Strategy | Clean mAP50-95 (Ultralytics, 3 seeds) | Seen-corruption mean mAP50-95 | Held-out-corruption mean mAP50-95 | Held-out localisation recall |
 |---|---|---|---|---|
 | B2 YOLO11n plain-head baseline (pretrained) | 0.507 ± 0.011 | 0.289 ± 0.033 (n=3) | 0.327 ± 0.009 (n=3) | 0.537 |
-| **ECR-B01 corruption augmentation** | 0.511 ± 0.007 | **0.484 ± 0.017** (n=3) | **0.414 ± 0.026** (n=3) | 0.644 |
+| **ECR-B01 corruption augmentation** | 0.511 ± 0.007 | 0.484 ± 0.017 (n=3) | 0.414 ± 0.026 (n=3) | 0.644 |
 | ECR-B03 uniform consistency | 0.507 ± 0.008 | 0.466 ± 0.013 (n=3) | 0.397 ± 0.028 (n=3) | 0.654 |
 | ECR-M ECR-Frac (region/context consistency) | 0.515 ± 0.004 | 0.473 ± 0.011 (n=2) | 0.385 ± 0.015 (n=2) | 0.563 |
-| ECR-B04 degradation predictor (after Gu & Chen 2026) | 0.513 ± 0.013 | **0.487 ± 0.009** (n=2) | 0.394 ± 0.019 (n=2) | 0.638 |
-| B2-scratch (no pretraining) | 0.509 ± 0.014 | 0.282 ± 0.028 (n=2) | 0.310 ± 0.010 (n=2) | 0.469 |
+| ECR-B04 degradation predictor (after Gu & Chen 2026) | 0.513 ± 0.013 | 0.483 ± 0.009 (n=3) | 0.394 ± 0.013 (n=3) | 0.653 |
+| B2-scratch (no pretraining) | 0.509 ± 0.014 | 0.285 ± 0.021 (n=3) | 0.319 ± 0.017 (n=3) | 0.497 |
 | M1-scratch MF-YOLO (no pretraining) | 0.485 ± 0.001 | 0.277 ± 0.005 (n=3) | 0.303 ± 0.012 (n=3) | 0.495 |
 
-**Reading:** standard corruption augmentation (ECR-B01) gives the whole robustness gain; consistency training (uniform or region-conditioned) and the degradation predictor add nothing on held-out corruptions. Clean accuracy is the same for all strategies (0.507–0.515). Pretraining does not change clean accuracy but slightly improves robustness (0.327 vs 0.310 held-out).
+Updated 2026-12-02 with the robustness of ECR-B04 seed 0 and B2-scratch seed 1 (evaluated locally from their weights). ECR-M seed 2 is still missing (weights file not yet received).
 
-## 5. Next steps
-1. **You:** download 3 weight files (`weights/B2_yolo11n_scratch_s1_best.pt`, `weights/ECR_B04_degradation_predictor_s0_best.pt`, `weights/ECR_M_ecr_frac_s2_best.pt`) into `results\weights\` — I complete the robustness table locally.
-2. **Me (new-method track C2):** design a new architecture module for the from-scratch regime with a full novelty matrix (lead candidate: directional cortical-discontinuity module), unit tests, then a 3-seed screening round. Gate: ≥ +2 mAP50 and ≥ +1 mAP50-95 over B2-scratch in every seed pair, plus a parameter-matched control.
+**Reading:** standard corruption augmentation (ECR-B01) gives the whole robustness gain; consistency training (uniform or region-conditioned) and the degradation predictor add nothing on held-out corruptions. Clean accuracy is the same for all strategies (0.507–0.515). Pretraining does not change clean accuracy and changes robustness only slightly (held-out 0.327 vs 0.319).
+
+## 5. Next steps (updated 2026-12-02 evening)
+1. **You:** the file sent for ECR-M seed 2 was its report zip again, not the weights. Please download `weights/ECR_M_ecr_frac_s2_best.pt` into `results\weights\`.
+2. **New-method track C2** — see `notes/10_NEW_METHOD_TRACK.md` §5: the directional-edge module idea is already published (Bone-MSCA, Sensors 2025) and X-ray vs MRI shows no accuracy gap, so both are dropped; an architecture-family screening from scratch (YOLOv8n, YOLOv10n, YOLO12n, YOLO26n) decides where a new module has room.

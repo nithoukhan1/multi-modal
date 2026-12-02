@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-02 (night) — C2 checks; robustness table completed (except ECR-M seed 2)
+
+* Robustness of ECR-B04 seed 0 and B2-scratch seed 1 computed locally from weights. ECR-M seed 2: wrong file received (report zip), weights requested again.
+* C2: directional-edge module already published (Bone-MSCA, Sensors 2025); MRI vs X-ray no accuracy gap; HBFMID max resolution 640 → three ideas dropped.
+* Architecture-family screening configs (YOLOv8n, YOLOv10n, YOLO12n, YOLO26n from scratch) built and smoke-tested; sent to you.
+
 ## 2026-12-02 (evening) — Gates C-G0 / C1 and full robustness table
 
 * 13 runs verified (commit 41fa497). 3 runs used an old notebook copy (no robustness step): weights requested.
