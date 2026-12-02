@@ -197,6 +197,7 @@ def main():
     ap.add_argument("--root", default=None)
     ap.add_argument("--thr-from", default=None, help="eval JSON of HBFMID validation (supplies the threshold)")
     ap.add_argument("--device", default=None)
+    ap.add_argument("--imgsz", type=int, default=640, help="inference size (FracAtlas scale diagnostic)")
     ap.add_argument("--letterbox", action="store_true",
                     help="FracAtlas: keep aspect ratio (default: stretch to 640x640 like HBFMID preprocessing)")
     ap.add_argument("--out", required=True)
@@ -214,8 +215,8 @@ def main():
         res["operating_threshold"] = thr
         res["within_pair"] = within_pair_accuracy(rows, thr)
     else:
-        rows = run(a.weights, fracatlas_items(a.root), device=a.device, stretch=not a.letterbox)
-        res["resize"] = "letterbox" if a.letterbox else "stretch_640"
+        rows = run(a.weights, fracatlas_items(a.root), device=a.device, stretch=not a.letterbox, imgsz=a.imgsz)
+        res["resize"] = ("letterbox" if a.letterbox else "stretch") + f"_{a.imgsz}"
         thr = json.loads(Path(a.thr_from).read_text())["operating_threshold"] if a.thr_from else 0.25
         frac_rows = [r for r in rows if r["fractured"]]
         res["fracture_agnostic"] = evaluate_rows(frac_rows, frac_map, ["fracture"], nc=1)

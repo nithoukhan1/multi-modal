@@ -1,0 +1,52 @@
+{
+ "weights": "results/weights/B2_yolo11n_flat_s0_best.pt",
+ "dataset": "fracatlas",
+ "resize": "letterbox_1600",
+ "fracture_agnostic": {
+  "mAP50": 0.08584853011255059,
+  "mAP50_95": 0.022948629585340885,
+  "per_class": {
+   "fracture": {
+    "AP50": 0.08584853011255059,
+    "AP50_95": 0.022948629585340885,
+    "P": 0.23452698120350549,
+    "R": 0.13928182807399347,
+    "n_gt": 919
+   }
+  },
+  "f1_best_conf": 0.05305305305305305
+ },
+ "excluded_exif_rotated": [
+  "Fractured/IMG0002588.jpg",
+  "Fractured/IMG0002628.jpg",
+  "Non_fractured/IMG0000428.jpg",
+  "Non_fractured/IMG0000429.jpg",
+  "Non_fractured/IMG0000435.jpg",
+  "Non_fractured/IMG0000436.jpg",
+  "Non_fractured/IMG0000439.jpg",
+  "Non_fractured/IMG0000679.jpg",
+  "Non_fractured/IMG0000680.jpg",
+  "Non_fractured/IMG0000726.jpg",
+  "Non_fractured/IMG0000789.jpg",
+  "Non_fractured/IMG0001169.jpg",
+  "Non_fractured/IMG0001268.jpg",
+  "Non_fractured/IMG0001490.jpg",
+  "Non_fractured/IMG0001753.jpg",
+  "Non_fractured/IMG0001803.jpg",
+  "Non_fractured/IMG0001825.jpg",
+  "Non_fractured/IMG0001853.jpg",
+  "Non_fractured/IMG0001861.jpg",
+  "Non_fractured/IMG0001864.jpg",
+  "Non_fractured/IMG0001878.jpg",
+  "Non_fractured/IMG0001988.jpg",
+  "Non_fractured/IMG0002026.jpg",
+  "Non_fractured/IMG0002288.jpg",
+  "Non_fractured/IMG0002289.jpg"
+ ],
+ "operating_threshold": 0.34534534534534533,
+ "n_fractured": 715,
+ "n_normal": 3343,
+ "fp_per_normal_image": 0.07268920131618307,
+ "image_sensitivity": 0.1972027972027972,
+ "image_specificity": 0.937182171702064
+}
