@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-02 — ECR-Frac go/no-go: NO-GO
+
+* ECR-M (ECR-Frac) and ECR-B03 (uniform consistency control), seed 0, verified (commit fe43c47).
+* Held-out-corruption mean mAP50-95: ECR-M 0.396, ECR-B03 0.425, ECR-B01 (corruption augmentation) 0.444 (s0) / 0.414 (3-seed mean). Clean: ECR-M 0.485 vs ECR-B01 0.505. All three go conditions failed → ECR-Frac stopped.
+* Options A (robustness benchmark/analysis paper, recommended), B (PDAD-style degradation predictor), C (new idea) sent for decision. Report: `experiments/S6_ECR_ROUND1_REPORT.md`.
+
 ## 2026-12-01 (later) — ECR-Frac implemented
 
 * `src/ecr_frac/consistency.py`: two-view training (clean + corrupted per batch; region/context/whole corruption on GPU), localisation consistency (DFL KL) weighted by teacher IoU × (1 + γ·evidence degraded), subtype consistency term; `ECRTrainer`.

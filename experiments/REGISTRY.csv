@@ -67,5 +67,5 @@ ECR_D00_D01_D02_B2_s0-s2,ECR-G1,src/ecr_frac/diagnostics.py,"0,1,2",COMPLETE_VER
 ECR_B01_yolo11n_corruptaug_s0,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,0,COMPLETE_VERIFIED,14f9eed,see experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md
 ECR_B01_yolo11n_corruptaug_s1,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,1,COMPLETE_VERIFIED,14f9eed,see experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md
 ECR_B01_yolo11n_corruptaug_s2,ECR-B01,configs/ECR_B01_yolo11n_corruptaug.yaml,2,COMPLETE_VERIFIED,14f9eed,see experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md
-ECR_B03_uniform_consistency_s0,ECR-round1,configs/ECR_B03_uniform_consistency.yaml,0,NEXT,,uniform consistency control
-ECR_M_ecr_frac_s0,ECR-round1,configs/ECR_M_ecr_frac.yaml,0,NEXT,,ECR-Frac full method; go rule: >= ECR-B01 +0.03 held-out mAP50-95 and > ECR-B03
+ECR_B03_uniform_consistency_s0,ECR-round1,configs/ECR_B03_uniform_consistency.yaml,0,COMPLETE_VERIFIED,fe43c47,NO-GO for ECR-Frac; see experiments/S6_ECR_ROUND1_REPORT.md
+ECR_M_ecr_frac_s0,ECR-round1,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,fe43c47,NO-GO for ECR-Frac; see experiments/S6_ECR_ROUND1_REPORT.md

@@ -16,7 +16,8 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 3 | Protocol freeze (settings, metrics, success criteria, registry) | 🟡 draft `experiments/PROTOCOL.md`, awaiting your approval | `experiments/PROTOCOL.md`, `REGISTRY.csv` | G3 you approve | 1 |
 | 4 | Implementation + unit tests | ✅ 33/33 tests pass; GPU smoke run passes; 19 configs | `src/mf_yolo/`, `tests/`, `configs/`, notebook | G4 tests + smoke pass | 1–2 |
 | 5 | MF-YOLO (morphology-factorized head) experiments | ⛔ STOPPED 2026-11-30: no gain at 100/50/25% data (`experiments/S4_LOWDATA_AND_ECR_G1_REPORT.md`) | negative result on record | — | done |
-| 5b | ECR-Frac (evidence-conditioned region/context consistency) | 🟡 Gate ECR-G1 (region-vs-context) PASS; ECR-B01 (corruption augmentation) done; Gate ECR-G2 (novelty) PASS scoped; next: implement ECR-Frac + controls (awaiting OK) | `experiments/S5_ECR_B01_AND_NOVELTY_REPORT.md` | ECR-M go/no-go | — |
+| 5b | ECR-Frac (evidence-conditioned region/context consistency) | ⛔ STOPPED 2026-12-02: no gain over ECR-B01 corruption augmentation (`experiments/S6_ECR_ROUND1_REPORT.md`) | negative result on record | — | done |
+| 5c | Next direction | 🟡 decision pending: A robustness benchmark/analysis paper (recommended), B degradation-predictor head, C new idea | `experiments/S6_ECR_ROUND1_REPORT.md` §5 | your choice | — |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
 | 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
