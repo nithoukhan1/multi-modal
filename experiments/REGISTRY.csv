@@ -97,11 +97,11 @@ FE_full_yolo11n_scratch_s1,FE-S1,configs/FE_full_yolo11n_scratch.yaml,1,DROPPED,
 FE_A_yolo11n_scratch_s0,FE-S1,configs/FE_A_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,mAP50 0.898 / mAP50-95 0.485; see experiments/S9_FRACEVI_BATCH1_REPORT.md
 FE_A_yolo11n_scratch_s1,FE-S1,configs/FE_A_yolo11n_scratch.yaml,1,DROPPED,,Module A as built hurts; redesign pending
 FE_D_yolo11n_scratch_s0,FE-S1,configs/FE_D_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,0.892 / 0.497; see S9 report
-FE_D_yolo11n_scratch_s1,FE-S1,configs/FE_D_yolo11n_scratch.yaml,1,READY,,Batch 2: paired control for B
+FE_D_yolo11n_scratch_s1,FE-S1,configs/FE_D_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,24d06c3,0.904 / 0.494; two-seed gate FAIL (S10)
 FE_BD_yolo11n_scratch_s0,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,0.925 / 0.492; recall 0.888; see S9 report
-FE_BD_yolo11n_scratch_s1,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,1,READY,,Batch 2: decides B + D
+FE_BD_yolo11n_scratch_s1,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,24d06c3,0.909 / 0.515; two-seed gate FAIL (S10)
 FE_C_yolo11n_scratch_s0,FE-S1,configs/FE_C_yolo11n_scratch.yaml,0,COMPLETE_LOG_ONLY,9ea5f86,final fp16 validation crashed (fixed); 0.896 / 0.505 from training log
-FE_C_yolo11n_scratch_s1,FE-S1,configs/FE_C_yolo11n_scratch.yaml,1,READY,,Batch 2: second seed for quality head
+FE_C_yolo11n_scratch_s1,FE-S1,configs/FE_C_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,24d06c3,0.883 / 0.512; two-seed gate FAIL (S10)
 FE_AD_yolo11n_scratch_s0,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,0,DROPPED,,contains Module A as built
 FE_AD_yolo11n_scratch_s1,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,1,DROPPED,,contains Module A as built
 FE_ABD_yolo11n_scratch_s0,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,0,DROPPED,,contains Module A as built

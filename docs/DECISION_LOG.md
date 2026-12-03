@@ -31,6 +31,8 @@
 | 2026-12-03 | Batch 2 = seed 1 of B+D, D (paired control for B) and C | Adopted | B+D is the only positive signal; gate needs two seeds |
 | 2026-12-03 | Screening metrics of the two crashed runs taken from the per-epoch validation log, no retraining | Adopted | Log values equal the report values on the three complete runs |
 
+| 2026-12-03 | Stop FracEvi-YOLO: no variant passes the two-seed gate | Adopted (pre-registered rule) | `experiments/S10_FRACEVI_BATCH2_VERDICT.md` |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

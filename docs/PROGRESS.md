@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (Batch 2) — FracEvi-YOLO stopped: two-seed screening gate failed
+
+* Seed 1 paired with YOLO11n seed 1 (0.918 / 0.523): B+D 0.909 / 0.515, D 0.904 / 0.494, C 0.883 / 0.512.
+* Two-seed mean differences: B+D +0.75 mAP50 / −1.3 mAP50-95; D −1.1 / −2.15; C −1.9 / −0.8. All fail. B+D's seed-0 gain was seed noise; robustness equal to baseline.
+* Cross-attempt finding: fractures are found (pooled fracture AP50 0.896) but box edges are imprecise (pooled AP50-95 0.409); changes tend to raise recall and loosen boxes.
+* Rethink options R1 (reproduce LiteFracNet's cross-scale neck), R2 (box-boundary-ambiguity method), R3 (data-centric / domain pretraining) sent for decision. Report: `experiments/S10_FRACEVI_BATCH2_VERDICT.md`.
+
 ## 2026-12-03 (late night) — FracEvi-YOLO Batch 1 (seed 0) analysed; fp16 crash fixed
 
 * FE_full and FE_C crashed at Ultralytics' final fp16 validation (quality head dtype; evidence head can overflow in fp16). Fixed, regression test added, 69/69 tests. Not seen locally because the local GPU trains without AMP. Their metrics recovered from the notebook training logs (checked against the complete runs).
