@@ -26,6 +26,10 @@
 | B2-scratch / M1-scratch | YOLO11n plain-head baseline / MF-YOLO trained from scratch (no pretrained weights, 300 epochs, LiteFracNet protocol) | `B2_yolo11n_scratch.yaml`, `M1_mf_yolo11n_scratch.yaml` |
 | Gate C-G0 | New-method track: scratch baseline reproduces ≈0.90 mAP50 with small seed spread | — |
 | ARCH_…_scratch | Architecture-family screening runs from scratch (YOLOv8n, YOLOv10n, YOLO12n, YOLO26n) | `configs/ARCH_*.yaml` |
+| FracEvi-YOLO | Fracture Evidence-aware YOLO: YOLO11n + Module A (orientation-selective strip kernels, ASK) + Module B (evidence-guided gated fusion, EGF) + Module C (distribution-guided box-quality head) + Module D (fracture-evidence head) | `FE_full_yolo11n_scratch.yaml` |
+| FE_A / FE_D / FE_C | FracEvi-YOLO ablations with one module only: A strip kernels, D evidence head, C box-quality head | `FE_A_…`, `FE_D_…`, `FE_C_…` |
+| FE_BD | Evidence head (D) + evidence-guided gated fusion (B); B cannot run without D because D supplies the evidence map | `FE_BD_yolo11n_scratch.yaml` |
+| FE_AD / FE_ABD | Incremental ablations: A+D, then A+B+D (full model adds C) | `FE_AD_…`, `FE_ABD_…` |
 | FEH-YOLO | YOLO11n + training-only Fracture-Evidence Heatmap supervision (new-method candidate rank 1) | `FEH_yolo11n_scratch.yaml` |
 | MF-YOLO v2 | Recall-preserving factorized head: standard class branch for assignment/boxes, factorized scores mixed in for ranking (new-method candidate rank 2) | `MF2_yolo11n_scratch.yaml` |
 | C1 / C2 | New-method track step 1 (MF-YOLO from scratch) / step 2 (new architecture module) | — |

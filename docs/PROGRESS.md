@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (night) — FracEvi-YOLO built and tested
+
+* Code in `src/fracevi/`: Module A `ASKBottleneck` (horizontal, vertical, 45° and 135° depthwise strip kernels, k = 11, per-pixel softmax selection) in backbone layers 6 and 8; Module D `EvidenceHead` on layers 4 and 6 (box-derived Gaussian targets, focal heat loss, weight 0.5); Module B `EGF` replaces the four neck Concat layers (zero-initialised gate, starts as an exact Concat); Module C `QualityNet` multiplies class scores by a quality learned from the box distributions.
+* Parameters: YOLO11n 2.59M; A 2.48M; D 2.74M in training (2.59M deployed, head dropped); B+D 2.74M; C 2.59M; full 2.63M (+1.4%).
+* 68/68 unit tests; GPU smoke training passes for full, A, B+D, C; evaluation and robustness scripts load the saved weights.
+* Configs `FE_{A,D,BD,C,AD,ABD,full}_yolo11n_scratch.yaml`; 14 screening runs registered (FE-S1, FE-S2). FEH and MF-YOLO v2 runs marked PAUSED.
+
 ## 2026-12-03 (evening) — Your request: integrated multi-module method
 
 * Module-by-module breakdown of published fracture method papers (LiteFracNet, FDEA-Net, BF-YOLOv11n, Fracture-YOLO, FracDetNet, SCFAST-YOLO).

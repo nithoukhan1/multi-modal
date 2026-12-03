@@ -23,6 +23,10 @@
 | 2026-12-02 | Do A (robustness benchmark) + B (degradation predictor) now; final goal C = new-method article on HBFMID | Adopted (your decision) | You need a new-method article for SCI JCR Q2/Q3 |
 | 2026-12-02 | New-method track uses the from-scratch protocol of LiteFracNet (300 epochs, SGD, no pretrained weights) | Adopted | Community comparison protocol; architectural priors matter more; smaller seed spread reported |
 
+| 2026-12-03 | Build FracEvi-YOLO (your approval: "Proceed and stepwise guide me") | Adopted | `notes/13_FRACEVI_YOLO_COMPLETE_PLAN.md` |
+| 2026-12-03 | Run the full model at seed 0 first, together with the single-module runs | Adopted | Earliest signal on whether the integrated method has headroom before spending quota on all ablations |
+| 2026-12-03 | Fixed settings before screening: strip length k = 11, evidence loss weight 0.5, evidence target width 0.25 × box size; no tuning on validation | Adopted | Avoids over-fitting the 128-image validation set |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

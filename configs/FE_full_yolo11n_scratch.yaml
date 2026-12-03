@@ -1,0 +1,32 @@
+# FracEvi-YOLO ablation — FracEvi-YOLO full: A + B + C + D. YOLO11n, FROM SCRATCH, 300 epochs.
+id: FE_full_yolo11n_scratch
+method: fracevi
+model: yolo11n.yaml
+fracevi:
+  ask: true
+  evidence: true
+  egf: true
+  quality: true
+  k: 11
+  lambda_e: 0.5
+  sigma_scale: 0.25
+train:
+  epochs: 300
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true
