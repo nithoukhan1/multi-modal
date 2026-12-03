@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (evening) — Your request: integrated multi-module method
+
+* Module-by-module breakdown of published fracture method papers (LiteFracNet, FDEA-Net, BF-YOLOv11n, Fracture-YOLO, FracDetNet, SCFAST-YOLO).
+* Proposed FracEvi-YOLO: A orientation-selective strip-kernel block, B evidence-guided gated fusion neck, C distribution-guided quality head, D fracture-evidence head (FEH), E corruption-augmentation recipe. MF-YOLO v2 left out. Plan and odds in `notes/12_FRACEVI_YOLO_DESIGN.md`. FEH/MF2 screening runs paused at your request.
+
 ## 2026-12-03 (later) — New-method analysis; FEH-YOLO and MF-YOLO v2 built
 
 * Analysis `notes/11_NEW_METHOD_IDEAS.md`: why published gains look large (single runs, ±0.9 seed spread), publishable standard = 5 paired seeds + paired t-test (LiteFracNet's standard), ranked ideas.
