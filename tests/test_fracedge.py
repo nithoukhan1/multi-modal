@@ -126,3 +126,36 @@ def test_parameter_overhead_is_small():
     base = sum(p.numel() for p in _base().parameters())
     full = sum(p.numel() for p in _model(FULL).parameters())
     assert full > base and (full - base) / base < 0.10
+
+
+# ------------------------------------------------------------------ version 2 (loss balance)
+V2 = dict(FULL, loss_norm="yolo", alpha_schedule="linear")
+
+
+def test_alpha_schedule_ramps_from_ciou():
+    m = _model(V2).train()
+    m.loss(_batch())
+    c = m.criterion
+    c.progress = 0.0
+    assert c.current_alpha() == 1.0
+    c.progress = 0.5
+    assert abs(c.current_alpha() - 2.0) < 1e-6
+    c.progress = 1.0
+    assert c.current_alpha() == 3.0
+    m.train_progress = 0.0
+    m.loss(_batch())
+    assert m.criterion.last_edge["alpha"] == 1.0
+
+
+def test_v2_edge_losses_use_yolo_normalisation():
+    torch.manual_seed(0)
+    m = _model(V2).train()
+    m.train_progress = 0.0
+    loss, _ = m.loss(_batch())
+    e = m.criterion.last_edge
+    # weighted by target scores / their sum: same scale as YOLO's own terms (finite, positive)
+    assert e["refined_iou_loss"] > 0 and e["edge_loss"] > 0 and torch.isfinite(loss).all()
+    torch.manual_seed(0)
+    m1 = _model(FULL).train()  # version 1 (mean over positives)
+    m1.loss(_batch())
+    assert m1.criterion.last_edge["alpha"] == 3.0

@@ -36,6 +36,9 @@
 | 2026-12-03 | Build FracEdge-YOLO (your approval: "proceed") | Adopted | `notes/16_FRACEDGE_YOLO_COMPLETE_PLAN.md` |
 | 2026-12-03 | Fixed before screening: Alpha-CIoU α = 3, edge range ±8 px in 2-px steps, 5 along-edge points, top-300 refined per image; primary metric mAP50-95 | Adopted | No tuning on the 128-image validation set |
 
+| 2026-12-03 | FracEdge-YOLO version 2: balanced M3 losses (YOLO-style weighting, total localisation weight unchanged) and α ramp 1 → 3; version-1 seed-1 runs dropped | Adopted | Training logs showed 3–5× loss imbalance and slow early training (`experiments/S11_FRACEDGE_E2_REPORT.md`) |
+| 2026-12-03 | Add null control EDGE_none (custom code path, all modules off) | Adopted | Checks whether the custom training path itself lowers accuracy |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

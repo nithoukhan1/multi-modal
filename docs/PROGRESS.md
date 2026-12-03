@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (night) — FracEdge-YOLO batch E2 (seed 0); version 2 with balanced losses
+
+* Seed 0 vs YOLO11n (0.899 / 0.510): full 0.900 / 0.487; M3+M4 0.882 / 0.485; M1+M2 0.904 / 0.499; M4 0.875 / 0.489.
+* Cause found in training logs: M3 losses 3–5× larger than YOLO's (box loss 5.3 vs 1.0); fixed α = 3 slows early training (epoch 50: 0.076 vs 0.189).
+* Version 2 (fixed before running): YOLO-style weighting, total localisation weight unchanged, α ramps 1 → 3. 83/83 tests; GPU check: epoch-1 losses equal the null control. Null control `EDGE_none` added. Report `experiments/S11_FRACEDGE_E2_REPORT.md`.
+
 ## 2026-12-03 (evening) — FracEdge-YOLO approved and built
 
 * Your approval ("proceed"). Complete plan: `notes/16_FRACEDGE_YOLO_COMPLETE_PLAN.md`.

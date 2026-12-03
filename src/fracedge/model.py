@@ -99,21 +99,31 @@ class FracEdgeModel(DetectionModel):
         if preds is None:
             preds = self.forward(batch["img"])
         self.criterion.brh = getattr(self, "brh", None)  # module reference only during the call (not pickled)
+        self.criterion.progress = getattr(self, "train_progress", 1.0)
         try:
             return self.criterion(preds, batch)
         finally:
             self.criterion.brh = None
 
 
+def _set_progress(trainer):
+    """Training progress (0 at the first epoch, 1 at the last) for the alpha schedule of M4."""
+    from ultralytics.utils.torch_utils import unwrap_model
+    unwrap_model(trainer.model).train_progress = trainer.epoch / max(trainer.epochs - 1, 1)
+
+
 class AlphaBboxLoss(BboxLoss):
-    """Ultralytics BboxLoss with the CIoU term replaced by Alpha-CIoU (M4)."""
+    """Ultralytics BboxLoss with the CIoU term replaced by Alpha-CIoU (M4; alpha = 1 is the ordinary CIoU).
+    Also records the assigner's target scores so that M3's losses can be weighted exactly like YOLO's own."""
 
     def __init__(self, reg_max: int = 16, alpha: float = 3.0):
         super().__init__(reg_max)
         self.alpha = alpha
+        self.last_scores = self.last_scores_sum = None
 
     def forward(self, pred_dist, pred_bboxes, anchor_points, target_bboxes, target_scores, target_scores_sum,
                 fg_mask, imgsz, stride):
+        self.last_scores, self.last_scores_sum = target_scores, target_scores_sum
         fg = fg_mask.nonzero(as_tuple=True)
         weight = target_scores[fg].sum(-1, keepdim=True)
         iou = alpha_ciou(pred_bboxes[fg], target_bboxes[fg], self.alpha)[..., None]
@@ -124,21 +134,39 @@ class AlphaBboxLoss(BboxLoss):
 
 
 class FracEdgeLoss(v8DetectionLoss):
-    """Detection loss + M3 refined-box and edge losses; M4 switches IoU terms to Alpha-CIoU."""
+    """Detection loss + M3 refined-box and edge losses; M4 switches IoU terms to Alpha-CIoU.
+
+    cfg["loss_norm"]:      "mean" (version 1, batch E2): M3 terms averaged over positive boxes, unweighted.
+                           "yolo" (version 2): M3 terms weighted by the assigner's target scores and divided by their
+                           sum, exactly like YOLO's own box and DFL terms (same scale and focus), and the box and
+                           DFL gains are shared half/half between coarse and refined terms, so the total weight of
+                           localisation equals YOLO's.
+    cfg["alpha_schedule"]: "fixed" (version 1): alpha from the first epoch.
+                           "linear" (version 2): alpha rises from 1 (ordinary CIoU) to `alpha` over training, so early
+                           training (low overlaps) is not slowed down.
+    """
 
     def __init__(self, model, tal_topk: int = 10):
         super().__init__(model, tal_topk)
         cfg = model.fracedge_cfg
-        self.alpha = float(cfg.get("alpha", 3.0)) if cfg.get("alpha_iou") else 1.0
-        if self.alpha != 1.0:
-            self.bbox_loss = AlphaBboxLoss(self.reg_max, self.alpha).to(self.device)
+        self.alpha_max = float(cfg.get("alpha", 3.0)) if cfg.get("alpha_iou") else 1.0
+        self.schedule = cfg.get("alpha_schedule", "fixed")
+        self.norm = cfg.get("loss_norm", "mean")
+        self.bbox_loss = AlphaBboxLoss(self.reg_max, self.alpha_max).to(self.device)
+        self.progress = 1.0  # training progress in [0, 1], set by the model before each call
         self.brh = None
         self.last_edge = {}
 
+    def current_alpha(self) -> float:
+        if self.alpha_max == 1.0 or self.schedule == "fixed":
+            return self.alpha_max
+        return 1.0 + (self.alpha_max - 1.0) * min(max(self.progress, 0.0), 1.0)
+
     def loss(self, preds, batch):
         bs = preds["boxes"].shape[0]
-        (fg_mask, _, target_bboxes, anchor_points, stride_tensor), loss, items = \
-            self.get_assigned_targets_and_loss(preds, batch)
+        alpha = self.current_alpha()
+        self.bbox_loss.alpha = alpha
+        (fg_mask, _, target_bboxes, anchor_points, stride_tensor), loss, items =             self.get_assigned_targets_and_loss(preds, batch)
         if self.brh is None or "edge_feat" not in preds:
             return loss * bs, items
         b, a = fg_mask.nonzero(as_tuple=True)
@@ -148,11 +176,22 @@ class FracEdgeLoss(v8DetectionLoss):
                 coarse = (self.bbox_decode(anchor_points, pred_distri.float()) * stride_tensor)[b, a]
             tgt = target_bboxes[b, a].float()
             logits, refined = self.brh(preds["edge_feat"], coarse, b, preds["img_hw"])
-            l_iou = (1.0 - alpha_ciou(refined.float(), tgt, self.alpha)).mean()
-            l_edge = self.brh.edge_loss(logits, self.brh.edge_targets(coarse, tgt)).mean()
-            loss = loss + torch.stack([l_iou * self.hyp.box, l_iou.new_zeros(()), l_edge * self.hyp.dfl])
+            r_iou = 1.0 - alpha_ciou(refined.float(), tgt, alpha)                          # (N,)
+            r_edge = self.brh.edge_loss(logits, self.brh.edge_targets(coarse, tgt)).mean(-1)  # (N,)
+            if self.norm == "yolo":
+                w = self.bbox_loss.last_scores[b, a].sum(-1).float()
+                tss = self.bbox_loss.last_scores_sum.float()
+                l_iou, l_edge = (r_iou * w).sum() / tss, (r_edge * w).sum() / tss
+            else:
+                l_iou, l_edge = r_iou.mean(), r_edge.mean()
+            add = torch.stack([l_iou * self.hyp.box, l_iou.new_zeros(()), l_edge * self.hyp.dfl])
+            if self.norm == "yolo":  # keep YOLO's total localisation weight: half coarse, half refined
+                keep = loss.new_tensor([0.5, 1.0, 0.5])
+                loss = loss * keep + add * (1.0 - keep)
+            else:
+                loss = loss + add
             self.last_edge = {"refined_iou_loss": float(l_iou.detach()), "edge_loss": float(l_edge.detach()),
-                              "mean_abs_move_px": float((refined - coarse).abs().mean().detach())}
+                              "mean_abs_move_px": float((refined - coarse).abs().mean().detach()), "alpha": alpha}
         return loss * bs, dict(zip(self.loss_names, loss.detach()))
 
 
@@ -160,6 +199,10 @@ class FracEdgeTrainer(DetectionTrainer):
     """Set FracEdgeTrainer.fracedge = {...} before training."""
 
     fracedge: dict = {}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.add_callback("on_train_epoch_start", _set_progress)
 
     def get_model(self, cfg=None, weights=None, verbose=True):
         model = self.set_model_names_for_load(

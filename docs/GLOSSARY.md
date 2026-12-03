@@ -28,6 +28,8 @@
 | ARCH_…_scratch | Architecture-family screening runs from scratch (YOLOv8n, YOLOv10n, YOLO12n, YOLO26n) | `configs/ARCH_*.yaml` |
 | FracEdge-YOLO | Fracture Edge-precise YOLO (approved 2026-12-03): YOLO11n + M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection + M3 Border Refinement Head + M4 High-Precision Box Objective | `notes/15_FRACEDGE_YOLO_DESIGN.md` |
 | EDGE_full / EDGE_M34 / EDGE_M12 / EDGE_M4 | FracEdge-YOLO runs: all four modules / M3 Border Refinement Head + M4 High-Precision Box Objective / M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection / M4 only | `configs/EDGE_*_yolo11n_scratch.yaml` |
+| EDGE2_* | FracEdge-YOLO version 2: M3 losses weighted and normalised like YOLO's own (total localisation weight unchanged); M4 alpha rises from 1 to 3 over training | `configs/EDGE2_*_yolo11n_scratch.yaml` |
+| EDGE_none | Null control: FracEdge-YOLO code path with every module switched off (must equal YOLO11n) | `configs/EDGE_none_yolo11n_scratch.yaml` |
 | EDGE_M1 / EDGE_M2 / EDGE_M3 | Single-module ablations (stage E4) | `configs/EDGE_M{1,2,3}_yolo11n_scratch.yaml` |
 | AP75 / AP85 | Average precision when a box must overlap its annotation by at least 75% / 85% (IoU) | — |
 | FracEvi-YOLO | Fracture Evidence-aware YOLO: YOLO11n + Module A (orientation-selective strip kernels, ASK) + Module B (evidence-guided gated fusion, EGF) + Module C (distribution-guided box-quality head) + Module D (fracture-evidence head) | `FE_full_yolo11n_scratch.yaml` |
