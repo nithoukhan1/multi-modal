@@ -98,6 +98,10 @@ def main():
         from fracevi.model import FracEviTrainer
         FracEviTrainer.fracevi = dict(cfg.get("fracevi", {}))
         extra["trainer"] = FracEviTrainer
+    elif method == "fracedge":  # FracEdge-YOLO modules M1-M4 (switches in cfg["fracedge"])
+        from fracedge.model import FracEdgeTrainer
+        FracEdgeTrainer.fracedge = dict(cfg.get("fracedge", {}))
+        extra["trainer"] = FracEdgeTrainer
     elif method == "feh":  # FEH-YOLO: training-only fracture-evidence heatmap supervision
         from .feh import FEHTrainer
         FEHTrainer.feh = dict(cfg.get("feh", {}))

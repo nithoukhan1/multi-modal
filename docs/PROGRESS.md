@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (evening) — FracEdge-YOLO approved and built
+
+* Your approval ("proceed"). Complete plan: `notes/16_FRACEDGE_YOLO_COMPLETE_PLAN.md`.
+* Code `src/fracedge/`: M1 `WaveletDown` (layers 3, 5, 17, 20), M2 `DetailInjection` (layer 2 → 16), M3 `BorderRefine` (±8 px, 2-px steps, 5×9 samples per edge), M4 Alpha-CIoU (α = 3). All zero-initialised: the assembled model gives exactly YOLO11n's output at start (tested).
+* 81/81 tests (12 new, incl. half-precision fused inference); GPU smoke runs pass for full, M3+M4, M1+M2, M4; evaluation, robustness and fp16 validation load the weights. Parameters 2.78 M (+7.3%); smoke speed equal to YOLO11n.
+* Configs `EDGE_{full,M34,M12,M4,M1,M2,M3}_yolo11n_scratch.yaml`; stage E2 (seed 0) and E3 (seed 1) registered.
+
 ## 2026-12-03 (afternoon) — Deep analysis after FracEvi-YOLO; new integrated method proposed
 
 * Your feedback: one integrated multi-module method is required, not single techniques.

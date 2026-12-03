@@ -106,3 +106,11 @@ FE_AD_yolo11n_scratch_s0,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,0,DROPPED,,con
 FE_AD_yolo11n_scratch_s1,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,1,DROPPED,,contains Module A as built
 FE_ABD_yolo11n_scratch_s0,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,0,DROPPED,,contains Module A as built
 FE_ABD_yolo11n_scratch_s1,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,1,DROPPED,,contains Module A as built
+EDGE_full_yolo11n_scratch_s0,EDGE-E2,configs/EDGE_full_yolo11n_scratch.yaml,0,READY,,FracEdge-YOLO full (M1-M4); gate in notes/16
+EDGE_M34_yolo11n_scratch_s0,EDGE-E2,configs/EDGE_M34_yolo11n_scratch.yaml,0,READY,,M3 Border Refinement Head + M4 High-Precision Box Objective; gate in notes/16
+EDGE_M12_yolo11n_scratch_s0,EDGE-E2,configs/EDGE_M12_yolo11n_scratch.yaml,0,READY,,M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection; gate in notes/16
+EDGE_M4_yolo11n_scratch_s0,EDGE-E2,configs/EDGE_M4_yolo11n_scratch.yaml,0,READY,,M4 High-Precision Box Objective only; gate in notes/16
+EDGE_full_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_full_yolo11n_scratch.yaml,1,READY,,FracEdge-YOLO full (M1-M4); gate in notes/16
+EDGE_M34_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M34_yolo11n_scratch.yaml,1,READY,,M3 Border Refinement Head + M4 High-Precision Box Objective; gate in notes/16
+EDGE_M12_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M12_yolo11n_scratch.yaml,1,READY,,M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection; gate in notes/16
+EDGE_M4_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M4_yolo11n_scratch.yaml,1,READY,,M4 High-Precision Box Objective only; gate in notes/16

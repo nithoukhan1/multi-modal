@@ -33,6 +33,9 @@
 
 | 2026-12-03 | Stop FracEvi-YOLO: no variant passes the two-seed gate | Adopted (pre-registered rule) | `experiments/S10_FRACEVI_BATCH2_VERDICT.md` |
 
+| 2026-12-03 | Build FracEdge-YOLO (your approval: "proceed") | Adopted | `notes/16_FRACEDGE_YOLO_COMPLETE_PLAN.md` |
+| 2026-12-03 | Fixed before screening: Alpha-CIoU α = 3, edge range ±8 px in 2-px steps, 5 along-edge points, top-300 refined per image; primary metric mAP50-95 | Adopted | No tuning on the 128-image validation set |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).
