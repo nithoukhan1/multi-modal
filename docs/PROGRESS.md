@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (afternoon) — Deep analysis after FracEvi-YOLO; new integrated method proposed
+
+* Your feedback: one integrated multi-module method is required, not single techniques.
+* New local measurements on YOLO11n weights: median IoU of found fracture boxes 0.735; edge error 5–7 px (below the 8-px grid), random, no bias; small fractures worst (median IoU 0.689 vs 0.778); box voting after detection does not raise mAP50-95.
+* Proposed FracEdge-YOLO (Fracture Edge-precise YOLO): M1 Wavelet Detail-Preserving Downsampling, M2 High-Resolution Detail Injection, M3 Border Refinement Head, M4 High-Precision Box Objective — one chain aimed at box-edge precision. Design, novelty, ablation plan and odds in `notes/15_FRACEDGE_YOLO_DESIGN.md`. Awaiting approval.
+
 ## 2026-12-03 (Batch 2) — FracEvi-YOLO stopped: two-seed screening gate failed
 
 * Seed 1 paired with YOLO11n seed 1 (0.918 / 0.523): B+D 0.909 / 0.515, D 0.904 / 0.494, C 0.883 / 0.512.
