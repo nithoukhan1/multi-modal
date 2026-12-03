@@ -103,6 +103,19 @@ def test_full_model_eval_probabilities_and_reload():
         assert torch.allclose(m(x)[0], m2(x)[0], atol=1e-5)
 
 
+def test_full_model_half_precision_inference():
+    """Regression: Ultralytics final validation runs the fused model in fp16 (crashed in Module C)."""
+    m = _model(FULL).eval()
+    if torch.cuda.is_available():
+        m, x = m.cuda().half(), torch.rand(1, 3, 640, 640, device="cuda").half()
+    else:
+        m, x = m.to(torch.bfloat16), torch.rand(1, 3, 640, 640).to(torch.bfloat16)
+    m.fuse(verbose=False)
+    with torch.no_grad():
+        y, _ = m(x)
+    assert torch.isfinite(y.float()).all()
+
+
 def test_parameter_overhead_is_small():
     from ultralytics.nn.tasks import DetectionModel
     base = sum(p.numel() for p in DetectionModel("yolo11n.yaml", nc=10, verbose=False).parameters())

@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (late night) — FracEvi-YOLO Batch 1 (seed 0) analysed; fp16 crash fixed
+
+* FE_full and FE_C crashed at Ultralytics' final fp16 validation (quality head dtype; evidence head can overflow in fp16). Fixed, regression test added, 69/69 tests. Not seen locally because the local GPU trains without AMP. Their metrics recovered from the notebook training logs (checked against the complete runs).
+* Seed 0 versus YOLO11n seed 0 (0.899 / 0.510): A 0.898 / 0.485; D 0.892 / 0.497; B+D 0.925 / 0.492 (recall 0.888 vs 0.809, held-out corruption 0.328 vs 0.317); C 0.896 / 0.505; full 0.900 / 0.460.
+* Full model and Module A (as built) dropped. Batch 2 = seed 1 of B+D, D, C. Report: `experiments/S9_FRACEVI_BATCH1_REPORT.md`.
+
 ## 2026-12-03 (night) — FracEvi-YOLO built and tested
 
 * Code in `src/fracevi/`: Module A `ASKBottleneck` (horizontal, vertical, 45° and 135° depthwise strip kernels, k = 11, per-pixel softmax selection) in backbone layers 6 and 8; Module D `EvidenceHead` on layers 4 and 6 (box-derived Gaussian targets, focal heat loss, weight 0.5); Module B `EGF` replaces the four neck Concat layers (zero-initialised gate, starts as an exact Concat); Module C `QualityNet` multiplies class scores by a quality learned from the box distributions.

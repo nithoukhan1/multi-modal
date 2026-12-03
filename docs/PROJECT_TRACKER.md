@@ -18,7 +18,7 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 5 | MF-YOLO (morphology-factorized head) experiments | ⛔ STOPPED 2026-11-30: no gain at 100/50/25% data (`experiments/S4_LOWDATA_AND_ECR_G1_REPORT.md`) | negative result on record | — | done |
 | 5b | ECR-Frac (evidence-conditioned region/context consistency) | ⛔ STOPPED 2026-12-02: no gain over ECR-B01 corruption augmentation (`experiments/S6_ECR_ROUND1_REPORT.md`) | negative result on record | — | done |
 | 5c | A + B robustness benchmark paper | 🟡 all runs and robustness evaluations complete (3 seeds each); next: final test-set evaluation and writing | `experiments/S7_…`, `S8_…` | — | — |
-| 5d | C new-method track (from-scratch protocol) | 🟡 FracEvi-YOLO approved and built (4 modules, 68/68 tests, GPU smoke runs pass, +1.4% parameters). Stage S1 screening runs ready on Kaggle | `notes/13_FRACEVI_YOLO_COMPLETE_PLAN.md`, `src/fracevi/` | S1/S2 gate: ≥ +1.0 mAP50 two-seed mean vs YOLO11n scratch, mAP50-95 not lower | — |
+| 5d | C new-method track (from-scratch protocol) | 🟡 FracEvi-YOLO Batch 1 (seed 0) done: full model −5.0 mAP50-95 (dropped), Module A as built hurts (dropped, redesign), B+D +2.6 mAP50 but −1.8 mAP50-95, C and D neutral. Batch 2 (seed 1 of B+D, D, C) ready | `notes/13_FRACEVI_YOLO_COMPLETE_PLAN.md`, `experiments/S9_FRACEVI_BATCH1_REPORT.md` | S1/S2 gate: ≥ +1.0 mAP50 two-seed mean vs YOLO11n scratch, mAP50-95 not lower | — |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
 | 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |

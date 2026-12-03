@@ -92,17 +92,17 @@ FEH_yolo11n_scratch_s2,NM-screen,configs/FEH_yolo11n_scratch.yaml,2,PAUSED,,FEH-
 MF2_yolo11n_scratch_s0,NM-screen,configs/MF2_yolo11n_scratch.yaml,0,PAUSED,,MF-YOLO v2 screening; gate in notes/11
 MF2_yolo11n_scratch_s1,NM-screen,configs/MF2_yolo11n_scratch.yaml,1,PAUSED,,MF-YOLO v2 screening; gate in notes/11
 MF2_yolo11n_scratch_s2,NM-screen,configs/MF2_yolo11n_scratch.yaml,2,PAUSED,,MF-YOLO v2 screening; gate in notes/11
-FE_full_yolo11n_scratch_s0,FE-S1,configs/FE_full_yolo11n_scratch.yaml,0,READY,,FracEvi-YOLO full (A+B+C+D); gate in notes/13
-FE_full_yolo11n_scratch_s1,FE-S1,configs/FE_full_yolo11n_scratch.yaml,1,READY,,FracEvi-YOLO full (A+B+C+D); gate in notes/13
-FE_A_yolo11n_scratch_s0,FE-S1,configs/FE_A_yolo11n_scratch.yaml,0,READY,,Module A only (orientation-selective strip kernels); gate in notes/13
-FE_A_yolo11n_scratch_s1,FE-S1,configs/FE_A_yolo11n_scratch.yaml,1,READY,,Module A only (orientation-selective strip kernels); gate in notes/13
-FE_D_yolo11n_scratch_s0,FE-S1,configs/FE_D_yolo11n_scratch.yaml,0,READY,,Module D only (fracture-evidence head); gate in notes/13
-FE_D_yolo11n_scratch_s1,FE-S1,configs/FE_D_yolo11n_scratch.yaml,1,READY,,Module D only (fracture-evidence head); gate in notes/13
-FE_BD_yolo11n_scratch_s0,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,0,READY,,Modules B+D (evidence-guided gated fusion + evidence head); gate in notes/13
-FE_BD_yolo11n_scratch_s1,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,1,READY,,Modules B+D (evidence-guided gated fusion + evidence head); gate in notes/13
-FE_C_yolo11n_scratch_s0,FE-S1,configs/FE_C_yolo11n_scratch.yaml,0,READY,,Module C only (box-quality head); gate in notes/13
-FE_C_yolo11n_scratch_s1,FE-S1,configs/FE_C_yolo11n_scratch.yaml,1,READY,,Module C only (box-quality head); gate in notes/13
-FE_AD_yolo11n_scratch_s0,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,0,READY,,Modules A+D; gate in notes/13
-FE_AD_yolo11n_scratch_s1,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,1,READY,,Modules A+D; gate in notes/13
-FE_ABD_yolo11n_scratch_s0,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,0,READY,,Modules A+B+D; gate in notes/13
-FE_ABD_yolo11n_scratch_s1,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,1,READY,,Modules A+B+D; gate in notes/13
+FE_full_yolo11n_scratch_s0,FE-S1,configs/FE_full_yolo11n_scratch.yaml,0,COMPLETE_LOG_ONLY,9ea5f86,final fp16 validation crashed (fixed); 0.900 / 0.460 from training log; full model dropped
+FE_full_yolo11n_scratch_s1,FE-S1,configs/FE_full_yolo11n_scratch.yaml,1,DROPPED,,full model worse at seed 0 (S9 report)
+FE_A_yolo11n_scratch_s0,FE-S1,configs/FE_A_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,mAP50 0.898 / mAP50-95 0.485; see experiments/S9_FRACEVI_BATCH1_REPORT.md
+FE_A_yolo11n_scratch_s1,FE-S1,configs/FE_A_yolo11n_scratch.yaml,1,DROPPED,,Module A as built hurts; redesign pending
+FE_D_yolo11n_scratch_s0,FE-S1,configs/FE_D_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,0.892 / 0.497; see S9 report
+FE_D_yolo11n_scratch_s1,FE-S1,configs/FE_D_yolo11n_scratch.yaml,1,READY,,Batch 2: paired control for B
+FE_BD_yolo11n_scratch_s0,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,9ea5f86,0.925 / 0.492; recall 0.888; see S9 report
+FE_BD_yolo11n_scratch_s1,FE-S1,configs/FE_BD_yolo11n_scratch.yaml,1,READY,,Batch 2: decides B + D
+FE_C_yolo11n_scratch_s0,FE-S1,configs/FE_C_yolo11n_scratch.yaml,0,COMPLETE_LOG_ONLY,9ea5f86,final fp16 validation crashed (fixed); 0.896 / 0.505 from training log
+FE_C_yolo11n_scratch_s1,FE-S1,configs/FE_C_yolo11n_scratch.yaml,1,READY,,Batch 2: second seed for quality head
+FE_AD_yolo11n_scratch_s0,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,0,DROPPED,,contains Module A as built
+FE_AD_yolo11n_scratch_s1,FE-S2,configs/FE_AD_yolo11n_scratch.yaml,1,DROPPED,,contains Module A as built
+FE_ABD_yolo11n_scratch_s0,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,0,DROPPED,,contains Module A as built
+FE_ABD_yolo11n_scratch_s1,FE-S2,configs/FE_ABD_yolo11n_scratch.yaml,1,DROPPED,,contains Module A as built

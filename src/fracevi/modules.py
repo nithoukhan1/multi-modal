@@ -78,7 +78,13 @@ class EvidenceHead(nn.Module):
         nn.init.constant_(self.net[-1].bias, -4.6)  # start near "no evidence"
 
     def forward(self, x):
-        return self.net(x)
+        if self.training:
+            return self.net(x)
+        # inference: run in fp32 so a half-precision model cannot overflow (sum over 9*c products)
+        c1, c2 = self.net[0], self.net[2]
+        with torch.autocast(device_type=x.device.type, enabled=False):
+            h = F.silu(F.conv2d(x.float(), c1.weight.float(), c1.bias.float(), padding=1))
+            return F.conv2d(h, c2.weight.float(), c2.bias.float())
 
 
 class EGF(nn.Module):
@@ -128,4 +134,5 @@ class QualityNet(nn.Module):
         p = boxes.detach().float().view(B, 4, self.reg_max, A).softmax(2)
         top = p.topk(self.k, dim=2).values                    # (B,4,k,A)
         stat = torch.cat([top, top.mean(2, keepdim=True)], 2)  # (B,4,k+1,A)
-        return self.net(stat.view(B, 4 * (self.k + 1), A))
+        # match the MLP's dtype (half-precision validation/export runs the model in fp16)
+        return self.net(stat.view(B, 4 * (self.k + 1), A).to(self.net[0].weight.dtype))

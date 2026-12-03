@@ -27,6 +27,10 @@
 | 2026-12-03 | Run the full model at seed 0 first, together with the single-module runs | Adopted | Earliest signal on whether the integrated method has headroom before spending quota on all ablations |
 | 2026-12-03 | Fixed settings before screening: strip length k = 11, evidence loss weight 0.5, evidence target width 0.25 × box size; no tuning on validation | Adopted | Avoids over-fitting the 128-image validation set |
 
+| 2026-12-03 | Drop FracEvi-YOLO full model and Module A as built (replacing YOLO11n bottlenecks) after seed 0 | Adopted | Full −5.0 mAP50-95; A −2.5 and 30% slower (`experiments/S9_FRACEVI_BATCH1_REPORT.md`) |
+| 2026-12-03 | Batch 2 = seed 1 of B+D, D (paired control for B) and C | Adopted | B+D is the only positive signal; gate needs two seeds |
+| 2026-12-03 | Screening metrics of the two crashed runs taken from the per-epoch validation log, no retraining | Adopted | Log values equal the report values on the three complete runs |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).
