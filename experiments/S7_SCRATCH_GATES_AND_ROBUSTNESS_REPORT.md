@@ -33,12 +33,12 @@ Commit `41fa497`, Tesla T4, correct seeds/configs. Scratch runs: `model: yolo11n
 | B2 YOLO11n plain-head baseline (pretrained) | 0.507 ± 0.011 | 0.289 ± 0.033 (n=3) | 0.327 ± 0.009 (n=3) | 0.537 |
 | **ECR-B01 corruption augmentation** | 0.511 ± 0.007 | 0.484 ± 0.017 (n=3) | 0.414 ± 0.026 (n=3) | 0.644 |
 | ECR-B03 uniform consistency | 0.507 ± 0.008 | 0.466 ± 0.013 (n=3) | 0.397 ± 0.028 (n=3) | 0.654 |
-| ECR-M ECR-Frac (region/context consistency) | 0.515 ± 0.004 | 0.473 ± 0.011 (n=2) | 0.385 ± 0.015 (n=2) | 0.563 |
+| ECR-M ECR-Frac (region/context consistency) | 0.515 ± 0.004 | 0.468 ± 0.012 (n=3) | 0.384 ± 0.011 (n=3) | 0.588 |
 | ECR-B04 degradation predictor (after Gu & Chen 2026) | 0.513 ± 0.013 | 0.483 ± 0.009 (n=3) | 0.394 ± 0.013 (n=3) | 0.653 |
 | B2-scratch (no pretraining) | 0.509 ± 0.014 | 0.285 ± 0.021 (n=3) | 0.319 ± 0.017 (n=3) | 0.497 |
 | M1-scratch MF-YOLO (no pretraining) | 0.485 ± 0.001 | 0.277 ± 0.005 (n=3) | 0.303 ± 0.012 (n=3) | 0.495 |
 
-Updated 2026-12-02 with the robustness of ECR-B04 seed 0 and B2-scratch seed 1 (evaluated locally from their weights). ECR-M seed 2 is still missing (weights file not yet received).
+Updated 2026-12-02 with the robustness of ECR-B04 seed 0 and B2-scratch seed 1 (evaluated locally from their weights). ECR-M seed 2 added 2026-12-03 (evaluated locally from its weights); the table is now complete.
 
 **Reading:** standard corruption augmentation (ECR-B01) gives the whole robustness gain; consistency training (uniform or region-conditioned) and the degradation predictor add nothing on held-out corruptions. Clean accuracy is the same for all strategies (0.507–0.515). Pretraining does not change clean accuracy and changes robustness only slightly (held-out 0.327 vs 0.319).
 

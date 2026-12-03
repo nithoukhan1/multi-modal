@@ -81,8 +81,8 @@ ECR_B04_degradation_predictor_s2,A+B,configs/ECR_B04_degradation_predictor.yaml,
 ECR_B03_uniform_consistency_s1,A,configs/ECR_B03_uniform_consistency.yaml,1,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
 ECR_B03_uniform_consistency_s2,A,configs/ECR_B03_uniform_consistency.yaml,2,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
 ECR_M_ecr_frac_s1,A,configs/ECR_M_ecr_frac.yaml,1,COMPLETE_VERIFIED,41fa497,robustness paper seeds; see experiments/S7_SCRATCH_GATES_AND_ROBUSTNESS_REPORT.md
-ECR_M_ecr_frac_s2,A,configs/ECR_M_ecr_frac.yaml,2,COMPLETE_VERIFIED,41fa497,robustness paper seeds; robustness eval pending (old notebook copy)
-ARCH_yolov8n_scratch_s0,C2-screen,configs/ARCH_yolov8n_scratch.yaml,0,NEXT,,architecture-family screening from scratch
-ARCH_yolov10n_scratch_s0,C2-screen,configs/ARCH_yolov10n_scratch.yaml,0,NEXT,,architecture-family screening from scratch
-ARCH_yolo12n_scratch_s0,C2-screen,configs/ARCH_yolo12n_scratch.yaml,0,NEXT,,architecture-family screening from scratch
-ARCH_yolo26n_scratch_s0,C2-screen,configs/ARCH_yolo26n_scratch.yaml,0,NEXT,,architecture-family screening from scratch
+ECR_M_ecr_frac_s2,A,configs/ECR_M_ecr_frac.yaml,2,COMPLETE_VERIFIED,41fa497,robustness evaluated locally from weights 2026-12-03
+ARCH_yolov8n_scratch_s0,C2-screen,configs/ARCH_yolov8n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
+ARCH_yolov10n_scratch_s0,C2-screen,configs/ARCH_yolov10n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
+ARCH_yolo12n_scratch_s0,C2-screen,configs/ARCH_yolo12n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
+ARCH_yolo26n_scratch_s0,C2-screen,configs/ARCH_yolo26n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md

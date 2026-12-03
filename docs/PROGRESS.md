@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 — Architecture-family screening; robustness table complete
+
+* YOLOv8n / YOLOv10n / YOLO12n / YOLO26n from scratch (seed 0): mAP50 0.910 / 0.914 / 0.903 / 0.895 vs YOLO11n 0.908 ± 0.009 → no family ≥ +2 points.
+* ECR-M seed 2 robustness computed (0.381); ECR-M 3 seeds 0.384 ± 0.011 held-out.
+* Recommendation: write paper A now; last new-method test = reproduce LiteFracNet's cross-scale neck (C2b) under our protocol. Report: `experiments/S8_ARCH_SCREENING_REPORT.md`.
+
 ## 2026-12-02 (night) — C2 checks; robustness table completed (except ECR-M seed 2)
 
 * Robustness of ECR-B04 seed 0 and B2-scratch seed 1 computed locally from weights. ECR-M seed 2: wrong file received (report zip), weights requested again.
