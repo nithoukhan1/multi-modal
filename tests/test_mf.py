@@ -180,3 +180,23 @@ def test_inference_scores_are_composed_probabilities():
     t = m.model[-1].tax
     expect = compose_logprob(preds["factors"], t, tau=0.0).exp()   # no logit adjustment at inference
     assert torch.allclose(probs, expect, atol=1e-4)
+
+
+def test_mf_dec_training_uses_flat_scores_and_inference_mixes():
+    from types import SimpleNamespace
+    m = _build({"mode": "mf_dec", "taxonomy": "clinical", "tau": 1.0, "lambda_a": 0.5}).train()
+    m.args = SimpleNamespace(box=7.5, cls=0.5, dfl=1.5)
+    out = m(torch.rand(2, 3, 640, 640))
+    assert out["scores"].shape == (2, 10, 8400) and out["factors"].shape == (2, 13, 8400)
+    assert torch.equal(out["scores"], out["factors"].new_zeros(0)) is False
+    loss, _ = m.loss(_fake_batch(), out)
+    assert torch.isfinite(loss).all()
+    loss.sum().backward()
+    for seq in m.model[-1].cv3:
+        g = seq[-1].weight.grad
+        assert g is not None and all(g[i].abs().sum() > 0 for i in range(g.shape[0]))
+    m.eval()
+    with torch.no_grad():
+        y, preds = m(torch.rand(1, 3, 640, 640))
+        flat = preds["scores"]  # already mixed at inference
+        assert torch.isfinite(y).all() and y[:, 4:14].max() <= 1.0

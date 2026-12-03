@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-03 (later) — New-method analysis; FEH-YOLO and MF-YOLO v2 built
+
+* Analysis `notes/11_NEW_METHOD_IDEAS.md`: why published gains look large (single runs, ±0.9 seed spread), publishable standard = 5 paired seeds + paired t-test (LiteFracNet's standard), ranked ideas.
+* Implemented FEH-YOLO (`src/mf_yolo/feh.py`) and MF-YOLO v2 (`mode: mf_dec`); 57/57 tests; GPU smoke runs pass. Configs `FEH_yolo11n_scratch`, `MF2_yolo11n_scratch`.
+
 ## 2026-12-03 — Architecture-family screening; robustness table complete
 
 * YOLOv8n / YOLOv10n / YOLO12n / YOLO26n from scratch (seed 0): mAP50 0.910 / 0.914 / 0.903 / 0.895 vs YOLO11n 0.908 ± 0.009 → no family ≥ +2 points.

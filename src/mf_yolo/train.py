@@ -94,6 +94,10 @@ def main():
         from .model import MFTrainer
         MFTrainer.opts = dict(cfg["head"])
         extra["trainer"] = MFTrainer
+    elif method == "feh":  # FEH-YOLO: training-only fracture-evidence heatmap supervision
+        from .feh import FEHTrainer
+        FEHTrainer.feh = dict(cfg.get("feh", {}))
+        extra["trainer"] = FEHTrainer
     elif method == "ecr":  # ECR-Frac and its consistency control (two-view training)
         from ecr_frac.consistency import ECRTrainer
         ECRTrainer.ecr = dict(cfg["ecr"])

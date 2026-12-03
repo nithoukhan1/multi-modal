@@ -86,3 +86,9 @@ ARCH_yolov8n_scratch_s0,C2-screen,configs/ARCH_yolov8n_scratch.yaml,0,COMPLETE_V
 ARCH_yolov10n_scratch_s0,C2-screen,configs/ARCH_yolov10n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
 ARCH_yolo12n_scratch_s0,C2-screen,configs/ARCH_yolo12n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
 ARCH_yolo26n_scratch_s0,C2-screen,configs/ARCH_yolo26n_scratch.yaml,0,COMPLETE_VERIFIED,eac8865,no family >= +2 mAP50; see experiments/S8_ARCH_SCREENING_REPORT.md
+FEH_yolo11n_scratch_s0,NM-screen,configs/FEH_yolo11n_scratch.yaml,0,READY,,FEH-YOLO screening; gate in notes/11
+FEH_yolo11n_scratch_s1,NM-screen,configs/FEH_yolo11n_scratch.yaml,1,READY,,FEH-YOLO screening; gate in notes/11
+FEH_yolo11n_scratch_s2,NM-screen,configs/FEH_yolo11n_scratch.yaml,2,READY,,FEH-YOLO screening; gate in notes/11
+MF2_yolo11n_scratch_s0,NM-screen,configs/MF2_yolo11n_scratch.yaml,0,READY,,MF-YOLO v2 screening; gate in notes/11
+MF2_yolo11n_scratch_s1,NM-screen,configs/MF2_yolo11n_scratch.yaml,1,READY,,MF-YOLO v2 screening; gate in notes/11
+MF2_yolo11n_scratch_s2,NM-screen,configs/MF2_yolo11n_scratch.yaml,2,READY,,MF-YOLO v2 screening; gate in notes/11

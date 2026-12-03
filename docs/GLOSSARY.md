@@ -26,6 +26,8 @@
 | B2-scratch / M1-scratch | YOLO11n plain-head baseline / MF-YOLO trained from scratch (no pretrained weights, 300 epochs, LiteFracNet protocol) | `B2_yolo11n_scratch.yaml`, `M1_mf_yolo11n_scratch.yaml` |
 | Gate C-G0 | New-method track: scratch baseline reproduces ≈0.90 mAP50 with small seed spread | — |
 | ARCH_…_scratch | Architecture-family screening runs from scratch (YOLOv8n, YOLOv10n, YOLO12n, YOLO26n) | `configs/ARCH_*.yaml` |
+| FEH-YOLO | YOLO11n + training-only Fracture-Evidence Heatmap supervision (new-method candidate rank 1) | `FEH_yolo11n_scratch.yaml` |
+| MF-YOLO v2 | Recall-preserving factorized head: standard class branch for assignment/boxes, factorized scores mixed in for ranking (new-method candidate rank 2) | `MF2_yolo11n_scratch.yaml` |
 | C1 / C2 | New-method track step 1 (MF-YOLO from scratch) / step 2 (new architecture module) | — |
 | …_frac25 / …_frac50 | Same model trained on a fixed 25% / 50% of the training images (low-data test) | e.g. `M1_mf_yolo11n_frac25.yaml` |
 | _s0, _s1, _s2 | Random seed 0, 1, 2 of a run | — |

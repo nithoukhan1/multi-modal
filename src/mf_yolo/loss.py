@@ -71,7 +71,26 @@ class MFDetectionLoss(v8DetectionLoss):
         batch_size = preds["boxes"].shape[0]
         if h.loss_kind in ("cw", "focal"):
             return self._loss_reweighted(preds, batch)
-        (fg_mask, target_gt_idx, *_), loss, _ = self.get_assigned_targets_and_loss(preds, batch)
+        (fg_mask, target_gt_idx, target_bboxes, anchor_points, stride_tensor), loss, _ =             self.get_assigned_targets_and_loss(preds, batch)
+        if h.mode == "mf_dec" and preds.get("mf_scores") is not None:
+            cls_anchor = self._assigned_classes(batch, target_gt_idx, fg_mask, batch_size)
+            with torch.no_grad():  # soft targets as in task-aligned learning: one-hot class x IoU(pred, GT)
+                pb = self.bbox_decode(anchor_points, preds["boxes"].permute(0, 2, 1).float()) * stride_tensor
+                iou = torch.zeros(fg_mask.shape, device=pb.device)
+                if bool(fg_mask.any()):
+                    from ultralytics.utils.metrics import bbox_iou
+                    iou[fg_mask.bool()] = bbox_iou(pb[fg_mask.bool()], target_bboxes[fg_mask.bool()], xywh=False).view(-1).clamp(0, 1)
+                tgt = torch.zeros(*fg_mask.shape, self.nc, device=pb.device)
+                fgc = cls_anchor.clamp_min(0)
+                tgt.scatter_(2, fgc.unsqueeze(-1), iou.unsqueeze(-1))
+                tgt = tgt * fg_mask.unsqueeze(-1).float()
+            mf = preds["mf_scores"].permute(0, 2, 1).float()
+            l_mf = F.binary_cross_entropy_with_logits(mf, tgt, reduction="sum") / tgt.sum().clamp_min(1.0)
+            l_fac = self._aux_loss(preds["factors"], cls_anchor) if h.lambda_a > 0 else l_mf * 0.0
+            self.last_aux = float((l_mf + l_fac).detach())
+            loss = loss.clone()
+            loss[1] = loss[1] + self.hyp.cls * l_mf + h.lambda_a * l_fac
+            return loss * batch_size, dict(zip(self.loss_names, loss.detach()))
         if h.mode in ("mf", "flat_aux") and h.lambda_a > 0:
             cls_anchor = self._assigned_classes(batch, target_gt_idx, fg_mask, batch_size)
             aux = self._aux_loss(preds["factors"], cls_anchor)

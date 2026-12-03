@@ -25,7 +25,7 @@ def apply_head(model: DetectionModel, opts: dict) -> DetectionModel:
     """
     mode = opts.get("mode", "mf")
     tax = build_taxonomy(opts.get("taxonomy", "clinical"), seed=opts.get("random_seed", 1234)) \
-        if mode in ("mf", "flat_aux") else None
+        if mode in ("mf", "flat_aux", "mf_dec") else None
     old = model.model[-1]
     new = MFDetect.from_detect(old, mode=mode, tax=tax, tau=opts.get("tau", 0.0),
                                lambda_a=opts.get("lambda_a", 0.0), loss_kind=opts.get("loss_kind", "bce"),

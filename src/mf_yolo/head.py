@@ -19,7 +19,9 @@ import torch.nn as nn
 from ultralytics.nn.modules.head import Detect
 
 from . import HEALTHY_ID
-from .compose import compose
+import torch.nn.functional as F
+
+from .compose import compose, compose_logprob, logprob_to_logit
 from .taxonomy import TRAIN_COUNTS, Taxonomy
 
 
@@ -37,6 +39,8 @@ class MFDetect(Detect):
         head.loss_kind, head.focal_gamma = loss_kind, float(focal_gamma)
         if mode == "mf":
             head.nf = tax.n_factors
+        elif mode == "mf_dec":  # MF-YOLO v2: flat logits (assignment, boxes) + factor logits (ranking)
+            head.nf = head.nc + tax.n_factors
         elif mode == "flat_aux":
             head.nf = head.nc + tax.nG
         else:
@@ -56,7 +60,17 @@ class MFDetect(Detect):
             b = seq[-1].bias.data
             n_cells = (640 / float(self.stride[i])) ** 2 if float(self.stride[i]) > 0 else 6400.0
             p_any = min(5.0 / n_cells, 0.5)  # ~5 objects per image spread over the grid (Ultralytics rule)
-            if self.mode == "mf":
+            if self.mode == "mf_dec":
+                t = self.tax
+                b[: self.nc] = math.log(p_any / self.nc)
+                o = self.nc
+                b[o + t.sl_root.start] = math.log(p_any * 0.9)
+                b[o + t.sl_healthy.start] = math.log(p_any * 0.1)
+                b[o + t.sl_group.start:o + t.sl_group.stop] = t.log_prior_group.to(b)
+                b[o + t.sl_pattern.start:o + t.sl_pattern.stop] = t.log_prior_pattern.to(b)
+                if t.has_disp:
+                    b[o + t.sl_disp.start] = t.disp_prior_logit
+            elif self.mode == "mf":
                 t = self.tax
                 b[t.sl_root] = math.log(p_any * 0.9)
                 b[t.sl_healthy] = math.log(p_any * 0.1)
@@ -79,6 +93,17 @@ class MFDetect(Detect):
         boxes = torch.cat([box_head[i](x[i]).view(bs, 4 * self.reg_max, -1) for i in range(self.nl)], dim=-1)
         raw = torch.cat([cls_head[i](x[i]).view(bs, self.nf, -1) for i in range(self.nl)], dim=-1)
         tau = self.tau if self.training else 0.0
+        if self.mode == "mf_dec":
+            flat = raw[:, : self.nc]
+            factors = raw[:, self.nc:]
+            if self.training:
+                scores = flat  # task-aligned assignment and box learning use the standard class branch
+            else:  # ranking: geometric mean of flat and composed (factorized) probabilities
+                lp = compose_logprob(factors.float(), self.tax, tau=0.0)
+                lmix = 0.5 * (F.logsigmoid(flat.float()) + lp)
+                scores = logprob_to_logit(lmix).to(raw.dtype)
+            return {"boxes": boxes, "scores": scores, "feats": x, "factors": factors,
+                    "mf_scores": compose(factors, self.tax, tau=tau) if self.training else None}
         if self.mode == "mf":
             scores = compose(raw, self.tax, tau=tau).to(raw.dtype)
         elif self.mode == "flat_aux":
