@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-05 — All results in one table; FracAtlas failure check done
+
+* `experiments/S14_ALL_RESULTS_AND_FRACATLAS_CHECK.md` + figure `experiments/figures/all_runs_vs_noise.png`: every run, seed, mean and difference from baseline, with published numbers (base article, ASES 2025, LiteFracNet). The seed-0 baseline run (89.9 mAP50) is the lowest of five identical runs, which is why seed-0 comparisons looked like gains.
+* FracAtlas check: FracAtlas fractures are 2.2× smaller at 640 px (91 % of images are 373 × 454 px, wide view); contrast fixes do nothing; 3 × 3 tiling raises AP50 5.4 → 8.4 (scratch) / 6.9 → 10.0 (pretrained); a perfect zoom reaches only ≈ 14 %, so appearance (low resolution, blur, grey background, implants) is the larger cause; AP10 is 3–4× AP50 (box style).
+
 ## 2026-12-04 (later still) — Why published HBFMID papers report gains and we did not
 
 * Of 15 published records, 6 are classification papers, 3 benchmark existing YOLOs, 5 change the data or split (extra data, own split, k-fold, composite); only LiteFracNet is a new detector on the official split.
