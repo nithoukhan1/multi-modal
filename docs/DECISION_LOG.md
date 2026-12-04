@@ -41,6 +41,8 @@
 
 | 2026-12-04 | YOLO11n reference per seed = mean of the standard run and the control run (EDGE_none) at that seed; fixed before seed-1 results | Adopted | Same-seed runs differ by 1.0 mAP50-95 (`experiments/S12_FRACEDGE_V2_AND_CONTROL_REPORT.md`) |
 
+| 2026-12-04 | Stop FracEdge-YOLO: two-seed gate failed (M34 +0.4, full −0.6 mAP50-95) | Adopted (pre-registered rule) | `experiments/S13_FRACEDGE_GATE_AND_NOISE_REPORT.md` |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

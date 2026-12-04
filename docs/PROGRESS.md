@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-04 (later) — FracEdge-YOLO gate failed; noise limit of HBFMID validation measured
+
+* Seed-1 reference 0.916 / 0.509. Two-seed mean vs reference: M34 (border refinement head + high-precision box loss) −0.6 mAP50 / +0.4 mAP50-95; full 0.0 / −0.6; M3 alone neutral. Gate FAIL; FracEdge-YOLO stopped.
+* Five identical YOLO11n runs: mAP50-95 0.504 ± 0.012, range 2.9 points (same seed: 0.523 vs 0.494). Detecting +1 point needs ~24 seeds per arm; +3 needs 3. 23 variant runs: 0.497 ± 0.010.
+* Recommendation: re-target the method to cross-dataset generalisation (HBFMID → FracAtlas zero-shot AP50 ≈ 0.03–0.05; 4,083 test images). Report `experiments/S13_FRACEDGE_GATE_AND_NOISE_REPORT.md`. Awaiting your decision.
+
 ## 2026-12-04 — FracEdge-YOLO version 2 and control run (seed 0)
 
 * Control (our code, all modules off) 0.904 / 0.500 vs standard YOLO11n 0.899 / 0.510: no systematic cost (last-20 mean 0.482 vs 0.486), but same-seed runs differ by 1.0 → noise floor ±1. Reference per seed = mean of both runs (fixed before seed 1).
