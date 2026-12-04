@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-04 (later still) — Why published HBFMID papers report gains and we did not
+
+* Of 15 published records, 6 are classification papers, 3 benchmark existing YOLOs, 5 change the data or split (extra data, own split, k-fold, composite); only LiteFracNet is a new detector on the official split.
+* LiteFracNet's YOLO11 baseline (90.03) matches ours (90.8 ± 0.7); its +3.4 mAP50 gain is unverified (no code; single-run ablations).
+* Our own seed-0 runs would have shown +1.4 to +2.4 mAP50 "gains" for five methods if reported as single runs; the identical-model control alone showed +0.5. Analysis: `notes/17_PUBLISHED_GAINS_VS_OURS.md`.
+
 ## 2026-12-04 (later) — FracEdge-YOLO gate failed; noise limit of HBFMID validation measured
 
 * Seed-1 reference 0.916 / 0.509. Two-seed mean vs reference: M34 (border refinement head + high-precision box loss) −0.6 mAP50 / +0.4 mAP50-95; full 0.0 / −0.6; M3 alone neutral. Gate FAIL; FracEdge-YOLO stopped.
