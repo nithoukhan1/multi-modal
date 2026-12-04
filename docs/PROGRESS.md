@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-04 — FracEdge-YOLO version 2 and control run (seed 0)
+
+* Control (our code, all modules off) 0.904 / 0.500 vs standard YOLO11n 0.899 / 0.510: no systematic cost (last-20 mean 0.482 vs 0.486), but same-seed runs differ by 1.0 → noise floor ±1. Reference per seed = mean of both runs (fixed before seed 1).
+* Version 2: M34 (border refinement head + high-precision box loss) 0.919 / 0.513 (+1.7 / +0.8 vs reference; recall 0.903); full 0.914 / 0.506 (+1.2 / +0.1); M4 alone 0.900 / 0.482 (−2.3). Loss fix worked (version 1 → 2: full 0.487 → 0.506, M34 0.485 → 0.513).
+* Next: seed 1 of M34, full, control; M3 alone seed 0. Report `experiments/S12_FRACEDGE_V2_AND_CONTROL_REPORT.md`.
+
 ## 2026-12-03 (night) — FracEdge-YOLO batch E2 (seed 0); version 2 with balanced losses
 
 * Seed 0 vs YOLO11n (0.899 / 0.510): full 0.900 / 0.487; M3+M4 0.882 / 0.485; M1+M2 0.904 / 0.499; M4 0.875 / 0.489.

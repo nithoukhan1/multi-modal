@@ -114,7 +114,11 @@ EDGE_full_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_full_yolo11n_scratch.yaml,1,SU
 EDGE_M34_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M34_yolo11n_scratch.yaml,1,SUPERSEDED,,replaced by version 2 (S11)
 EDGE_M12_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M12_yolo11n_scratch.yaml,1,ON_HOLD,,waits for version-2 and null-control results
 EDGE_M4_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_M4_yolo11n_scratch.yaml,1,SUPERSEDED,,replaced by version 2 (S11)
-EDGE_none_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE_none_yolo11n_scratch.yaml,0,READY,,null control: FracEdge code path with all modules off
-EDGE2_full_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_full_yolo11n_scratch.yaml,0,READY,,version 2 full (balanced losses; S11)
-EDGE2_M34_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_M34_yolo11n_scratch.yaml,0,READY,,version 2 M3+M4 (balanced losses; S11)
-EDGE2_M4_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_M4_yolo11n_scratch.yaml,0,READY,,version 2 M4 only (balanced losses; S11)
+EDGE_none_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE_none_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,eca0be5,0.904 / 0.500; same-seed noise 1.0 (S12)
+EDGE2_full_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_full_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,eca0be5,0.914 / 0.506 (S12)
+EDGE2_M34_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_M34_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,eca0be5,0.919 / 0.513; recall 0.903 (S12)
+EDGE2_M4_yolo11n_scratch_s0,EDGE-E2b,configs/EDGE2_M4_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,eca0be5,0.900 / 0.482; M4 alone hurts (S12)
+EDGE2_M34_yolo11n_scratch_s1,EDGE-E3,configs/EDGE2_M34_yolo11n_scratch.yaml,1,READY,,gate decision (S12)
+EDGE2_full_yolo11n_scratch_s1,EDGE-E3,configs/EDGE2_full_yolo11n_scratch.yaml,1,READY,,gate decision (S12)
+EDGE2_M3_yolo11n_scratch_s0,EDGE-E3,configs/EDGE2_M3_yolo11n_scratch.yaml,0,READY,,M3 alone: does M4 help inside M34 (S12)
+EDGE_none_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_none_yolo11n_scratch.yaml,1,READY,,control seed 1 (S12)

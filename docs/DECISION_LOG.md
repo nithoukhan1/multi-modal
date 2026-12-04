@@ -39,6 +39,8 @@
 | 2026-12-03 | FracEdge-YOLO version 2: balanced M3 losses (YOLO-style weighting, total localisation weight unchanged) and α ramp 1 → 3; version-1 seed-1 runs dropped | Adopted | Training logs showed 3–5× loss imbalance and slow early training (`experiments/S11_FRACEDGE_E2_REPORT.md`) |
 | 2026-12-03 | Add null control EDGE_none (custom code path, all modules off) | Adopted | Checks whether the custom training path itself lowers accuracy |
 
+| 2026-12-04 | YOLO11n reference per seed = mean of the standard run and the control run (EDGE_none) at that seed; fixed before seed-1 results | Adopted | Same-seed runs differ by 1.0 mAP50-95 (`experiments/S12_FRACEDGE_V2_AND_CONTROL_REPORT.md`) |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

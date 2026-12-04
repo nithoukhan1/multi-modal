@@ -29,6 +29,8 @@
 | FracEdge-YOLO | Fracture Edge-precise YOLO (approved 2026-12-03): YOLO11n + M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection + M3 Border Refinement Head + M4 High-Precision Box Objective | `notes/15_FRACEDGE_YOLO_DESIGN.md` |
 | EDGE_full / EDGE_M34 / EDGE_M12 / EDGE_M4 | FracEdge-YOLO runs: all four modules / M3 Border Refinement Head + M4 High-Precision Box Objective / M1 Wavelet Detail-Preserving Downsampling + M2 High-Resolution Detail Injection / M4 only | `configs/EDGE_*_yolo11n_scratch.yaml` |
 | EDGE2_* | FracEdge-YOLO version 2: M3 losses weighted and normalised like YOLO's own (total localisation weight unchanged); M4 alpha rises from 1 to 3 over training | `configs/EDGE2_*_yolo11n_scratch.yaml` |
+| EDGE2_M3 | Version 2, M3 Border Refinement Head only (ordinary CIoU) | `configs/EDGE2_M3_yolo11n_scratch.yaml` |
+| Reference (per seed) | Mean of the standard YOLO11n run and the control run (EDGE_none) at that seed; fixed 2026-12-04 before seed-1 results | `experiments/S12_FRACEDGE_V2_AND_CONTROL_REPORT.md` |
 | EDGE_none | Null control: FracEdge-YOLO code path with every module switched off (must equal YOLO11n) | `configs/EDGE_none_yolo11n_scratch.yaml` |
 | EDGE_M1 / EDGE_M2 / EDGE_M3 | Single-module ablations (stage E4) | `configs/EDGE_M{1,2,3}_yolo11n_scratch.yaml` |
 | AP75 / AP85 | Average precision when a box must overlap its annotation by at least 75% / 85% (IoU) | — |
