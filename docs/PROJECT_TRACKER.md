@@ -3,7 +3,7 @@
 **All short codes (B2, M1, H1, W1, D00, Gate G1, L04, …) are explained with full names in [`docs/GLOSSARY.md`](GLOSSARY.md).**
 
 **Goal:** a literature-verified novel method on HBFMID, implemented and tested on Kaggle, written up for an SCI/SCIE JCR Q2–Q3 journal.
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-06
 
 Status key: ✅ done · 🟡 in progress / awaiting review · ⬜ not started · ⛔ blocked
 
@@ -19,7 +19,7 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 5b | ECR-Frac (evidence-conditioned region/context consistency) | ⛔ STOPPED 2026-12-02: no gain over ECR-B01 corruption augmentation (`experiments/S6_ECR_ROUND1_REPORT.md`) | negative result on record | — | done |
 | 5c | A + B robustness benchmark paper | 🟡 all runs and robustness evaluations complete (3 seeds each); next: final test-set evaluation and writing | `experiments/S7_…`, `S8_…` | — | — |
 | 5d | C new-method track (from-scratch protocol) | 🔴 FracEdge-YOLO stopped (two-seed gate failed). Key finding: identical YOLO11n runs vary by 2.9 mAP50-95 on HBFMID validation (sd 0.012); +1-point gains need ~24 seeds. Proposed re-target: cross-dataset generalisation (HBFMID → FracAtlas), awaiting your decision | `notes/13_FRACEVI_YOLO_COMPLETE_PLAN.md`, `experiments/S9_FRACEVI_BATCH1_REPORT.md`, `experiments/S10_FRACEVI_BATCH2_VERDICT.md`, `notes/15_FRACEDGE_YOLO_DESIGN.md`, `notes/16_FRACEDGE_YOLO_COMPLETE_PLAN.md`, `experiments/S11_FRACEDGE_E2_REPORT.md`, `experiments/S12_FRACEDGE_V2_AND_CONTROL_REPORT.md`, `experiments/S13_FRACEDGE_GATE_AND_NOISE_REPORT.md` | E3 gate: full model ≥ +1.0 mAP50-95 two-seed mean vs YOLO11n, mAP50 not lower by > 0.5 | — |
-| 5e | FracPrior-YOLO (Fracture-Prior YOLO): M1 fracture-prior pretraining → M2 subtle-fracture scale path → M3 noise-aware box learning | 🟡 M1 ready to run on Kaggle (pretraining set, grouped 5-fold CV, configs, notebooks done) | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` | each module: + in both metrics in CV, ≥ 4 of 5 folds, official split not lower | — |
+| 5e | FracPrior-YOLO (Fracture-Prior YOLO): M1 fracture-prior pretraining → M2 subtle-fracture scale path → M3 noise-aware box learning | 🟡 M1 full transfer done, not kept (mAP50 +0.5, mAP50-95 −1.9; FracAtlas AP50 3.3 → 9.3); M1b (fresh box branch) ready to run | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md`, `experiments/S15_FRACPRIOR_M1_REPORT.md` | each module: + in both metrics in CV, ≥ 4 of 5 folds, official split not lower | — |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
 | 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |

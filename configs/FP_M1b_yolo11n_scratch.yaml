@@ -1,0 +1,29 @@
+# FP_M1b: FracPrior-YOLO (Fracture-Prior YOLO), M1b = fracture-prior pretraining with a fresh box branch.
+# Same as FP_M1_yolo11n_scratch (and so as B2_yolo11n_scratch except the starting weights), but the box branch of the
+# detection head (model.23.cv2) is NOT taken from the GRAZPEDWRI-DX pretraining: it starts from the standard random
+# initialisation and learns HBFMID's box style. Reason: experiments/S15 (pretrained boxes are ~0.54x HBFMID's area;
+# full transfer M1 raised mAP50 and FracAtlas but lowered mAP50-95 in all three seeds).
+id: FP_M1b_yolo11n_scratch
+method: flat
+pretrained_reinit: ["model.23.cv2"]
+model: yolo11n.yaml
+train:
+  epochs: 300
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: "find:PRE_grazpedwri_fracture_yolo11n_s0"
+  patience: 0
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

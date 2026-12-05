@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-06 — M1 (fracture-prior pretraining) result: not kept as built; M1b prepared
+
+* Pretraining on GRAZPEDWRI-DX: fracture mAP50 91.4 / mAP50-95 53.3 on 277 held-out patients (3.9 h).
+* M1 vs same-seed baseline on HBFMID validation: mAP50 +0.5 (+0.6, −0.1, +1.0), mAP50-95 −1.9 (−1.3, −2.7, −1.6), recall +4.5. Fails the module rule.
+* FracAtlas zero-shot AP50 3.3 → 9.3 (every M1 run above every baseline run).
+* Causes measured: M1 learns 3× faster but its mAP50-95 stops rising at ~epoch 150 (box over-fitting); the pretrained model's boxes are ~0.54× the area of HBFMID's (different box style), and M1 copies the box branch.
+* New: M1b (fresh box branch), config `FP_M1b_yolo11n_scratch` (`pretrained_reinit: ["model.23.cv2"]`, `src/mf_yolo/transfer.py`). Report `experiments/S15_FRACPRIOR_M1_REPORT.md`, figure `experiments/figures/m1_training_curves.png`.
+
 ## 2026-12-05 (later) — FracPrior-YOLO (Fracture-Prior YOLO): first test prepared
 
 * HBFMID weaknesses measured (`notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md`): subtle and small fractures missed (Greenstick 4 of 10, small boxes 21 % vs 6 %), loose boxes (median IoU 0.69 for Transverse Displaced), very little data (449 source images). Not weaknesses: subtype confusion, false alarms.

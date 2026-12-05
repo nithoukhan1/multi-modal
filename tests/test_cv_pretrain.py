@@ -74,3 +74,24 @@ def test_configs_m1_differs_from_baseline_only_in_start_weights():
     diff = {k for k in set(b["train"]) | set(m["train"]) if b["train"].get(k) != m["train"].get(k)}
     assert diff == {"pretrained"}
     assert m["train"]["pretrained"] == "find:PRE_grazpedwri_fracture_yolo11n_s0"
+
+
+def test_partial_transfer_resets_only_the_box_branch():
+    import torch
+    from ultralytics.nn.tasks import DetectionModel
+    from mf_yolo.transfer import reinit_params
+    torch.manual_seed(0)
+    src = DetectionModel("yolo11n.yaml", nc=1, verbose=False)
+    for p in src.parameters():
+        p.data.add_(1.0)  # make "pretrained" values distinguishable
+    torch.manual_seed(1)
+    model = DetectionModel("yolo11n.yaml", nc=10, verbose=False)
+    model.load(src, verbose=False)
+    torch.manual_seed(2)
+    fresh = DetectionModel("yolo11n.yaml", nc=10, verbose=False)
+    names = reinit_params(model, fresh, ["model.23.cv2"])
+    sd, fsd, ssd = model.state_dict(), fresh.state_dict(), src.state_dict()
+    assert names and all(k.startswith("model.23.cv2") for k in names)
+    assert all(torch.equal(sd[k], fsd[k]) for k in names)
+    assert torch.equal(sd["model.0.conv.weight"], ssd["model.0.conv.weight"])  # backbone still pretrained
+    assert torch.equal(sd["model.23.cv3.0.0.0.conv.weight"], ssd["model.23.cv3.0.0.0.conv.weight"])  # class branch too

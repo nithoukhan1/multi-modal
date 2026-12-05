@@ -35,6 +35,7 @@ ROWS = [
  ("scratch", "FracEdge-YOLO v2 M4 (high-precision box loss)", [f"EDGE2_M4{SCR}_s0"]),
  ("scratch", "FracEdge-YOLO v2 M3+M4 (border refinement head + box loss)", [f"EDGE2_M34{SCR}_s{i}" for i in range(2)]),
  ("scratch", "FracEdge-YOLO v2 full (M1+M2+M3+M4)", [f"EDGE2_full{SCR}_s{i}" for i in range(2)]),
+ ("scratch", "FracPrior-YOLO M1 (fracture-prior pretraining on GRAZPEDWRI-DX)", [f"FP_M1_yolo11n_scratch_s{i}" for i in range(3)]),
  ("scratch", "Existing model: YOLOv8n", ["ARCH_yolov8n_scratch_s0"]),
  ("scratch", "Existing model: YOLOv10n", ["ARCH_yolov10n_scratch_s0"]),
  ("scratch", "Existing model: YOLO12n", ["ARCH_yolo12n_scratch_s0"]),
@@ -56,7 +57,8 @@ ROWS = [
 
 
 def main():
-    base = {"scratch": ROWS[0][2] + ROWS[1][2], "pre": ROWS[20][2]}
+    pre_base = next(r for t, l, r in ROWS if l == "Baseline: YOLO11n (B2, COCO-pretrained)")
+    base = {"scratch": ROWS[0][2] + ROWS[1][2], "pre": pre_base}
     bm = {k: np.mean([val(r) for r in v], 0) for k, v in base.items()}
     lines = {}
     plot = []

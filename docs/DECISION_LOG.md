@@ -48,6 +48,8 @@
 | 2026-12-05 | Add grouped 5-fold cross-validation over all 1,539 images as additional evidence (folds keep all versions of a source image together) | Adopted (your approval: "yes add 5 fold") | `configs/cv/hbfmid_grouped_5fold.csv` |
 | 2026-12-05 | GRAZPEDWRI-DX used for M1 pretraining only (no official split exists; split by patient 95/5, the 5 % only monitors pretraining); FracAtlas stays the zero-shot generalisation test | Adopted | `scripts/prepare_grazpedwri.py` |
 | 2026-12-05 | Module rule fixed before running: keep a module only if its mean gain over the previous step is positive in both mAP50 and mAP50-95 in cross-validation, positive in at least 4 of 5 folds, and the official-split mean does not drop | Adopted (pre-registered) | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` |
+| 2026-12-06 | M1 (full transfer of the GRAZPEDWRI-DX pretraining) not kept: mAP50-95 lower in all 3 seeds | Adopted (pre-registered rule) | `experiments/S15_FRACPRIOR_M1_REPORT.md` |
+| 2026-12-06 | Next: M1b, same pretraining but the box branch of the detection head re-initialised (box-style mismatch measured: pretrained boxes ~0.54× HBFMID area); same 300-epoch recipe, nothing tuned on validation | Adopted | `configs/FP_M1b_yolo11n_scratch.yaml` |
 
 ## Open questions
 

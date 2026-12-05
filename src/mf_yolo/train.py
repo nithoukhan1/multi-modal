@@ -140,6 +140,11 @@ def main():
         from ecr_frac.robust_train import make_robust_trainer
         extra["trainer"] = make_robust_trainer(extra.get("trainer", DetectionTrainer), float(cfg["corrupt_aug"]["p"]))
 
+    if cfg.get("pretrained_reinit"):  # M1b: transfer pretrained weights except these parameter groups
+        from ultralytics.models.yolo.detect import DetectionTrainer
+        from .transfer import make_partial_transfer_trainer
+        extra["trainer"] = make_partial_transfer_trainer(extra.get("trainer", DetectionTrainer),
+                                                         list(cfg["pretrained_reinit"]))
     train_args = dict(cfg["train"])
     if pretrained_file:  # Ultralytics copies every layer whose name and shape match (all but the class outputs)
         train_args["pretrained"] = pretrained_file
