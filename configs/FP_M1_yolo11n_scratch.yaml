@@ -1,0 +1,27 @@
+# FP_M1: FracPrior-YOLO (Fracture-Prior YOLO) with module M1 (fracture-prior pretraining) only.
+# Identical to B2_yolo11n_scratch (YOLO11n, 300 epochs, SGD, LiteFracNet protocol) except the starting weights:
+# instead of random weights, every layer except the class outputs is copied from PRE_grazpedwri_fracture_yolo11n
+# (YOLO11n trained to find fractures on GRAZPEDWRI-DX). So the ablation row "+M1" changes one thing only.
+id: FP_M1_yolo11n_scratch
+method: flat
+model: yolo11n.yaml
+train:
+  epochs: 300
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: "find:PRE_grazpedwri_fracture_yolo11n_s0"
+  patience: 0
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

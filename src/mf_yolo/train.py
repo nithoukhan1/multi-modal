@@ -17,7 +17,8 @@ from pathlib import Path
 import yaml
 
 from . import CLASS_NAMES, FRACTURE_IDS
-from .data import check_counts, count_split, find_hbfmid, write_data_yaml
+from .data import (check_counts, count_split, find_grazpedwri, find_hbfmid, find_weights, write_data_yaml,
+                   write_grazpedwri_yaml)
 
 
 def git_commit() -> str:
@@ -64,25 +65,44 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="1 epoch on 5%% of train images, for testing only")
     ap.add_argument("--device", default=None)
     ap.add_argument("--epochs", type=int, default=None, help="override epochs (sanity checks only)")
+    ap.add_argument("--fold", type=int, default=None,
+                    help="grouped 5-fold cross-validation: validate on fold k (0-4), train on the other four")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
-    run_id = args.run_id or f"{cfg['id']}_s{args.seed}" + ("_smoke" if args.smoke else "") +         (f"_e{args.epochs}" if args.epochs else "")
+    dataset = cfg.get("dataset", "hbfmid")
+    if args.fold is not None and dataset != "hbfmid":
+        raise SystemExit("--fold applies to HBFMID only")
+    run_id = args.run_id or (f"{cfg['id']}_s{args.seed}" + (f"_f{args.fold}" if args.fold is not None else "")
+                             + ("_smoke" if args.smoke else "") + (f"_e{args.epochs}" if args.epochs else ""))
     out = Path(args.project) / run_id
     out.mkdir(parents=True, exist_ok=True)
 
-    root = find_hbfmid(args.data_root)
-    counts = count_split(root)
-    problems = check_counts(counts)
-    if problems:
-        raise SystemExit(f"Dataset check FAILED: {problems}")
-    subset = cfg.get("train_subset")
-    if subset and not Path(subset).is_absolute():
-        subset = str(Path(__file__).resolve().parents[2] / subset)
-    data_yaml = write_data_yaml(root, out / "hbfmid_runtime.yaml", train_subset=subset)
+    if dataset == "grazpedwri":  # M1 pretraining source (fracture-only GRAZPEDWRI-DX, patient split)
+        root = find_grazpedwri(args.data_root)
+        counts = json.loads((root / "summary.json").read_text())
+        data_yaml = write_grazpedwri_yaml(root, out / "grazpedwri_runtime.yaml")
+    else:
+        root = find_hbfmid(args.data_root)
+        counts = count_split(root)
+        problems = check_counts(counts)
+        if problems:
+            raise SystemExit(f"Dataset check FAILED: {problems}")
+        subset = cfg.get("train_subset")
+        if subset and not Path(subset).is_absolute():
+            subset = str(Path(__file__).resolve().parents[2] / subset)
+        if args.fold is not None:
+            if subset:
+                raise SystemExit("--fold cannot be combined with train_subset")
+            from .cv import write_fold_yaml
+            data_yaml = write_fold_yaml(root, args.fold, out)
+        else:
+            data_yaml = write_data_yaml(root, out / "hbfmid_runtime.yaml", train_subset=subset)
 
-    receipt = {"run_id": run_id, "config_file": args.config, "config": cfg, "seed": args.seed,
-               "smoke": args.smoke, "data_root": str(root), "counts": counts, "env": env_receipt(),
+    pretrained = cfg.get("train", {}).get("pretrained")
+    pretrained_file = find_weights(pretrained) if isinstance(pretrained, str) else None
+    receipt = {"run_id": run_id, "config_file": args.config, "config": cfg, "seed": args.seed, "fold": args.fold,
+               "pretrained_file": pretrained_file, "smoke": args.smoke, "data_root": str(root), "counts": counts, "env": env_receipt(),
                "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))
 
@@ -121,6 +141,8 @@ def main():
         extra["trainer"] = make_robust_trainer(extra.get("trainer", DetectionTrainer), float(cfg["corrupt_aug"]["p"]))
 
     train_args = dict(cfg["train"])
+    if pretrained_file:  # Ultralytics copies every layer whose name and shape match (all but the class outputs)
+        train_args["pretrained"] = pretrained_file
     if args.smoke:
         train_args.update(epochs=1, fraction=0.05, plots=False)
     if args.epochs is not None:
@@ -137,10 +159,12 @@ def main():
     vm = vmodel.val(data=str(data_yaml), split="val", imgsz=train_args.get("imgsz", 640), batch=16,
                     project=str(out), name="val", exist_ok=True, plots=True,
                     device=train_args.get("device"))
-    res = metrics_dict(vm)
+    res = metrics_dict(vm) if dataset == "hbfmid" else {
+        "mAP50": float(vm.box.map50), "mAP50_95": float(vm.box.map), "precision": float(vm.box.mp),
+        "recall": float(vm.box.mr), "dataset": dataset}
     res.update(run_id=run_id, split="val", train_seconds=round(train_sec, 1),
                epochs=train_args.get("epochs"), sec_per_epoch=round(train_sec / max(train_args.get("epochs", 1), 1), 1),
-               best_weights=str(best))
+               best_weights=str(best), fold=args.fold)
     (out / "val_metrics.json").write_text(json.dumps(res, indent=1))
     receipt["end"] = time.strftime("%Y-%m-%d %H:%M:%S")
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))

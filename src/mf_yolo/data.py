@@ -74,6 +74,52 @@ def find_fracatlas(root: str | None = None) -> Path | None:
     return None
 
 
+def _is_grazpedwri(p: Path) -> bool:
+    return ((p / "summary.json").is_file() and (p / "images" / "train").is_dir() and (p / "labels" / "val").is_dir()
+            and "fracture" in (p / "data.yaml").read_text() if (p / "data.yaml").is_file() else False)
+
+
+def find_grazpedwri(root: str | None = None, search_base: str = "/kaggle/input") -> Path:
+    """Folder made by scripts/prepare_grazpedwri.py (fracture-only GRAZPEDWRI-DX, used only for pretraining)."""
+    for c in [c for c in (root, "../GRAZPEDWRI-DX_fracture640") if c]:
+        if _is_grazpedwri(Path(c)):
+            return Path(c).resolve()
+    if Path(search_base).exists():
+        for dirpath, dirnames, _ in os.walk(search_base):
+            p = Path(dirpath)
+            if _is_grazpedwri(p):
+                return p
+            dirnames[:] = [d for d in dirnames if d not in {"images", "labels"}]
+            if len(p.relative_to(search_base).parts) > 6:
+                dirnames[:] = []
+    raise FileNotFoundError(
+        "Fracture-only GRAZPEDWRI-DX folder (summary.json, data.yaml, images/, labels/) not found.\n"
+        "Fix: 'Add Input' -> your uploaded dataset 'grazpedwri-dx-fracture640', then rerun.\n"
+        f"What is mounted now:\n{list_tree(search_base)}")
+
+
+def write_grazpedwri_yaml(root: Path, out_path: Path) -> Path:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(f'path: "{root.as_posix()}"\ntrain: "images/train"\nval: "images/val"\nnc: 1\n'
+                        "names: ['fracture']\n", encoding="utf-8")
+    return out_path
+
+
+def find_weights(spec: str, search=("/kaggle/input", "results/weights", "experiments/weights")) -> str:
+    """Resolve 'find:<RUN_ID>' to the file <RUN_ID>_best.pt (Kaggle input or local); any other value is returned as is."""
+    if not (isinstance(spec, str) and spec.startswith("find:")):
+        return spec
+    name = spec[5:] + "_best.pt"
+    repo = Path(__file__).resolve().parents[2]
+    for base in search:
+        b = Path(base) if Path(base).is_absolute() else repo / base
+        hits = sorted(glob.glob(str(b / "**" / name), recursive=True)) if b.exists() else []
+        if hits:
+            return hits[0]
+    raise FileNotFoundError(f"weights '{name}' not found under {list(search)}. Fix: 'Add Input' -> the output of the "
+                            f"pretraining notebook (it contains weights/{name}), then rerun.")
+
+
 def count_split(root: Path) -> dict:
     out = {}
     for s in EXPECTED:

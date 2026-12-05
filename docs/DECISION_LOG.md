@@ -43,6 +43,12 @@
 
 | 2026-12-04 | Stop FracEdge-YOLO: two-seed gate failed (M34 +0.4, full −0.6 mAP50-95) | Adopted (pre-registered rule) | `experiments/S13_FRACEDGE_GATE_AND_NOISE_REPORT.md` |
 
+| 2026-12-05 | Main result stays on HBFMID's official split (LiteFracNet's protocol, 5 seeds, mAP50 and mAP50-95); generalisation second | Adopted (your instruction) | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` |
+| 2026-12-05 | New method FracPrior-YOLO (Fracture-Prior YOLO): M1 fracture-prior pretraining, M2 subtle-fracture scale path, M3 noise-aware box learning; M2/M3 designed after M1's result | Adopted | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` |
+| 2026-12-05 | Add grouped 5-fold cross-validation over all 1,539 images as additional evidence (folds keep all versions of a source image together) | Adopted (your approval: "yes add 5 fold") | `configs/cv/hbfmid_grouped_5fold.csv` |
+| 2026-12-05 | GRAZPEDWRI-DX used for M1 pretraining only (no official split exists; split by patient 95/5, the 5 % only monitors pretraining); FracAtlas stays the zero-shot generalisation test | Adopted | `scripts/prepare_grazpedwri.py` |
+| 2026-12-05 | Module rule fixed before running: keep a module only if its mean gain over the previous step is positive in both mAP50 and mAP50-95 in cross-validation, positive in at least 4 of 5 folds, and the official-split mean does not drop | Adopted (pre-registered) | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

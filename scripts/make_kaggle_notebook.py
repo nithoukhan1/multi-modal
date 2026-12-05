@@ -1,5 +1,11 @@
+"""Writes the Kaggle notebooks.
+
+    python scripts/make_kaggle_notebook.py notebooks/kaggle_train.ipynb               # HBFMID training (+ CV folds)
+    python scripts/make_kaggle_notebook.py notebooks/kaggle_pretrain.ipynb --pretrain  # M1 pretraining on GRAZPEDWRI-DX
+"""
 import json, sys
 
+PRETRAIN = "--pretrain" in sys.argv
 cells = []
 
 
@@ -12,23 +18,49 @@ def code(s):
                   "source": s.strip("\n").splitlines(True)})
 
 
-md("""
-# HBFMID · S0 preflight + baseline training (one run per saved version)
+if PRETRAIN:
+    md("""
+# HBFMID · FracPrior-YOLO step M1a: fracture-prior pretraining on GRAZPEDWRI-DX (run once)
+
+YOLO11n learns one class, "fracture", from the radiologist-drawn fracture boxes of GRAZPEDWRI-DX
+(20,327 paediatric wrist X-rays). The result is the starting point of M1 (fracture-prior pretraining) on HBFMID.
+
+**Before running**
+1. *Add Input*: your uploaded dataset **grazpedwri-dx-fracture640** (made by `scripts/prepare_grazpedwri.py`).
+2. *Settings → Accelerator*: **GPU T4 x1**. *Internet*: **ON**.
+3. **Save Version → Save & Run All (Commit)**. Expected time: 4–9 hours (80 epochs).
+4. When it finishes: keep this notebook; its Output (`weights/PRE_grazpedwri_fracture_yolo11n_s0_best.pt`) becomes an
+   input of the training notebook. Download `PRE_grazpedwri_fracture_yolo11n_s0_report.zip` and send it back.
+""")
+    code("""
+# 1. Settings (do not change for the paper run)
+CONFIG = "configs/PRE_grazpedwri_fracture_yolo11n.yaml"
+SEED = 0
+FOLD = None
+GIT_REF = "main"
+ULTRALYTICS_VERSION = "8.4.220"
+SMOKE = False                             # True = 1 epoch on 5% of images (pipeline test only)
+""")
+else:
+    md("""
+# HBFMID · preflight + training (one run per saved version)
 
 **Before running**
 1. *Add Input*: dataset `nithoukhan2/hbfmid` and dataset `nithoukhan/fracatlasfigshare`.
+   For a FracPrior-YOLO config (`FP_...`) also add the **output of the pretraining notebook**
+   (it holds `weights/PRE_grazpedwri_fracture_yolo11n_s0_best.pt`).
 2. *Settings → Accelerator*: **GPU T4 x1** (avoid P100: Kaggle's current PyTorch build targets CUDA 13, which no longer supports it). *Internet*: **ON**.
-3. Edit only cell 1 (`CONFIG`, `SEED`).
+3. Edit only cell 1 (`CONFIG`, `SEED`, and `FOLD` for grouped 5-fold cross-validation).
 4. **Save Version → Save & Run All (Commit)**.
 5. When it finishes, download `<RUN_ID>_report.zip` from the Output tab and send it back.
 
 The notebook stops with an error if any preflight check fails. Weights stay in the notebook Output (`weights/`); the report zip has metrics, logs and plots only.
 """)
-
-code("""
+    code("""
 # 1. Settings (edit here only)
-CONFIG = "configs/B2_yolo11n_flat.yaml"   # one file from configs/ (see experiments/REGISTRY.csv), e.g. M1_mf_yolo11n.yaml
+CONFIG = "configs/B2_yolo11n_scratch.yaml"  # one file from configs/ (see experiments/REGISTRY.csv), e.g. FP_M1_yolo11n_scratch.yaml
 SEED = 0
+FOLD = None                               # None = official split; 0, 1, 2, 3 or 4 = grouped 5-fold cross-validation fold
 GIT_REF = "main"                          # branch or exact commit
 ULTRALYTICS_VERSION = "8.4.220"           # pinned for the whole project
 SMOKE = False                             # True = 1 epoch on 5% of images (pipeline test only)
@@ -56,13 +88,33 @@ print("ultralytics", ultralytics.__version__, "| torch", torch.__version__, "| c
 assert ultralytics.__version__ == ULTRALYTICS_VERSION, "wrong Ultralytics version"
 """)
 
-code("""
-# 4. S0 preflight: GPU, HBFMID counts, FracAtlas presence (read-only checks)
+if PRETRAIN:
+    code("""
+# 4. Preflight: GPU and the fracture-only GRAZPEDWRI-DX folder (read-only checks)
 import json, glob
 from pathlib import Path
-from mf_yolo.data import find_hbfmid, count_split, check_counts, find_fracatlas
+from mf_yolo.data import find_grazpedwri
 
 pre = {"commit": COMMIT, "config": CONFIG, "seed": SEED}
+pre["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NONE"
+assert torch.cuda.is_available(), "No GPU: set Accelerator to GPU T4 x1"
+root = find_grazpedwri()
+pre["data_root"] = str(root)
+pre["summary"] = json.loads((root / "summary.json").read_text())
+for sp in ("train", "val"):
+    n_img = len(glob.glob(str(root / "images" / sp / "*.jpg")))
+    n_lab = len(glob.glob(str(root / "labels" / sp / "*.txt")))
+    assert n_img == n_lab == pre["summary"][sp]["images"], f"{sp}: {n_img} images, {n_lab} labels, summary {pre['summary'][sp]}"
+print(json.dumps(pre, indent=1))
+""")
+else:
+    code("""
+# 4. Preflight: GPU, HBFMID counts, FracAtlas presence, pretrained weights if the config needs them (read-only checks)
+import json, glob, yaml
+from pathlib import Path
+from mf_yolo.data import find_hbfmid, count_split, check_counts, find_fracatlas, find_weights
+
+pre = {"commit": COMMIT, "config": CONFIG, "seed": SEED, "fold": FOLD}
 pre["gpu"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NONE"
 assert torch.cuda.is_available(), "No GPU: set Accelerator to GPU T4 x1"
 
@@ -72,11 +124,14 @@ pre["hbfmid_counts"] = count_split(root)
 problems = check_counts(pre["hbfmid_counts"])
 assert not problems, f"HBFMID check failed: {problems}"
 
+w = yaml.safe_load(open(CONFIG))["train"].get("pretrained")
+if isinstance(w, str):
+    pre["pretrained_file"] = find_weights(w)  # stops here with a clear message if the pretraining output is missing
+
 fa = find_fracatlas()
 pre["fracatlas_root"] = str(fa) if fa else None
 if fa:
-    imgs = [p for p in glob.glob(str(fa / "images" / "**" / "*.*"), recursive=True)]
-    pre["fracatlas_images"] = len(imgs)
+    pre["fracatlas_images"] = len(glob.glob(str(fa / "images" / "**" / "*.*"), recursive=True))
     pre["fracatlas_fractured"] = len(glob.glob(str(fa / "images" / "Fractured" / "*")))
     pre["fracatlas_nonfractured"] = len(glob.glob(str(fa / "images" / "Non_fractured" / "*")))
     pre["fracatlas_yolo_labels"] = len(glob.glob(str(fa / "Annotations" / "YOLO" / "*.txt")))
@@ -96,31 +151,38 @@ pre["unit_tests"] = r.stdout.strip().splitlines()[-1]
 """)
 
 code("""
-# 5. Train + validate (S1 baseline). Test set is NOT evaluated here.
+# 5. Train + validate. The HBFMID test set is NOT evaluated here.
 RUNS = "/kaggle/working/runs"
 cmd = [sys.executable, "-m", "mf_yolo.train", "--config", CONFIG, "--seed", str(SEED),
        "--project", RUNS, "--data-root", str(root), "--device", "0"]
 if SMOKE:
     cmd.append("--smoke")
+if FOLD is not None:
+    cmd += ["--fold", str(FOLD)]
 env = dict(os.environ, PYTHONPATH=os.path.join(REPO, "src"))
 subprocess.run(cmd, check=True, env=env)
-""")
-
-code("""
-# 5b. Extra evaluation from best.pt: group AP, corruption robustness, FracAtlas zero-shot (test set NOT used)
 import yaml
 cfg_id = yaml.safe_load(open(CONFIG))["id"]
-RUN_ID = f"{cfg_id}_s{SEED}" + ("_smoke" if SMOKE else "")
+RUN_ID = f"{cfg_id}_s{SEED}" + (f"_f{FOLD}" if FOLD is not None else "") + ("_smoke" if SMOKE else "")
 run_dir = Path(RUNS) / RUN_ID
 best = run_dir / "train" / "weights" / "best.pt"
-ev = [sys.executable, "-m", "mf_yolo.evaluate", "--weights", str(best), "--device", "0"]
-subprocess.run(ev + ["--dataset", "hbfmid", "--split", "valid", "--root", str(root),
-                     "--out", str(run_dir / "eval_val.json")], check=True, env=env)
-subprocess.run([sys.executable, "-m", "ecr_frac.robustness", "--weights", str(best), "--device", "0", "--root", str(root),
-                "--out", str(run_dir / "robust_val.json")], check=True, env=env)
-if fa:
-    subprocess.run(ev + ["--dataset", "fracatlas", "--root", str(fa.parent), "--thr-from", str(run_dir / "eval_val.json"),
-                         "--out", str(run_dir / "eval_fracatlas.json")], check=True, env=env)
+""")
+
+if not PRETRAIN:
+    code("""
+# 5b. Extra evaluation from best.pt on the official split only (skipped for cross-validation folds):
+#     group AP, corruption robustness, FracAtlas zero-shot. The test set is NOT used.
+if FOLD is None:
+    ev = [sys.executable, "-m", "mf_yolo.evaluate", "--weights", str(best), "--device", "0"]
+    subprocess.run(ev + ["--dataset", "hbfmid", "--split", "valid", "--root", str(root),
+                         "--out", str(run_dir / "eval_val.json")], check=True, env=env)
+    subprocess.run([sys.executable, "-m", "ecr_frac.robustness", "--weights", str(best), "--device", "0", "--root", str(root),
+                    "--out", str(run_dir / "robust_val.json")], check=True, env=env)
+    if fa:
+        subprocess.run(ev + ["--dataset", "fracatlas", "--root", str(fa.parent), "--thr-from", str(run_dir / "eval_val.json"),
+                             "--out", str(run_dir / "eval_fracatlas.json")], check=True, env=env)
+else:
+    print("cross-validation fold: extra evaluations skipped")
 """)
 
 code("""
@@ -129,7 +191,7 @@ import shutil, zipfile
 (run_dir / "preflight.json").write_text(json.dumps(pre, indent=1))
 
 os.makedirs("/kaggle/working/weights", exist_ok=True)
-shutil.copy(run_dir / "train" / "weights" / "best.pt", f"/kaggle/working/weights/{RUN_ID}_best.pt")
+shutil.copy(best, f"/kaggle/working/weights/{RUN_ID}_best.pt")
 
 zip_path = f"/kaggle/working/{RUN_ID}_report.zip"
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:

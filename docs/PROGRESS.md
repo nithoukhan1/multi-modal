@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-05 (later) — FracPrior-YOLO (Fracture-Prior YOLO): first test prepared
+
+* HBFMID weaknesses measured (`notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md`): subtle and small fractures missed (Greenstick 4 of 10, small boxes 21 % vs 6 %), loose boxes (median IoU 0.69 for Transverse Displaced), very little data (449 source images). Not weaknesses: subtype confusion, false alarms.
+* M1 (fracture-prior pretraining) data built from GRAZPEDWRI-DX with `scripts/prepare_grazpedwri.py`: fracture class only, 8-bit, longest side 640 px; split by patient 95/5 (train 19,352 images / 5,814 patients / 17,164 fracture boxes; monitoring 974 / 277 / 925); one corrupt source PNG skipped. The 5 % part only monitors pretraining; it is not a benchmark.
+* Grouped 5-fold cross-validation on all 1,539 HBFMID images (your approval: "yes add 5 fold"): `src/mf_yolo/cv.py`, folds fixed in `configs/cv/hbfmid_grouped_5fold.csv`; every augmented version of a source image stays in one fold; 299–321 images per fold. Segmental occurs in only 4 source images, so one fold has no Segmental box (mAP of that fold averages the 9 classes present).
+* Code: `train.py --fold k`; `dataset: grazpedwri` for pretraining; `pretrained: "find:<RUN_ID>"` finds the pretraining weights in Kaggle inputs. Configs `PRE_grazpedwri_fracture_yolo11n` (80 epochs) and `FP_M1_yolo11n_scratch` (identical to `B2_yolo11n_scratch` except the starting weights). New notebook `notebooks/kaggle_pretrain.ipynb`; `FOLD` in `notebooks/kaggle_train.ipynb`. Tests `tests/test_cv_pretrain.py`.
+* Next (Kaggle): upload the pretraining set, run the pretraining notebook once, then FP_M1 seeds 0–2 on the official split.
+
 ## 2026-12-05 — All results in one table; FracAtlas failure check done
 
 * `experiments/S14_ALL_RESULTS_AND_FRACATLAS_CHECK.md` + figure `experiments/figures/all_runs_vs_noise.png`: every run, seed, mean and difference from baseline, with published numbers (base article, ASES 2025, LiteFracNet). The seed-0 baseline run (89.9 mAP50) is the lowest of five identical runs, which is why seed-0 comparisons looked like gains.

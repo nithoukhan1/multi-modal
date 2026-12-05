@@ -122,3 +122,7 @@ EDGE2_M34_yolo11n_scratch_s1,EDGE-E3,configs/EDGE2_M34_yolo11n_scratch.yaml,1,CO
 EDGE2_full_yolo11n_scratch_s1,EDGE-E3,configs/EDGE2_full_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,eca0be5,0.903 / 0.495; gate FAIL (S13)
 EDGE2_M3_yolo11n_scratch_s0,EDGE-E3,configs/EDGE2_M3_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,eca0be5,0.903 / 0.503 neutral (S13)
 EDGE_none_yolo11n_scratch_s1,EDGE-E3,configs/EDGE_none_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,eca0be5,0.913 / 0.494; identical model 2.9 below B2 s1 (S13)
+PRE_grazpedwri_fracture_yolo11n_s0,FP-M1,configs/PRE_grazpedwri_fracture_yolo11n.yaml,0,PLANNED,,M1 (fracture-prior pretraining) step a: GRAZPEDWRI-DX fracture boxes; notebooks/kaggle_pretrain.ipynb
+FP_M1_yolo11n_scratch_s0,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,0,PLANNED,,+M1 vs B2_yolo11n_scratch_s0 on the official split
+FP_M1_yolo11n_scratch_s1,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,1,PLANNED,,+M1 vs B2_yolo11n_scratch_s1 on the official split
+FP_M1_yolo11n_scratch_s2,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,2,PLANNED,,+M1 vs B2_yolo11n_scratch_s2 on the official split
