@@ -50,6 +50,8 @@
 | 2026-12-05 | Module rule fixed before running: keep a module only if its mean gain over the previous step is positive in both mAP50 and mAP50-95 in cross-validation, positive in at least 4 of 5 folds, and the official-split mean does not drop | Adopted (pre-registered) | `notes/19_HBFMID_WEAKNESSES_AND_METHOD_PLAN.md` |
 | 2026-12-06 | M1 (full transfer of the GRAZPEDWRI-DX pretraining) not kept: mAP50-95 lower in all 3 seeds | Adopted (pre-registered rule) | `experiments/S15_FRACPRIOR_M1_REPORT.md` |
 | 2026-12-06 | Next: M1b, same pretraining but the box branch of the detection head re-initialised (box-style mismatch measured: pretrained boxes ~0.54× HBFMID area); same 300-epoch recipe, nothing tuned on validation | Adopted | `configs/FP_M1b_yolo11n_scratch.yaml` |
+| 2026-12-06 | M1b (fresh box branch) not kept: mAP50-95 lower in all 3 seeds | Adopted (pre-registered rule) | `experiments/S16_FRACPRIOR_M1B_REPORT.md` |
+| 2026-12-06 | Next: M1c, GRAZPEDWRI-DX boxes enlarged ×1.33 width / ×1.19 height (1 / median ratios measured on HBFMID training images only) before pretraining; full transfer; fixed before any M1c result | Adopted | `configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml` |
 
 ## Open questions
 

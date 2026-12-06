@@ -20,7 +20,7 @@ def code(s):
 
 if PRETRAIN:
     md("""
-# HBFMID · FracPrior-YOLO step M1a: fracture-prior pretraining on GRAZPEDWRI-DX (run once)
+# HBFMID · FracPrior-YOLO: fracture-prior pretraining on GRAZPEDWRI-DX (run once per pretraining config)
 
 YOLO11n learns one class, "fracture", from the radiologist-drawn fracture boxes of GRAZPEDWRI-DX
 (20,327 paediatric wrist X-rays). The result is the starting point of M1 (fracture-prior pretraining) on HBFMID.
@@ -28,13 +28,15 @@ YOLO11n learns one class, "fracture", from the radiologist-drawn fracture boxes 
 **Before running**
 1. *Add Input*: your uploaded dataset **grazpedwri-dx-fracture640** (made by `scripts/prepare_grazpedwri.py`).
 2. *Settings → Accelerator*: **GPU T4 x1**. *Internet*: **ON**.
-3. **Save Version → Save & Run All (Commit)**. Expected time: 4–9 hours (80 epochs).
-4. When it finishes: keep this notebook; its Output (`weights/PRE_grazpedwri_fracture_yolo11n_s0_best.pt`) becomes an
-   input of the training notebook. Download `PRE_grazpedwri_fracture_yolo11n_s0_report.zip` and send it back.
+3. **Save Version → Save & Run All (Commit)**. Expected time: about 4 hours (80 epochs).
+4. When it finishes: its Output (`weights/<CONFIG id>_s0_best.pt`) becomes an input of the training notebook.
+   Download `<CONFIG id>_s0_report.zip` and send it back.
 """)
     code("""
-# 1. Settings (do not change for the paper run)
-CONFIG = "configs/PRE_grazpedwri_fracture_yolo11n.yaml"
+# 1. Settings
+# M1c (box-style harmonised pretraining, current): configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml
+# M1 / M1b (original boxes, done 2026-12-05):     configs/PRE_grazpedwri_fracture_yolo11n.yaml
+CONFIG = "configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml"
 SEED = 0
 FOLD = None
 GIT_REF = "main"

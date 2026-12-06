@@ -98,8 +98,43 @@ def find_grazpedwri(root: str | None = None, search_base: str = "/kaggle/input")
         f"What is mounted now:\n{list_tree(search_base)}")
 
 
-def write_grazpedwri_yaml(root: Path, out_path: Path) -> Path:
+def scale_yolo_line(line: str, sx: float, sy: float) -> str:
+    """Enlarge one YOLO box about its centre by (sx, sy), clipped to the image."""
+    c, x, y, w, h = line.split()
+    x, y, w, h = map(float, (x, y, w, h))
+    x1, x2 = max(0.0, x - w * sx / 2), min(1.0, x + w * sx / 2)
+    y1, y2 = max(0.0, y - h * sy / 2), min(1.0, y + h * sy / 2)
+    return f"{c} {(x1 + x2) / 2:.6f} {(y1 + y2) / 2:.6f} {x2 - x1:.6f} {y2 - y1:.6f}"
+
+
+def write_grazpedwri_yaml(root: Path, out_path: Path, box_scale=None) -> Path:
+    """Data YAML for the pretraining set. box_scale = (sx, sy): M1c box-style harmonisation; the labels are rewritten
+    with every box enlarged about its centre (images are linked, not copied), in a folder next to out_path."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if box_scale:
+        import shutil
+        sx, sy = map(float, box_scale)
+        new = out_path.parent / "grazpedwri_harmonised"
+        for sp in ("train", "val"):
+            img = new / "images" / sp  # a real folder of per-file links: Ultralytics resolves folder links, which would
+            img.mkdir(parents=True, exist_ok=True)  # send it back to the original (unscaled) labels
+            for f in (root / "images" / sp).iterdir():
+                dst = img / f.name
+                if dst.exists():
+                    continue
+                try:
+                    os.symlink(f.resolve(), dst)
+                except OSError:
+                    try:
+                        os.link(f, dst)  # Windows without symlink rights (same drive)
+                    except OSError:
+                        shutil.copy2(f, dst)
+            lab = new / "labels" / sp
+            lab.mkdir(parents=True, exist_ok=True)
+            for f in (root / "labels" / sp).glob("*.txt"):
+                lines = [scale_yolo_line(ln, sx, sy) for ln in f.read_text().splitlines() if len(ln.split()) == 5]
+                (lab / f.name).write_text("\n".join(lines) + ("\n" if lines else ""))
+        root = new
     out_path.write_text(f'path: "{root.as_posix()}"\ntrain: "images/train"\nval: "images/val"\nnc: 1\n'
                         "names: ['fracture']\n", encoding="utf-8")
     return out_path

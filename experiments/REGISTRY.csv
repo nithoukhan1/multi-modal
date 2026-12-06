@@ -126,6 +126,10 @@ PRE_grazpedwri_fracture_yolo11n_s0,FP-M1,configs/PRE_grazpedwri_fracture_yolo11n
 FP_M1_yolo11n_scratch_s0,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,d42f094,0.906 / 0.497; M1 not kept (S15)
 FP_M1_yolo11n_scratch_s1,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,d42f094,0.917 / 0.496; M1 not kept (S15)
 FP_M1_yolo11n_scratch_s2,FP-M1,configs/FP_M1_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,d42f094,0.916 / 0.478; M1 not kept (S15)
-FP_M1b_yolo11n_scratch_s0,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,0,PLANNED,,+M1b (fresh box branch) vs B2_yolo11n_scratch_s0
-FP_M1b_yolo11n_scratch_s1,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,1,PLANNED,,+M1b (fresh box branch) vs B2_yolo11n_scratch_s1
-FP_M1b_yolo11n_scratch_s2,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,2,PLANNED,,+M1b (fresh box branch) vs B2_yolo11n_scratch_s2
+FP_M1b_yolo11n_scratch_s0,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,488c878,0.920 / 0.494; M1b not kept (S16)
+FP_M1b_yolo11n_scratch_s1,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,488c878,0.865 / 0.496; M1b not kept (S16)
+FP_M1b_yolo11n_scratch_s2,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,488c878,0.905 / 0.471; M1b not kept (S16)
+PRE_grazpedwri_fracture_harmonised_yolo11n_s0,FP-M1c,configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml,0,PLANNED,,M1c pretraining: GRAZPEDWRI-DX boxes x1.33 / x1.19
+FP_M1c_yolo11n_scratch_s0,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,0,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s0
+FP_M1c_yolo11n_scratch_s1,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,1,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s1
+FP_M1c_yolo11n_scratch_s2,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,2,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s2

@@ -81,7 +81,7 @@ def main():
     if dataset == "grazpedwri":  # M1 pretraining source (fracture-only GRAZPEDWRI-DX, patient split)
         root = find_grazpedwri(args.data_root)
         counts = json.loads((root / "summary.json").read_text())
-        data_yaml = write_grazpedwri_yaml(root, out / "grazpedwri_runtime.yaml")
+        data_yaml = write_grazpedwri_yaml(root, out / "grazpedwri_runtime.yaml", box_scale=cfg.get("box_scale"))
     else:
         root = find_hbfmid(args.data_root)
         counts = count_split(root)

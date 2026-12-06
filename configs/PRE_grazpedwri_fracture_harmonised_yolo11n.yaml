@@ -1,0 +1,31 @@
+# PRE (harmonised): pretraining for M1c (fracture-prior pretraining with box-style harmonisation) of FracPrior-YOLO
+# (Fracture-Prior YOLO). Identical to PRE_grazpedwri_fracture_yolo11n except that every GRAZPEDWRI-DX fracture box is
+# enlarged about its centre to HBFMID's annotation style: the plain pretrained model's boxes were 0.75x the width and
+# 0.84x the height of HBFMID's boxes on the 1,347 HBFMID TRAINING images (experiments/S16); validation was not used.
+# Output weights: PRE_grazpedwri_fracture_harmonised_yolo11n_s0_best.pt
+id: PRE_grazpedwri_fracture_harmonised_yolo11n
+dataset: grazpedwri
+box_scale: [1.33, 1.19]   # 1 / median ratio (0.75 width, 0.84 height) measured on HBFMID TRAINING images (S16)
+method: flat
+model: yolo11n.yaml
+train:
+  epochs: 80           # ~19,300 images per epoch (14x HBFMID): ~3-7 min per epoch on a T4, < 10 h in total
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: false
+  patience: 0
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: false         # 19k images do not fit in Kaggle RAM
+  amp: true
+  plots: true
+  val: true
+  save_period: 10      # keep a checkpoint every 10 epochs

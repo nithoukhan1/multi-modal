@@ -95,3 +95,22 @@ def test_partial_transfer_resets_only_the_box_branch():
     assert all(torch.equal(sd[k], fsd[k]) for k in names)
     assert torch.equal(sd["model.0.conv.weight"], ssd["model.0.conv.weight"])  # backbone still pretrained
     assert torch.equal(sd["model.23.cv3.0.0.0.conv.weight"], ssd["model.23.cv3.0.0.0.conv.weight"])  # class branch too
+
+
+def test_box_style_harmonisation(tmp_path):
+    from mf_yolo.data import scale_yolo_line
+    assert scale_yolo_line("0 0.5 0.5 0.2 0.1", 1.5, 2.0) == "0 0.500000 0.500000 0.300000 0.200000"
+    c, x, y, w, h = scale_yolo_line("0 0.05 0.5 0.2 0.1", 2.0, 1.0).split()  # clipped at the left edge
+    assert float(x) - float(w) / 2 >= 0 and abs(float(x) + float(w) / 2 - 0.25) < 1e-6
+    for sp in ("train", "val"):
+        (tmp_path / "src" / "images" / sp).mkdir(parents=True)
+        (tmp_path / "src" / "labels" / sp).mkdir(parents=True)
+        (tmp_path / "src" / "images" / sp / "a.jpg").write_bytes(b"x")
+        (tmp_path / "src" / "labels" / sp / "a.txt").write_text("0 0.5 0.5 0.2 0.2\n")
+    y = write_grazpedwri_yaml(tmp_path / "src", tmp_path / "run" / "d.yaml", box_scale=[1.5, 1.5])
+    new = tmp_path / "run" / "grazpedwri_harmonised"
+    assert str(new.as_posix()) in y.read_text()
+    assert (new / "images" / "train").is_dir() and not (new / "images" / "train").is_symlink()
+    assert (new / "images" / "train" / "a.jpg").read_bytes() == b"x"
+    assert (new / "labels" / "train" / "a.txt").read_text().strip() == "0 0.500000 0.500000 0.300000 0.300000"
+    assert (tmp_path / "src" / "labels" / "train" / "a.txt").read_text() == "0 0.5 0.5 0.2 0.2\n"  # source untouched

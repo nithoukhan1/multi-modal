@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-06 (later) — M1b (fresh box branch) result: not kept; M1c (box-style harmonised pretraining) prepared
+
+* M1b vs same-seed baseline YOLO11n: mAP50 −1.1 (+2.1, −5.3, −0.1; seed 1's best checkpoint is epoch 100), mAP50-95 −2.2 (−1.6, −2.7, −2.3), recall +4.6; FracAtlas AP50 8.7. Fails the module rule.
+* Resetting the box branch changed nothing (same validation box-distribution loss 2.98): the box style lives in the pretrained features. COCO pretraining does not lower mAP50-95, so the cause is GRAZPEDWRI-DX-specific.
+* Measured on HBFMID training images: pretrained boxes are 0.75× the width and 0.84× the height of HBFMID boxes.
+* New: M1c, pretraining on GRAZPEDWRI-DX boxes enlarged ×1.33 / ×1.19 (`box_scale`, `configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml`, `configs/FP_M1c_yolo11n_scratch.yaml`); pretraining notebook defaults to it. Report `experiments/S16_FRACPRIOR_M1B_REPORT.md`.
+
 ## 2026-12-06 — M1 (fracture-prior pretraining) result: not kept as built; M1b prepared
 
 * Pretraining on GRAZPEDWRI-DX: fracture mAP50 91.4 / mAP50-95 53.3 on 277 held-out patients (3.9 h).

@@ -36,6 +36,7 @@ ROWS = [
  ("scratch", "FracEdge-YOLO v2 M3+M4 (border refinement head + box loss)", [f"EDGE2_M34{SCR}_s{i}" for i in range(2)]),
  ("scratch", "FracEdge-YOLO v2 full (M1+M2+M3+M4)", [f"EDGE2_full{SCR}_s{i}" for i in range(2)]),
  ("scratch", "FracPrior-YOLO M1 (fracture-prior pretraining on GRAZPEDWRI-DX)", [f"FP_M1_yolo11n_scratch_s{i}" for i in range(3)]),
+ ("scratch", "FracPrior-YOLO M1b (fracture-prior pretraining, fresh box branch)", [f"FP_M1b_yolo11n_scratch_s{i}" for i in range(3)]),
  ("scratch", "Existing model: YOLOv8n", ["ARCH_yolov8n_scratch_s0"]),
  ("scratch", "Existing model: YOLOv10n", ["ARCH_yolov10n_scratch_s0"]),
  ("scratch", "Existing model: YOLO12n", ["ARCH_yolo12n_scratch_s0"]),
