@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-07 — M1c pretraining checked; M2 and M3 built for parallel screening
+
+* M1c pretraining (GRAZPEDWRI-DX boxes ×1.33 / ×1.19): held-out mAP50 92.6, mAP50-95 55.5; Kaggle read the harmonised labels (19,352 images, 6,487 without fracture). On HBFMID training images its boxes are now 0.97 × 0.96 of HBFMID size (was 0.75 × 0.84).
+* Built M2 (subtle-fracture scale path, stride-4 detection level, `configs/models/yolo11n-p2.yaml`, +2.9 % parameters) and M3 (noise-aware box learning, Gaussian edge-distribution targets with σ = max(5 % of box side, 0.5 bin), `src/mf_yolo/noise_box.py`). Configs `FP_M2_yolo11n_scratch`, `FP_M3_yolo11n_scratch` (each = baseline + one module). Design `notes/20_FRACPRIOR_M2_M3_DESIGN.md`; tests `tests/test_fracprior_m2_m3.py`.
+* Next (Kaggle, in parallel): M1c, M2, M3 × seeds 0–2.
+
 ## 2026-12-06 (later) — M1b (fresh box branch) result: not kept; M1c (box-style harmonised pretraining) prepared
 
 * M1b vs same-seed baseline YOLO11n: mAP50 −1.1 (+2.1, −5.3, −0.1; seed 1's best checkpoint is epoch 100), mAP50-95 −2.2 (−1.6, −2.7, −2.3), recall +4.6; FracAtlas AP50 8.7. Fails the module rule.

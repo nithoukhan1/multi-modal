@@ -6,6 +6,9 @@
 import json, sys
 
 PRETRAIN = "--pretrain" in sys.argv
+# --config <file> --title "<text>": a training notebook preset for one experiment (e.g. one FracPrior-YOLO module)
+PRESET = sys.argv[sys.argv.index("--config") + 1] if "--config" in sys.argv else "configs/B2_yolo11n_scratch.yaml"
+TITLE = sys.argv[sys.argv.index("--title") + 1] if "--title" in sys.argv else "preflight + training (one run per saved version)"
 cells = []
 
 
@@ -45,12 +48,12 @@ SMOKE = False                             # True = 1 epoch on 5% of images (pipe
 """)
 else:
     md("""
-# HBFMID · preflight + training (one run per saved version)
+# HBFMID · {TITLE}
 
 **Before running**
 1. *Add Input*: dataset `nithoukhan2/hbfmid` and dataset `nithoukhan/fracatlasfigshare`.
-   For a FracPrior-YOLO config (`FP_...`) also add the **output of the pretraining notebook**
-   (it holds `weights/PRE_grazpedwri_fracture_yolo11n_s0_best.pt`).
+   Only for a config that starts from pretraining weights (`FP_M1...`): also add the dataset holding those weights
+   (M1c: `PRE_grazpedwri_fracture_harmonised_yolo11n_s0_best.pt`). M2 and M3 start from scratch and need no extra input.
 2. *Settings → Accelerator*: **GPU T4 x1** (avoid P100: Kaggle's current PyTorch build targets CUDA 13, which no longer supports it). *Internet*: **ON**.
 3. Edit only cell 1 (`CONFIG`, `SEED`, and `FOLD` for grouped 5-fold cross-validation).
 4. **Save Version → Save & Run All (Commit)**.
@@ -60,7 +63,7 @@ The notebook stops with an error if any preflight check fails. Weights stay in t
 """)
     code("""
 # 1. Settings (edit here only)
-CONFIG = "configs/B2_yolo11n_scratch.yaml"  # one file from configs/ (see experiments/REGISTRY.csv), e.g. FP_M1_yolo11n_scratch.yaml
+CONFIG = "{PRESET}"  # one file from configs/ (see experiments/REGISTRY.csv)
 SEED = 0
 FOLD = None                               # None = official split; 0, 1, 2, 3 or 4 = grouped 5-fold cross-validation fold
 GIT_REF = "main"                          # branch or exact commit
@@ -204,6 +207,8 @@ print("report:", zip_path, round(os.path.getsize(zip_path) / 1e6, 2), "MB")
 print(open(run_dir / "val_metrics.json").read()[:1500])
 """)
 
+for c in cells:  # fill the preset placeholders
+    c["source"] = [ln.replace("{TITLE}", TITLE).replace("{PRESET}", PRESET) for ln in c["source"]]
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                    "language_info": {"name": "python"}},
       "nbformat": 4, "nbformat_minor": 5}

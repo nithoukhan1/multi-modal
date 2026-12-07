@@ -8,3 +8,6 @@ Kaggle notebooks (Phase 5+). The repo is cloned into Kaggle and data is read fro
 |---|---|
 | `kaggle_train.ipynb` | Every HBFMID training run. Cell 1: `CONFIG`, `SEED`, `FOLD` (`None` = official split; `0`–`4` = grouped 5-fold cross-validation fold, folds in `configs/cv/hbfmid_grouped_5fold.csv`). |
 | `kaggle_pretrain.ipynb` | Run once: M1 (fracture-prior pretraining) step a, YOLO11n trained on the fracture boxes of GRAZPEDWRI-DX (input: the dataset made by `scripts/prepare_grazpedwri.py`). Its output `weights/PRE_grazpedwri_fracture_yolo11n_s0_best.pt` is added as an input of `kaggle_train.ipynb` for every `FP_...` config. |
+| `kaggle_train_FP_M1c.ipynb` | Preset: FracPrior-YOLO M1c (fracture-prior pretraining with box-style harmonisation). Needs the dataset with `PRE_grazpedwri_fracture_harmonised_yolo11n_s0_best.pt` as input. |
+| `kaggle_train_FP_M2.ipynb` | Preset: FracPrior-YOLO M2 (subtle-fracture scale path). No extra input. |
+| `kaggle_train_FP_M3.ipynb` | Preset: FracPrior-YOLO M3 (noise-aware box learning). No extra input. |

@@ -140,6 +140,10 @@ def main():
         from ecr_frac.robust_train import make_robust_trainer
         extra["trainer"] = make_robust_trainer(extra.get("trainer", DetectionTrainer), float(cfg["corrupt_aug"]["p"]))
 
+    if cfg.get("noise_box"):  # FracPrior-YOLO M3: noise-aware box learning (Gaussian edge-distribution targets)
+        from ultralytics.models.yolo.detect import DetectionTrainer
+        from .noise_box import make_noise_box_trainer
+        extra["trainer"] = make_noise_box_trainer(extra.get("trainer", DetectionTrainer), dict(cfg["noise_box"]))
     if cfg.get("pretrained_reinit"):  # M1b: transfer pretrained weights except these parameter groups
         from ultralytics.models.yolo.detect import DetectionTrainer
         from .transfer import make_partial_transfer_trainer
