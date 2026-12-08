@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-08 (later) — Full review: every method, comparison articles, why methods fail, path forward
+
+* New `notes/21_FULL_REVIEW_WHY_METHODS_FAIL_AND_PATH_FORWARD.md` (your request): all 6 method families (MF-YOLO, ECR-Frac, architecture screening, FracEvi-YOLO, FracEdge-YOLO, FracPrior-YOLO) with design, implementation and results vs baseline; comparison articles; root causes; literature crawl; mistakes; recommended path.
+* Main findings: every model sits on the same plateau (about 90–92 mAP50, 49–52 mAP50-95); with 5 seeds the validation split can only detect gains of about 1.8 mAP50 / 2.9 mAP50-95; LiteFracNet chose its modules from about 24 single-run alternatives (expected chance "gain" +2.1 mAP50) and its other baselines are 5–8 points below our reproduction; the split of its tables is not stated.
+* Re-reading: ECR-Frac (evidence-conditioned region/context consistency) is the only method positive in both clean metrics over 3 seeds (+1.0 / +0.8, pretrained regime); it was stopped for missing its robustness target.
+* Recommended Stage 1 (about 15 GPU-h): re-implement LiteFracNet under our protocol; confirm ECR-Frac with seeds 3–4; grouped 5-fold cross-validation of the baseline. Awaiting your decision.
+
 ## 2026-12-08 — M1c, M2, M3 screened: none kept; direction decision needed
 
 * vs baseline YOLO11n (5-run mean 90.8 / 50.4): M1c (fracture-prior pretraining with box-style harmonisation) +0.2 / −1.4; M2 (subtle-fracture scale path) −1.0 / −0.9; M3 (noise-aware box learning) −1.1 / −0.7. Last-20-epoch means give the same order. None kept (pre-registered rule).
