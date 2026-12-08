@@ -54,6 +54,7 @@
 | 2026-12-06 | Next: M1c, GRAZPEDWRI-DX boxes enlarged ×1.33 width / ×1.19 height (1 / median ratios measured on HBFMID training images only) before pretraining; full transfer; fixed before any M1c result | Adopted | `configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml` |
 | 2026-12-07 | Screen M2 and M3 now, each alone on top of the baseline YOLO11n, in parallel with M1c (3 seeds each); combine only modules that pass | Adopted (your request: run in parallel) | `notes/20_FRACPRIOR_M2_M3_DESIGN.md` |
 | 2026-12-07 | M2 = stride-4 detection level; M3 = Gaussian edge-distribution targets, σ = max(0.05 × box side, 0.5 bin), fixed a priori | Adopted | `notes/20_FRACPRIOR_M2_M3_DESIGN.md` |
+| 2026-12-08 | M1c, M2 and M3 not kept: mean mAP50-95 below the baseline for each | Adopted (pre-registered rule) | `experiments/S17_FRACPRIOR_M1C_M2_M3_REPORT.md` |
 
 ## Open questions
 

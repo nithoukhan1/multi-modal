@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-08 — M1c, M2, M3 screened: none kept; direction decision needed
+
+* vs baseline YOLO11n (5-run mean 90.8 / 50.4): M1c (fracture-prior pretraining with box-style harmonisation) +0.2 / −1.4; M2 (subtle-fracture scale path) −1.0 / −0.9; M3 (noise-aware box learning) −1.1 / −0.7. Last-20-epoch means give the same order. None kept (pre-registered rule).
+* FracAtlas AP50: M1c 7.0 (M1 9.3, baseline 3.3); M2 3.8; M3 4.1.
+* Across 19 from-scratch method variants (four families): none above the baseline mean in both metrics. Report `experiments/S17_FRACPRIOR_M1C_M2_M3_REPORT.md`.
+
 ## 2026-12-07 — M1c pretraining checked; M2 and M3 built for parallel screening
 
 * M1c pretraining (GRAZPEDWRI-DX boxes ×1.33 / ×1.19): held-out mAP50 92.6, mAP50-95 55.5; Kaggle read the harmonised labels (19,352 images, 6,487 without fracture). On HBFMID training images its boxes are now 0.97 × 0.96 of HBFMID size (was 0.75 × 0.84).

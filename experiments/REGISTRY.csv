@@ -130,12 +130,12 @@ FP_M1b_yolo11n_scratch_s0,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,0,COMPLETE_
 FP_M1b_yolo11n_scratch_s1,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,488c878,0.865 / 0.496; M1b not kept (S16)
 FP_M1b_yolo11n_scratch_s2,FP-M1b,configs/FP_M1b_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,488c878,0.905 / 0.471; M1b not kept (S16)
 PRE_grazpedwri_fracture_harmonised_yolo11n_s0,FP-M1c,configs/PRE_grazpedwri_fracture_harmonised_yolo11n.yaml,0,COMPLETE_VERIFIED,773c141,held-out 0.926 / 0.555 (enlarged boxes); HBFMID-train box ratio 0.97 x 0.96
-FP_M1c_yolo11n_scratch_s0,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,0,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s0
-FP_M1c_yolo11n_scratch_s1,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,1,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s1
-FP_M1c_yolo11n_scratch_s2,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,2,PLANNED,,+M1c (box-style harmonised pretraining) vs B2_yolo11n_scratch_s2
-FP_M2_yolo11n_scratch_s0,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,0,PLANNED,,+M2 (subtle-fracture scale path) alone vs B2_yolo11n_scratch_s0
-FP_M2_yolo11n_scratch_s1,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,1,PLANNED,,+M2 (subtle-fracture scale path) alone vs B2_yolo11n_scratch_s1
-FP_M2_yolo11n_scratch_s2,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,2,PLANNED,,+M2 (subtle-fracture scale path) alone vs B2_yolo11n_scratch_s2
-FP_M3_yolo11n_scratch_s0,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,0,PLANNED,,+M3 (noise-aware box learning) alone vs B2_yolo11n_scratch_s0
-FP_M3_yolo11n_scratch_s1,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,1,PLANNED,,+M3 (noise-aware box learning) alone vs B2_yolo11n_scratch_s1
-FP_M3_yolo11n_scratch_s2,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,2,PLANNED,,+M3 (noise-aware box learning) alone vs B2_yolo11n_scratch_s2
+FP_M1c_yolo11n_scratch_s0,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,3b90fef,0.918 / 0.505; M1c not kept (S17)
+FP_M1c_yolo11n_scratch_s1,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,3b90fef,0.918 / 0.484; M1c not kept (S17)
+FP_M1c_yolo11n_scratch_s2,FP-M1c,configs/FP_M1c_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,3b90fef,0.893 / 0.483; M1c not kept (S17)
+FP_M2_yolo11n_scratch_s0,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,3b90fef,0.886 / 0.488; M2 not kept (S17)
+FP_M2_yolo11n_scratch_s1,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,3b90fef,0.902 / 0.493; M2 not kept (S17)
+FP_M2_yolo11n_scratch_s2,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,3b90fef,0.904 / 0.503; M2 not kept (S17)
+FP_M3_yolo11n_scratch_s0,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,3b90fef,0.906 / 0.501; M3 not kept (S17)
+FP_M3_yolo11n_scratch_s1,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,3b90fef,0.900 / 0.494; M3 not kept (S17)
+FP_M3_yolo11n_scratch_s2,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,3b90fef,0.883 / 0.497; M3 not kept (S17)
