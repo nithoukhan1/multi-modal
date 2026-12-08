@@ -55,7 +55,8 @@
 | 2026-12-07 | Screen M2 and M3 now, each alone on top of the baseline YOLO11n, in parallel with M1c (3 seeds each); combine only modules that pass | Adopted (your request: run in parallel) | `notes/20_FRACPRIOR_M2_M3_DESIGN.md` |
 | 2026-12-07 | M2 = stride-4 detection level; M3 = Gaussian edge-distribution targets, σ = max(0.05 × box side, 0.5 bin), fixed a priori | Adopted | `notes/20_FRACPRIOR_M2_M3_DESIGN.md` |
 | 2026-12-08 | M1c, M2 and M3 not kept: mean mAP50-95 below the baseline for each | Adopted (pre-registered rule) | `experiments/S17_FRACPRIOR_M1C_M2_M3_REPORT.md` |
-| 2026-12-08 | Proposed (not yet approved): Stage 1 = re-implement LiteFracNet under our protocol (3 seeds; reproduced if ≥ 92.5 mAP50); confirm ECR-Frac with seeds 3–4 (kept if 5-seed paired gain ≥ +0.8 mAP50 and ≥ +0.5 mAP50-95, mAP50 positive in ≥ 4 of 5 seeds); grouped 5-fold CV of the baseline | Awaiting your decision | `notes/21_FULL_REVIEW_WHY_METHODS_FAIL_AND_PATH_FORWARD.md` |
+| 2026-12-08 | Proposed (not yet approved): Stage 1 = re-implement LiteFracNet under our protocol (3 seeds; reproduced if ≥ 92.5 mAP50); confirm ECR-Frac with seeds 3–4 (kept if 5-seed paired gain ≥ +0.8 mAP50 and ≥ +0.5 mAP50-95, mAP50 positive in ≥ 4 of 5 seeds); grouped 5-fold CV of the baseline | Approved by you 2026-12-08 ("Lets try stage 1") | `notes/21_FULL_REVIEW_WHY_METHODS_FAIL_AND_PATH_FORWARD.md` |
+| 2026-12-08 | Stage 1 runs as three parallel Kaggle notebooks (A, B, C); the cross-validation uses the COCO-pretrained YOLO11n (`B2_yolo11n_flat`, 200 epochs), the regime of ECR-Frac and of the fracture-prior pretraining; LiteFracNet re-implemented from the paper's equations and Figure 2, with source-block defaults where the paper gives no value | Adopted | `notes/22_STAGE1_PLAN_AND_KAGGLE_GUIDE.md` |
 
 ## Open questions
 

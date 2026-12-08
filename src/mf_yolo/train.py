@@ -106,9 +106,12 @@ def main():
                "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))
 
+    if cfg.get("model_modules") == "litefracnet":  # LiteFracNet re-implementation: teach the YAML parser its modules
+        import litefracnet
+        litefracnet.register()
     from ultralytics import YOLO
     method = cfg.get("method", "flat")
-    model = YOLO(cfg["model"])
+    model = YOLO(cfg["model"], task="detect") if cfg.get("model_modules") else YOLO(cfg["model"])
     extra = {}
     if method == "head":  # MF-YOLO and all controls that change the head or the loss
         from .model import MFTrainer

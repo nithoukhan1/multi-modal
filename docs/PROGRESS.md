@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-08 (evening) — Stage 1 approved; three Kaggle notebooks ready
+
+* LiteFracNet re-implemented from the paper (`src/litefracnet/`, `configs/models/litefracnet.yaml`): C3-CFormer, C2Mona, OFPN neck with MFM (modulation fusion), SPDConv and OmniKernel, FED-Head. 2.40 M parameters, 7.9 GFLOPs (paper 2.41 M, 8.1). Config `LFN_litefracnet_scratch` = our from-scratch YOLO11n recipe with this model. 6 new tests (103 pass).
+* Notebook generator now runs several runs in one session with a 12-hour guard. Notebooks: `stage1_A_litefracnet` (LiteFracNet seeds 0–2), `stage1_B_ecr_confirm` (ECR-Frac and YOLO11n, seeds 3–4), `stage1_C_cv_baseline` (YOLO11n folds 0–4). 30-epoch check and 1-epoch dry run of all three passed locally.
+* Guide and rules: `notes/22_STAGE1_PLAN_AND_KAGGLE_GUIDE.md`. Next: run A, B, C on Kaggle (about 13–14 GPU-h).
+
 ## 2026-12-08 (later) — Full review: every method, comparison articles, why methods fail, path forward
 
 * New `notes/21_FULL_REVIEW_WHY_METHODS_FAIL_AND_PATH_FORWARD.md` (your request): all 6 method families (MF-YOLO, ECR-Frac, architecture screening, FracEvi-YOLO, FracEdge-YOLO, FracPrior-YOLO) with design, implementation and results vs baseline; comparison articles; root causes; literature crawl; mistakes; recommended path.

@@ -11,3 +11,6 @@ Kaggle notebooks (Phase 5+). The repo is cloned into Kaggle and data is read fro
 | `kaggle_train_FP_M1c.ipynb` | Preset: FracPrior-YOLO M1c (fracture-prior pretraining with box-style harmonisation). Needs the dataset with `PRE_grazpedwri_fracture_harmonised_yolo11n_s0_best.pt` as input. |
 | `kaggle_train_FP_M2.ipynb` | Preset: FracPrior-YOLO M2 (subtle-fracture scale path). No extra input. |
 | `kaggle_train_FP_M3.ipynb` | Preset: FracPrior-YOLO M3 (noise-aware box learning). No extra input. |
+| `stage1_A_litefracnet.ipynb` | Stage 1a: LiteFracNet re-implementation (`LFN_litefracnet_scratch`), seeds 0, 1, 2 in one session (about 6 h). Guide: `notes/22_STAGE1_PLAN_AND_KAGGLE_GUIDE.md`. |
+| `stage1_B_ecr_confirm.ipynb` | Stage 1b: ECR-Frac (evidence-conditioned region/context consistency) confirmation: `ECR_M_ecr_frac` and `B2_yolo11n_flat`, seeds 3 and 4, in pairs (about 4–4.5 h). |
+| `stage1_C_cv_baseline.ipynb` | Stage 1c: grouped 5-fold cross-validation of the COCO-pretrained YOLO11n (`B2_yolo11n_flat` seed 0, folds 0–4, about 3–3.5 h). Regenerate all three with `scripts/make_stage1_notebooks.sh`. |

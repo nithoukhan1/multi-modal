@@ -1,0 +1,26 @@
+# LFN: LiteFracNet (Chen, Wang & Lu 2026), our re-implementation from the paper (no code released), trained
+# exactly like B2_yolo11n_scratch (from scratch, 300 epochs, SGD): only the model changes. Stage 1a, notes/22.
+id: LFN_litefracnet_scratch
+method: flat
+model: configs/models/litefracnet.yaml
+model_modules: litefracnet
+train:
+  epochs: 300
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

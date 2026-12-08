@@ -1,0 +1,42 @@
+# LiteFracNet (Chen, Wang & Lu 2026, Applied Sciences 16(15):7484), our re-implementation (no code was released).
+# Wiring read from the paper's Figure 2; module definitions in src/litefracnet/modules.py; assumptions in notes/22.
+# YOLO11n layout: C3k2 -> C3-CFormer (backbone and neck), C2PSA -> C2Mona, Concat -> MFM, plus SPDConv(P2) into the
+# P3 fusion and OmniKernel fusion after it (OFPN); Detect -> FED-Head on P3-P5.
+nc: 10
+scales:
+  n: [0.50, 0.25, 1024]
+scale: n
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]] # 0-P1/2
+  - [-1, 1, Conv, [128, 3, 2]] # 1-P2/4
+  - [-1, 2, C3CFormer, [256, True, 0.25]] # 2 (P2 feature for SPDConv)
+  - [-1, 1, Conv, [256, 3, 2]] # 3-P3/8
+  - [-1, 2, C3CFormer, [512, True, 0.25]] # 4
+  - [-1, 1, Conv, [512, 3, 2]] # 5-P4/16
+  - [-1, 2, C3CFormer, [512, True]] # 6
+  - [-1, 1, Conv, [1024, 3, 2]] # 7-P5/32
+  - [-1, 2, C3CFormer, [1024, True]] # 8
+  - [-1, 1, SPPF, [1024, 5]] # 9
+  - [-1, 2, C2Mona, [1024]] # 10
+
+head: # OFPN
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 11
+  - [[-1, 6], 1, MFM, [512]] # 12 fuse backbone P4
+  - [-1, 2, C3CFormer, [512, True]] # 13
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]] # 14
+  - [2, 1, SPDConv, [256]] # 15 P2 -> stride 8 (high-resolution branch)
+  - [[14, 4, 15], 1, MFM, [256]] # 16 fuse upsampled P4, backbone P3, SPD(P2)
+  - [-1, 1, CSPOmniKernel, []] # 17 OmniKernel fusion
+  - [-1, 2, C3CFormer, [256, True]] # 18 (P3/8 out)
+
+  - [-1, 1, Conv, [256, 3, 2]] # 19
+  - [[-1, 13], 1, MFM, [512]] # 20
+  - [-1, 2, C3CFormer, [512, True]] # 21 (P4/16 out)
+
+  - [-1, 1, Conv, [512, 3, 2]] # 22
+  - [[-1, 10], 1, MFM, [1024]] # 23
+  - [-1, 2, C3CFormer, [1024, True]] # 24 (P5/32 out)
+
+  - [[18, 21, 24], 1, FEDHead, [nc]] # 25
