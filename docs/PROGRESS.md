@@ -8,6 +8,7 @@ Newest first. One entry per working session.
 * 1a LiteFracNet re-implementation (from scratch, 3 seeds): 89.4 ± 0.2 mAP50, 50.4 ± 0.7 mAP50-95; not reproduced (rule ≥ 92.5; paper 93.46). Below our from-scratch YOLO11n in mAP50 (−1.4), equal in mAP50-95; 2.8× slower training.
 * 1b ECR-Frac (evidence-conditioned region/context consistency), 5 paired seeds vs COCO-pretrained YOLO11n: +1.15 mAP50 (4/5 positive, p = 0.032), +1.21 mAP50-95 (5/5, p = 0.027): confirmed. Lower seed spread; robust to corruptions; FracAtlas unchanged; zero inference cost.
 * 1c grouped 5-fold CV baseline: done; it is the paired reference for Stage 2.
+* Stage 2 approved by you ("proceed for stage"); Kaggle guide `notes/23_STAGE2_KAGGLE_GUIDE.md`.
 * New: config `FP_M1c_yolo11n_flat` (Stage 1c recipe started from the fracture-prior weights), notebooks `stage2_A_ecr_cv` and `stage2_B_fprior_cv` (dry-run passed). 103 tests pass.
 
 ## 2026-12-08 (evening) — Stage 1 approved; three Kaggle notebooks ready
