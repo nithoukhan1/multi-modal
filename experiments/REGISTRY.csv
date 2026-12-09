@@ -139,15 +139,25 @@ FP_M2_yolo11n_scratch_s2,FP-M2,configs/FP_M2_yolo11n_scratch.yaml,2,COMPLETE_VER
 FP_M3_yolo11n_scratch_s0,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,0,COMPLETE_VERIFIED,3b90fef,0.906 / 0.501; M3 not kept (S17)
 FP_M3_yolo11n_scratch_s1,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,1,COMPLETE_VERIFIED,3b90fef,0.900 / 0.494; M3 not kept (S17)
 FP_M3_yolo11n_scratch_s2,FP-M3,configs/FP_M3_yolo11n_scratch.yaml,2,COMPLETE_VERIFIED,3b90fef,0.883 / 0.497; M3 not kept (S17)
-LFN_litefracnet_scratch_s0,Stage1-A,configs/LFN_litefracnet_scratch.yaml,0,PLANNED,,LiteFracNet re-implementation; reproduced if 3-seed mean >= 92.5 mAP50 (notes/22)
-LFN_litefracnet_scratch_s1,Stage1-A,configs/LFN_litefracnet_scratch.yaml,1,PLANNED,,LiteFracNet re-implementation; reproduced if 3-seed mean >= 92.5 mAP50 (notes/22)
-LFN_litefracnet_scratch_s2,Stage1-A,configs/LFN_litefracnet_scratch.yaml,2,PLANNED,,LiteFracNet re-implementation; reproduced if 3-seed mean >= 92.5 mAP50 (notes/22)
-ECR_M_ecr_frac_s3,Stage1-B,configs/ECR_M_ecr_frac.yaml,3,PLANNED,,ECR-Frac confirmation pair; rule in notes/22
-B2_yolo11n_flat_s3,Stage1-B,configs/B2_yolo11n_flat.yaml,3,PLANNED,,ECR-Frac confirmation pair; rule in notes/22
-ECR_M_ecr_frac_s4,Stage1-B,configs/ECR_M_ecr_frac.yaml,4,PLANNED,,ECR-Frac confirmation pair; rule in notes/22
-B2_yolo11n_flat_s4,Stage1-B,configs/B2_yolo11n_flat.yaml,4,PLANNED,,ECR-Frac confirmation pair; rule in notes/22
-B2_yolo11n_flat_s0_f0,Stage1-C,configs/B2_yolo11n_flat.yaml,0,PLANNED,,grouped 5-fold CV baseline (pretrained) fold 0
-B2_yolo11n_flat_s0_f1,Stage1-C,configs/B2_yolo11n_flat.yaml,0,PLANNED,,grouped 5-fold CV baseline (pretrained) fold 1
-B2_yolo11n_flat_s0_f2,Stage1-C,configs/B2_yolo11n_flat.yaml,0,PLANNED,,grouped 5-fold CV baseline (pretrained) fold 2
-B2_yolo11n_flat_s0_f3,Stage1-C,configs/B2_yolo11n_flat.yaml,0,PLANNED,,grouped 5-fold CV baseline (pretrained) fold 3
-B2_yolo11n_flat_s0_f4,Stage1-C,configs/B2_yolo11n_flat.yaml,0,PLANNED,,grouped 5-fold CV baseline (pretrained) fold 4
+LFN_litefracnet_scratch_s0,Stage1-A,configs/LFN_litefracnet_scratch.yaml,0,COMPLETE_VERIFIED,f5a98d3,0.897 / 0.502; LiteFracNet not reproduced (S18)
+LFN_litefracnet_scratch_s1,Stage1-A,configs/LFN_litefracnet_scratch.yaml,1,COMPLETE_VERIFIED,f5a98d3,0.893 / 0.499; LiteFracNet not reproduced (S18)
+LFN_litefracnet_scratch_s2,Stage1-A,configs/LFN_litefracnet_scratch.yaml,2,COMPLETE_VERIFIED,f5a98d3,0.893 / 0.513; LiteFracNet not reproduced (S18)
+ECR_M_ecr_frac_s3,Stage1-B,configs/ECR_M_ecr_frac.yaml,3,COMPLETE_VERIFIED,f5a98d3,0.917 / 0.517; ECR-Frac confirmed over 5 paired seeds (S18)
+B2_yolo11n_flat_s3,Stage1-B,configs/B2_yolo11n_flat.yaml,3,COMPLETE_VERIFIED,f5a98d3,0.903 / 0.501; ECR-Frac confirmed over 5 paired seeds (S18)
+ECR_M_ecr_frac_s4,Stage1-B,configs/ECR_M_ecr_frac.yaml,4,COMPLETE_VERIFIED,f5a98d3,0.909 / 0.520; ECR-Frac confirmed over 5 paired seeds (S18)
+B2_yolo11n_flat_s4,Stage1-B,configs/B2_yolo11n_flat.yaml,4,COMPLETE_VERIFIED,f5a98d3,0.896 / 0.499; ECR-Frac confirmed over 5 paired seeds (S18)
+B2_yolo11n_flat_s0_f0,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
+B2_yolo11n_flat_s0_f1,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
+B2_yolo11n_flat_s0_f2,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
+B2_yolo11n_flat_s0_f3,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
+B2_yolo11n_flat_s0_f4,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
+ECR_M_ecr_frac_s0_f0,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 0; rule in S18 section 5
+ECR_M_ecr_frac_s0_f1,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 1; rule in S18 section 5
+ECR_M_ecr_frac_s0_f2,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 2; rule in S18 section 5
+ECR_M_ecr_frac_s0_f3,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 3; rule in S18 section 5
+ECR_M_ecr_frac_s0_f4,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 4; rule in S18 section 5
+FP_M1c_yolo11n_flat_s0_f0,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 0; rule in S18 section 5
+FP_M1c_yolo11n_flat_s0_f1,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 1; rule in S18 section 5
+FP_M1c_yolo11n_flat_s0_f2,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 2; rule in S18 section 5
+FP_M1c_yolo11n_flat_s0_f3,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 3; rule in S18 section 5
+FP_M1c_yolo11n_flat_s0_f4,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 4; rule in S18 section 5

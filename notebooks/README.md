@@ -14,3 +14,5 @@ Kaggle notebooks (Phase 5+). The repo is cloned into Kaggle and data is read fro
 | `stage1_A_litefracnet.ipynb` | Stage 1a: LiteFracNet re-implementation (`LFN_litefracnet_scratch`), seeds 0, 1, 2 in one session (about 6 h). Guide: `notes/22_STAGE1_PLAN_AND_KAGGLE_GUIDE.md`. |
 | `stage1_B_ecr_confirm.ipynb` | Stage 1b: ECR-Frac (evidence-conditioned region/context consistency) confirmation: `ECR_M_ecr_frac` and `B2_yolo11n_flat`, seeds 3 and 4, in pairs (about 4–4.5 h). |
 | `stage1_C_cv_baseline.ipynb` | Stage 1c: grouped 5-fold cross-validation of the COCO-pretrained YOLO11n (`B2_yolo11n_flat` seed 0, folds 0–4, about 3–3.5 h). Regenerate all three with `scripts/make_stage1_notebooks.sh`. |
+| `stage2_A_ecr_cv.ipynb` | Stage 2a: ECR-Frac (`ECR_M_ecr_frac` seed 0) on grouped folds 0–4 (about 6.5 h). Rule: `experiments/S18_STAGE1_RESULTS_REPORT.md` section 5. |
+| `stage2_B_fprior_cv.ipynb` | Stage 2b: fracture-prior start (`FP_M1c_yolo11n_flat` seed 0) on grouped folds 0–4 (about 3.5 h). Extra input: the dataset with `PRE_grazpedwri_fracture_harmonised_yolo11n_s0_best.pt`. Regenerate both with `scripts/make_stage2_notebooks.sh`. |

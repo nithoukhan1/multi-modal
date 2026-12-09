@@ -58,6 +58,9 @@
 | 2026-12-08 | Proposed (not yet approved): Stage 1 = re-implement LiteFracNet under our protocol (3 seeds; reproduced if ≥ 92.5 mAP50); confirm ECR-Frac with seeds 3–4 (kept if 5-seed paired gain ≥ +0.8 mAP50 and ≥ +0.5 mAP50-95, mAP50 positive in ≥ 4 of 5 seeds); grouped 5-fold CV of the baseline | Approved by you 2026-12-08 ("Lets try stage 1") | `notes/21_FULL_REVIEW_WHY_METHODS_FAIL_AND_PATH_FORWARD.md` |
 | 2026-12-08 | Stage 1 runs as three parallel Kaggle notebooks (A, B, C); the cross-validation uses the COCO-pretrained YOLO11n (`B2_yolo11n_flat`, 200 epochs), the regime of ECR-Frac and of the fracture-prior pretraining; LiteFracNet re-implemented from the paper's equations and Figure 2, with source-block defaults where the paper gives no value | Adopted | `notes/22_STAGE1_PLAN_AND_KAGGLE_GUIDE.md` |
 
+| 2026-12-09 | Stage 1 verdicts: LiteFracNet not reproduced (89.4 < 92.5; becomes the same-protocol comparison row); ECR-Frac confirmed (+1.15 / +1.21, 5 paired seeds) and becomes the core of the integrated method | Adopted (pre-registered rules, notes/22) | `experiments/S18_STAGE1_RESULTS_REPORT.md` |
+| 2026-12-09 | Stage 2: ECR-Frac and the fracture-prior start (`FP_M1c_yolo11n_flat`) each tested on the 5 grouped folds against the Stage 1c baseline, notes/19 module rule; fixed before any Stage 2 result | Adopted | `experiments/S18_STAGE1_RESULTS_REPORT.md` section 5 |
+
 ## Open questions
 
 1. Main idea choice (I1 recommended).

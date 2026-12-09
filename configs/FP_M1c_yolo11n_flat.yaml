@@ -1,0 +1,27 @@
+# FP_M1c (flat recipe): fracture-prior pretraining in the pretrained-regime recipe of B2_yolo11n_flat / ECR_M_ecr_frac.
+# Identical to B2_yolo11n_flat (200 epochs, same train block) except the starting weights: the YOLO11n trained on the
+# fracture boxes of GRAZPEDWRI-DX with box-style harmonisation (PRE_grazpedwri_fracture_harmonised_yolo11n) instead of
+# COCO. Answers: is fracture-domain pretraining a better start than COCO for images from new sources?
+id: FP_M1c_yolo11n_flat
+method: flat
+model: yolo11n.yaml
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: "find:PRE_grazpedwri_fracture_harmonised_yolo11n_s0"
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

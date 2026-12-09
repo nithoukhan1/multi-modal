@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-09 — Stage 1 results: ECR-Frac confirmed, LiteFracNet not reproduced; Stage 2 notebooks ready
+
+* All 12 Stage 1 runs verified (commit f5a98d3, T4, full epochs). Report `experiments/S18_STAGE1_RESULTS_REPORT.md`.
+* 1a LiteFracNet re-implementation (from scratch, 3 seeds): 89.4 ± 0.2 mAP50, 50.4 ± 0.7 mAP50-95; not reproduced (rule ≥ 92.5; paper 93.46). Below our from-scratch YOLO11n in mAP50 (−1.4), equal in mAP50-95; 2.8× slower training.
+* 1b ECR-Frac (evidence-conditioned region/context consistency), 5 paired seeds vs COCO-pretrained YOLO11n: +1.15 mAP50 (4/5 positive, p = 0.032), +1.21 mAP50-95 (5/5, p = 0.027): confirmed. Lower seed spread; robust to corruptions; FracAtlas unchanged; zero inference cost.
+* 1c grouped 5-fold CV baseline: done; it is the paired reference for Stage 2.
+* New: config `FP_M1c_yolo11n_flat` (Stage 1c recipe started from the fracture-prior weights), notebooks `stage2_A_ecr_cv` and `stage2_B_fprior_cv` (dry-run passed). 103 tests pass.
+
 ## 2026-12-08 (evening) — Stage 1 approved; three Kaggle notebooks ready
 
 * LiteFracNet re-implemented from the paper (`src/litefracnet/`, `configs/models/litefracnet.yaml`): C3-CFormer, C2Mona, OFPN neck with MFM (modulation fusion), SPDConv and OmniKernel, FED-Head. 2.40 M parameters, 7.9 GFLOPs (paper 2.41 M, 8.1). Config `LFN_litefracnet_scratch` = our from-scratch YOLO11n recipe with this model. 6 new tests (103 pass).
