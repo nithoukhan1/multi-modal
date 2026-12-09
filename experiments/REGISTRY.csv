@@ -151,13 +151,28 @@ B2_yolo11n_flat_s0_f1,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,
 B2_yolo11n_flat_s0_f2,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
 B2_yolo11n_flat_s0_f3,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
 B2_yolo11n_flat_s0_f4,Stage1-C,configs/B2_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,f5a98d3,Stage 1c grouped-CV reference (values in local results); S18
-ECR_M_ecr_frac_s0_f0,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 0; rule in S18 section 5
-ECR_M_ecr_frac_s0_f1,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 1; rule in S18 section 5
-ECR_M_ecr_frac_s0_f2,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 2; rule in S18 section 5
-ECR_M_ecr_frac_s0_f3,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 3; rule in S18 section 5
-ECR_M_ecr_frac_s0_f4,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,PLANNED,,ECR-Frac on grouped fold 4; rule in S18 section 5
-FP_M1c_yolo11n_flat_s0_f0,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 0; rule in S18 section 5
-FP_M1c_yolo11n_flat_s0_f1,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 1; rule in S18 section 5
-FP_M1c_yolo11n_flat_s0_f2,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 2; rule in S18 section 5
-FP_M1c_yolo11n_flat_s0_f3,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 3; rule in S18 section 5
-FP_M1c_yolo11n_flat_s0_f4,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start (flat recipe) on grouped fold 4; rule in S18 section 5
+ECR_M_ecr_frac_s0_f0,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+ECR_M_ecr_frac_s0_f1,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+ECR_M_ecr_frac_s0_f2,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+ECR_M_ecr_frac_s0_f3,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+ECR_M_ecr_frac_s0_f4,Stage2-A,configs/ECR_M_ecr_frac.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+FP_M1c_yolo11n_flat_s0_f0,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+FP_M1c_yolo11n_flat_s0_f1,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+FP_M1c_yolo11n_flat_s0_f2,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+FP_M1c_yolo11n_flat_s0_f3,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+FP_M1c_yolo11n_flat_s0_f4,Stage2-B,configs/FP_M1c_yolo11n_flat.yaml,0,COMPLETE_VERIFIED,8840543,grouped-fold run (values in local results); passes module rule; S19
+ECR_FP_ecr_frac_fprior_s0_f0,Stage2c-A,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method on grouped fold 0; rules in S19 section 5
+ECR_FP_ecr_frac_fprior_s0_f1,Stage2c-A,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method on grouped fold 1; rules in S19 section 5
+ECR_FP_ecr_frac_fprior_s0_f2,Stage2c-A,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method on grouped fold 2; rules in S19 section 5
+ECR_FP_ecr_frac_fprior_s0_f3,Stage2c-A,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method on grouped fold 3; rules in S19 section 5
+ECR_FP_ecr_frac_fprior_s0_f4,Stage2c-A,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method on grouped fold 4; rules in S19 section 5
+FP_M1c_yolo11n_flat_s0,Stage2c-B,configs/FP_M1c_yolo11n_flat.yaml,0,PLANNED,,fracture-prior start official split; rule 1 in S19
+FP_M1c_yolo11n_flat_s1,Stage2c-B,configs/FP_M1c_yolo11n_flat.yaml,1,PLANNED,,fracture-prior start official split; rule 1 in S19
+FP_M1c_yolo11n_flat_s2,Stage2c-B,configs/FP_M1c_yolo11n_flat.yaml,2,PLANNED,,fracture-prior start official split; rule 1 in S19
+FP_M1c_yolo11n_flat_s3,Stage2c-B,configs/FP_M1c_yolo11n_flat.yaml,3,PLANNED,,fracture-prior start official split; rule 1 in S19
+FP_M1c_yolo11n_flat_s4,Stage2c-B,configs/FP_M1c_yolo11n_flat.yaml,4,PLANNED,,fracture-prior start official split; rule 1 in S19
+ECR_FP_ecr_frac_fprior_s0,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,0,PLANNED,,integrated method official split; rules 2-4 in S19
+ECR_FP_ecr_frac_fprior_s1,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,1,PLANNED,,integrated method official split; rules 2-4 in S19
+ECR_FP_ecr_frac_fprior_s2,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,2,PLANNED,,integrated method official split; rules 2-4 in S19
+ECR_FP_ecr_frac_fprior_s3,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,3,PLANNED,,integrated method official split; rules 2-4 in S19
+ECR_FP_ecr_frac_fprior_s4,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,4,PLANNED,,integrated method official split; rules 2-4 in S19

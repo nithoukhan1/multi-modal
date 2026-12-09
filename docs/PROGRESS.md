@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-09 (later) — Stage 2: both components pass on the grouped folds; integrated method ready
+
+* 10 grouped-fold runs verified (commit 8840543). Report `experiments/S19_STAGE2_RESULTS_REPORT.md` (per-fold values kept in local results).
+* ECR-Frac (evidence-conditioned region/context consistency) and the fracture-prior start each pass the notes/19 module rule (mean gain positive in both metrics, 4 of 5 folds). The fracture prior's gain is the more stable one; ECR-Frac's is clearest on the official split.
+* New: integrated method `configs/ECR_FP_ecr_frac_fprior.yaml` (ECR-Frac trained from the fracture-prior weights); notebooks `stage2c_A_combined_cv`, `stage2c_B_fprior_official`, `stage2c_C_combined_official` (dry run passed); guide `notes/24_STAGE2C_KAGGLE_GUIDE.md`; Stage 2c rules fixed in S19 section 5.
+
 ## 2026-12-09 — Stage 1 results: ECR-Frac confirmed, LiteFracNet not reproduced; Stage 2 notebooks ready
 
 * All 12 Stage 1 runs verified (commit f5a98d3, T4, full epochs). Report `experiments/S18_STAGE1_RESULTS_REPORT.md`.

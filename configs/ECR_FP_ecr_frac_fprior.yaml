@@ -1,0 +1,32 @@
+# ECR_FP: integrated method = ECR-Frac (evidence-conditioned region/context consistency) trained from the fracture-prior
+# weights (PRE_grazpedwri_fracture_harmonised_yolo11n) instead of COCO. Identical to ECR_M_ecr_frac except the starting
+# weights; identical to FP_M1c_yolo11n_flat except the ECR-Frac training. Plain YOLO11n at inference.
+id: ECR_FP_ecr_frac_fprior
+method: ecr
+model: yolo11n.yaml
+ecr:
+  modes: [region, context, whole]
+  weighting: evidence
+  gamma: 1.0
+  lambda_loc: 1.0
+  lambda_sub: 0.25
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: "find:PRE_grazpedwri_fracture_harmonised_yolo11n_s0"
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

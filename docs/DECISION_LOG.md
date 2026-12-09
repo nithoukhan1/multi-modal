@@ -60,6 +60,8 @@
 
 | 2026-12-09 | Stage 1 verdicts: LiteFracNet not reproduced (89.4 < 92.5; becomes the same-protocol comparison row); ECR-Frac confirmed (+1.15 / +1.21, 5 paired seeds) and becomes the core of the integrated method | Adopted (pre-registered rules, notes/22) | `experiments/S18_STAGE1_RESULTS_REPORT.md` |
 | 2026-12-09 | Stage 2: ECR-Frac and the fracture-prior start (`FP_M1c_yolo11n_flat`) each tested on the 5 grouped folds against the Stage 1c baseline, notes/19 module rule; fixed before any Stage 2 result | Adopted | `experiments/S18_STAGE1_RESULTS_REPORT.md` section 5 |
+| 2026-12-09 | Stage 2: ECR-Frac and the fracture-prior start (`FP_M1c_yolo11n_flat`) both kept (grouped-fold module rule passed, 4 of 5 folds in both metrics); the fracture prior still needs its official-split check | Adopted (pre-registered rule) | `experiments/S19_STAGE2_RESULTS_REPORT.md` |
+| 2026-12-09 | Stage 2c: integrated method = ECR-Frac trained from the fracture-prior weights (`ECR_FP_ecr_frac_fprior`); rules 1–4 (fracture prior not lower on the official split; integrated ≥ +0.8 / +0.5 over YOLO11n with 4 of 5 seeds; each component adds; FracAtlas above ECR-Frac alone in 4 of 5 seeds) fixed before any result | Adopted | `experiments/S19_STAGE2_RESULTS_REPORT.md` section 5 |
 
 ## Open questions
 
