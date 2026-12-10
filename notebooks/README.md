@@ -22,3 +22,4 @@ Kaggle notebooks (Phase 5+). The repo is cloned into Kaggle and data is read fro
 | `stage3_A_ecr_scratch_s012.ipynb` | Stage 3-A: ECR-Frac from scratch (`ECR_M_ecr_frac_scratch`), seeds 0–2 (about 6 h). Guide: `notes/25_STAGE3_KAGGLE_GUIDE.md`. |
 | `stage3_B_ecr_scratch_s34.ipynb` | Stage 3-B: ECR-Frac from scratch, seeds 3–4 (about 4 h). |
 | `stage3_C_ecr_ablation_s34.ipynb` | Stage 3-C: ECR-Frac ablation models B01, B03, B04, seeds 3–4 (about 5.5 h). Regenerate all three with `scripts/make_stage3_notebooks.sh`. |
+| `stage4_ecr_d.ipynb` | Stage 4: ECR-D (ECR-Frac + degradation predictor), official split, seeds 0–4 (about 6.5 h). Final pre-registered attempt. Guide and rules: `notes/26_STAGE4_ECR_D_PLAN_AND_GUIDE.md`. Regenerate with `scripts/make_stage4_notebook.sh`. |

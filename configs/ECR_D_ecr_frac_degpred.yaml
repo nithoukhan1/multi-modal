@@ -1,0 +1,32 @@
+# ECR-D: ECR-Frac (evidence-conditioned region/context consistency) + training-only degradation predictor (as ECR-B04,
+# after Gu & Chen 2026 PDAD) on both views, supervised by ECR-Frac's own corruption labels. Identical to ECR_M_ecr_frac
+# except ecr.deg_alpha. Plain YOLO11n at inference. Final pre-registered attempt (S22 rules).
+id: ECR_D_ecr_frac_degpred
+method: ecr
+model: yolo11n.pt
+ecr:
+  modes: [region, context, whole]
+  weighting: evidence
+  gamma: 1.0
+  lambda_loc: 1.0
+  lambda_sub: 0.25
+  deg_alpha: 0.5      # degradation head weight, as ECR-B04 (alpha 0.5)
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

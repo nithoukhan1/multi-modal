@@ -4,13 +4,19 @@ ECR-M  (ECR-Frac full method)              : each image's corrupted view degrade
                                               or the whole image; localisation consistency is weighted per foreground
                                               anchor by teacher reliability x evidence degradation (see `weights`).
 ECR-B03 (uniform consistency control)      : whole-image corruption only, equal weights.
+ECR-D  (ECR-Frac + degradation predictor)  : ECR-M plus a training-only degradation head (degradation_head.DegHead)
+                                              on both views: it predicts the corruption family and normalised strength
+                                              of the corrupted view and "none" for the clean view, from the neck
+                                              features (config ecr.deg_alpha > 0). The corruption labels are the ones
+                                              ECR-Frac itself drew, so no extra augmentation is added.
 
 Teacher = the same model on the clean view, gradient stopped (documented deviation from the original concept,
 which used a separately trained frozen teacher). Everything here is training-only: the deployed model is a plain
 YOLO11n; inference and validation use the standard path.
 
 Loss per batch:
-    L = L_det(clean) + L_det(corrupted) + lambda_loc * L_loc + lambda_sub * L_sub
+    L = L_det(clean) + L_det(corrupted) + lambda_loc * L_loc + lambda_sub * L_sub  (+ deg_alpha * L_deg for ECR-D)
+    L_deg = CE(type, clean -> none) + CE(type, corrupted -> family) + MSE(strength, corrupted)  (ECR-D only)
     L_loc = sum_i w_i * mean_side KL( DFL_clean_i || DFL_corr_i ) / sum_i w_i        (foreground anchors i)
     L_sub = sum_i BCE( cls_corr_i , sigmoid(cls_clean_i) ) / n_fg                      (subtype term, equal weights)
     w_i   = IoU(clean box_i, GT_i) * (1 + gamma * e_i)  for 'evidence' weighting   (e_i = 1 if the fracture region
@@ -88,12 +94,17 @@ def feather(m: torch.Tensor) -> torch.Tensor:
     return F.avg_pool2d(m.unsqueeze(0), FEATHER_K, stride=1, padding=FEATHER_K // 2)[0].clamp(0, 1)
 
 
-def make_corrupted_view(batch: dict, modes: list[str]):
-    """Return corrupted images (B,3,H,W) and per-image evidence flag e (1 = fracture region degraded)."""
+def make_corrupted_view(batch: dict, modes: list[str], return_deg: bool = False):
+    """Return corrupted images (B,3,H,W) and per-image evidence flag e (1 = fracture region degraded).
+
+    With return_deg, also return deg (B,2) = [corruption family index, normalised strength in 0..1] of each image's
+    corruption (the labels of the ECR-D degradation head). The random draws are identical either way."""
+    from .degradation_head import FAMS, _norm_strength
     img = batch["img"]
     B, _, H, W = img.shape
     out = img.clone()
     e = torch.zeros(B, device=img.device)
+    deg = torch.zeros(B, 2, device=img.device)
     bidx = batch["batch_idx"].view(-1)
     cls = batch["cls"].view(-1)
     bx = batch["bboxes"]  # normalized xywh
@@ -103,6 +114,7 @@ def make_corrupted_view(batch: dict, modes: list[str]):
         if mode != "whole" and not bool(sel.any()):
             mode = "whole"  # no fracture box: region/context undefined
         fam, lvl = sample_corruption()
+        deg[b, 0], deg[b, 1] = float(FAMS.index(fam)), _norm_strength(fam, lvl)
         cor = corrupt_gpu(img[b], fam, lvl)
         if mode == "whole":
             out[b] = cor
@@ -115,7 +127,7 @@ def make_corrupted_view(batch: dict, modes: list[str]):
         m = feather(hard) if mode == "region" else feather(1.0 - hard)
         out[b] = img[b] * (1 - m) + cor * m
         e[b] = 1.0 if mode == "region" else 0.0
-    return out, e
+    return (out, e, deg) if return_deg else (out, e)
 
 
 # ---------------------------------------------------------------------------------- model / loss
@@ -134,7 +146,8 @@ class ECRDetectionModel(DetectionModel):
             return super().loss(batch, preds)  # validation / standard path
         c = self.criterion
         cfg = self.ecr
-        x_corr, e = make_corrupted_view(batch, cfg.get("modes", ["whole"]))
+        use_deg = getattr(self, "deg_head", None) is not None and cfg.get("deg_alpha", 0) > 0
+        x_corr, e, deg = make_corrupted_view(batch, cfg.get("modes", ["whole"]), return_deg=True)
         bs = batch["img"].shape[0]
         p_clean = self.forward(batch["img"])
         p_corr = self.forward(x_corr)
@@ -143,11 +156,25 @@ class ECRDetectionModel(DetectionModel):
         l_det = l_clean + l_corr
         l_loc, l_sub = self._consistency(c, p_clean, p_corr, fg, tgt_boxes, anchors, strides, e)
         total = l_det.sum() + cfg.get("lambda_loc", 1.0) * l_loc + cfg.get("lambda_sub", 0.25) * l_sub
+        if use_deg:
+            l_deg = self._degradation_loss(c, p_clean, p_corr, deg)
+            total = total + cfg["deg_alpha"] * l_deg
+            self.last_deg = float(l_deg.detach())
         items = l_det.detach().clone()
         items[1] = items[1] + (cfg.get("lambda_sub", 0.25) * l_sub).detach()
         items[2] = items[2] + (cfg.get("lambda_loc", 1.0) * l_loc).detach()
         self.last_ecr = {"loc": float(l_loc.detach()), "sub": float(l_sub.detach())}
         return total * bs, dict(zip(c.loss_names, items))
+
+    def _degradation_loss(self, c, p_clean, p_corr, deg):
+        """ECR-D: clean view -> 'none'; corrupted view -> its corruption family and normalised strength."""
+        from .degradation_head import NONE_ID
+        lg_c, _ = self.deg_head(c.parse_output(p_clean)["feats"])
+        lg_k, st_k = self.deg_head(c.parse_output(p_corr)["feats"])
+        none = torch.full((lg_c.shape[0],), NONE_ID, dtype=torch.long, device=lg_c.device)
+        l_type = F.cross_entropy(lg_c, none) + F.cross_entropy(lg_k, deg[:, 0].long())
+        l_str = F.mse_loss(torch.sigmoid(st_k), deg[:, 1])
+        return l_type + l_str
 
     def _consistency(self, c, p_clean, p_corr, fg, tgt_boxes, anchors, strides, e):
         zero = p_corr["boxes"].sum() * 0.0
@@ -186,6 +213,9 @@ class ECRTrainer(DetectionTrainer):
         )
         if weights:
             model.load(weights)
+        if float(self.ecr.get("deg_alpha", 0)) > 0:  # ECR-D: training-only degradation head (as ECR-B04)
+            from .degradation_head import DegHead
+            model.deg_head = DegHead([seq[0].conv.in_channels for seq in model.model[-1].cv2])
         model.__class__ = ECRDetectionModel
         model.ecr = dict(self.ecr)
         model.criterion = None

@@ -65,6 +65,7 @@
 | 2026-12-10 | Stage 2c: integrated method (ECR-Frac + fracture prior) not kept (rule 2: +0.42 mAP50-95 < +0.5; rule 3: below ECR-Frac alone in mAP50-95, 5/5 seeds). Paper's method = ECR-Frac; fracture-prior start reported as a studied variant (FracAtlas +3.0 AP50, 5/5) | Adopted (pre-registered rules, S19) | `experiments/S20_STAGE2C_RESULTS_REPORT.md` |
 | 2026-12-10 | Stage 3: ECR-Frac from scratch, 5 seeds (same protocol as LiteFracNet); ECR-Frac ablation (B01, B03, B04) seeds 3–4 for 5 paired seeds; rules fixed in S20 section 7 before any result | Adopted | `experiments/S20_STAGE2C_RESULTS_REPORT.md` |
 | 2026-12-11 | Stage 3 rules 1 and 2 failed: ECR-Frac gives no clean gain from scratch, and its consistency component does not add over corruption augmentation (+0.14 / +0.50, 5 seeds); PDAD-style competitor equal. ECR-Frac cannot be claimed as a method whose components each add | Adopted (pre-registered rules, S20) | `experiments/S21_STAGE3_RESULTS_REPORT.md` |
+| 2026-12-11 | Option B (your choice): final pre-registered attempt ECR-D (ECR-Frac + degradation predictor). Kept only if, over 5 paired seeds, it gains ≥ +0.8 / +0.5 over YOLO11n and beats both ECR-Frac and ECR-B04 in both metrics (≥ 4 of 5 seeds in one). If not, no further HBFMID module; direction reconsidered with you | Adopted (your decision: "lets try B") | `notes/26_STAGE4_ECR_D_PLAN_AND_GUIDE.md` |
 
 ## Open questions
 

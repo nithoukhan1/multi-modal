@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-11 (later) — Option B: ECR-D built as the final pre-registered attempt
+
+* Your choice: option B. ECR-D = ECR-Frac + the ECR-B04 degradation head on both views, trained on ECR-Frac's own corruption labels (`src/ecr_frac/consistency.py`, `configs/ECR_D_ecr_frac_degpred.yaml`; differs from ECR-Frac only in `ecr.deg_alpha: 0.5`). Plain YOLO11n at inference.
+* 5 new tests (108 pass); notebook `notebooks/stage4_ecr_d.ipynb` (seeds 0–4, about 6.5 h) passed a local dry run. Rules and guide: `notes/26_STAGE4_ECR_D_PLAN_AND_GUIDE.md`.
+
 ## 2026-12-11 — Stage 3: ECR-Frac's own components not shown; direction decision needed
 
 * 11 runs verified (commit 7de3fbe). Report `experiments/S21_STAGE3_RESULTS_REPORT.md`.
