@@ -176,14 +176,14 @@ ECR_FP_ecr_frac_fprior_s1,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,1,COMPLE
 ECR_FP_ecr_frac_fprior_s2,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,2,COMPLETE_VERIFIED,1e68a62,0.899 / 0.506; S20
 ECR_FP_ecr_frac_fprior_s3,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,3,COMPLETE_VERIFIED,1e68a62,0.916 / 0.509; S20
 ECR_FP_ecr_frac_fprior_s4,Stage2c-C,configs/ECR_FP_ecr_frac_fprior.yaml,4,COMPLETE_VERIFIED,1e68a62,0.917 / 0.513; S20
-ECR_M_ecr_frac_scratch_s0,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,0,PLANNED,,ECR-Frac from scratch; rule 1 in S20 section 7
-ECR_M_ecr_frac_scratch_s1,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,1,PLANNED,,ECR-Frac from scratch; rule 1 in S20 section 7
-ECR_M_ecr_frac_scratch_s2,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,2,PLANNED,,ECR-Frac from scratch; rule 1 in S20 section 7
-ECR_M_ecr_frac_scratch_s3,Stage3-B,configs/ECR_M_ecr_frac_scratch.yaml,3,PLANNED,,ECR-Frac from scratch; rule 1 in S20 section 7
-ECR_M_ecr_frac_scratch_s4,Stage3-B,configs/ECR_M_ecr_frac_scratch.yaml,4,PLANNED,,ECR-Frac from scratch; rule 1 in S20 section 7
-ECR_B01_yolo11n_corruptaug_s3,Stage3-C,configs/ECR_B01_yolo11n_corruptaug.yaml,3,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
-ECR_B03_uniform_consistency_s3,Stage3-C,configs/ECR_B03_uniform_consistency.yaml,3,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
-ECR_B04_degradation_predictor_s3,Stage3-C,configs/ECR_B04_degradation_predictor.yaml,3,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
-ECR_B01_yolo11n_corruptaug_s4,Stage3-C,configs/ECR_B01_yolo11n_corruptaug.yaml,4,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
-ECR_B03_uniform_consistency_s4,Stage3-C,configs/ECR_B03_uniform_consistency.yaml,4,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
-ECR_B04_degradation_predictor_s4,Stage3-C,configs/ECR_B04_degradation_predictor.yaml,4,PLANNED,,ECR-Frac ablation; rule 2 in S20 section 7
+ECR_M_ecr_frac_scratch_s0,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,0,COMPLETE_VERIFIED,7de3fbe,0.908 / 0.488; S21
+ECR_M_ecr_frac_scratch_s1,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,1,COMPLETE_VERIFIED,7de3fbe,0.926 / 0.502; S21
+ECR_M_ecr_frac_scratch_s2,Stage3-A,configs/ECR_M_ecr_frac_scratch.yaml,2,COMPLETE_VERIFIED,7de3fbe,0.900 / 0.508; S21
+ECR_M_ecr_frac_scratch_s3,Stage3-B,configs/ECR_M_ecr_frac_scratch.yaml,3,COMPLETE_VERIFIED,7de3fbe,0.890 / 0.495; S21
+ECR_M_ecr_frac_scratch_s4,Stage3-B,configs/ECR_M_ecr_frac_scratch.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.885 / 0.476; S21
+ECR_B01_yolo11n_corruptaug_s3,Stage3-C,configs/ECR_B01_yolo11n_corruptaug.yaml,3,COMPLETE_VERIFIED,7de3fbe,0.934 / 0.515; S21
+ECR_B03_uniform_consistency_s3,Stage3-C,configs/ECR_B03_uniform_consistency.yaml,3,COMPLETE_VERIFIED,7de3fbe,0.930 / 0.480; S21
+ECR_B04_degradation_predictor_s3,Stage3-C,configs/ECR_B04_degradation_predictor.yaml,3,COMPLETE_VERIFIED,7de3fbe,0.930 / 0.523; S21
+ECR_B01_yolo11n_corruptaug_s4,Stage3-C,configs/ECR_B01_yolo11n_corruptaug.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.917 / 0.507; S21
+ECR_B03_uniform_consistency_s4,Stage3-C,configs/ECR_B03_uniform_consistency.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.905 / 0.509; S21
+ECR_B04_degradation_predictor_s4,Stage3-C,configs/ECR_B04_degradation_predictor.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.921 / 0.522; S21

@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-11 — Stage 3: ECR-Frac's own components not shown; direction decision needed
+
+* 11 runs verified (commit 7de3fbe). Report `experiments/S21_STAGE3_RESULTS_REPORT.md`.
+* From scratch (5 seeds): ECR-Frac 90.18 / 49.39 vs YOLO11n 90.79 / 50.43 and LiteFracNet re-implementation 89.44 / 50.44: rule 1 fails (robustness still +17).
+* Pretrained ablation (5 paired seeds): corruption augmentation alone 91.75 / 51.11; uniform consistency 90.94 / 50.19; ECR-Frac 91.89 / 51.61; PDAD-style degradation predictor 92.16 / 51.66. ECR-Frac beats uniform consistency (+0.95 / +1.42) but not augmentation alone (+0.14 / +0.50) or the PDAD-style model: rule 2 fails.
+* The gain over YOLO11n comes mainly from training on degraded images. Paper direction put to you.
+
 ## 2026-12-10 — Stage 2c: integrated method not kept; method = ECR-Frac; Stage 3 ready
 
 * 15 runs verified (commit 1e68a62). Report `experiments/S20_STAGE2C_RESULTS_REPORT.md`.
