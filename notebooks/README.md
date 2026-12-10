@@ -19,3 +19,6 @@ Kaggle notebooks (Phase 5+). The repo is cloned into Kaggle and data is read fro
 | `stage2c_A_combined_cv.ipynb` | Stage 2c-A: integrated method (`ECR_FP_ecr_frac_fprior` seed 0) on grouped folds 0–4 (about 6.5 h). Extra input: the fracture-prior weights dataset. Guide: `notes/24_STAGE2C_KAGGLE_GUIDE.md`. |
 | `stage2c_B_fprior_official.ipynb` | Stage 2c-B: fracture-prior start (`FP_M1c_yolo11n_flat`) on the official split, seeds 0–4 (about 3.5 h). Extra input: the fracture-prior weights dataset. |
 | `stage2c_C_combined_official.ipynb` | Stage 2c-C: integrated method on the official split, seeds 0–4 (about 6.5 h). Extra input: the fracture-prior weights dataset. Regenerate all three with `scripts/make_stage2c_notebooks.sh`. |
+| `stage3_A_ecr_scratch_s012.ipynb` | Stage 3-A: ECR-Frac from scratch (`ECR_M_ecr_frac_scratch`), seeds 0–2 (about 6 h). Guide: `notes/25_STAGE3_KAGGLE_GUIDE.md`. |
+| `stage3_B_ecr_scratch_s34.ipynb` | Stage 3-B: ECR-Frac from scratch, seeds 3–4 (about 4 h). |
+| `stage3_C_ecr_ablation_s34.ipynb` | Stage 3-C: ECR-Frac ablation models B01, B03, B04, seeds 3–4 (about 5.5 h). Regenerate all three with `scripts/make_stage3_notebooks.sh`. |

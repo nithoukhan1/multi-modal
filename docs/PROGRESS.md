@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-10 — Stage 2c: integrated method not kept; method = ECR-Frac; Stage 3 ready
+
+* 15 runs verified (commit 1e68a62). Report `experiments/S20_STAGE2C_RESULTS_REPORT.md`.
+* Official split, 5 seeds: YOLO11n 90.74 / 50.40; ECR-Frac 91.89 / 51.61; fracture-prior start 91.12 / 49.60 (FracAtlas 9.2 vs 6.2, 5/5); ECR-Frac + fracture prior 91.61 / 50.82 (FracAtlas 10.2).
+* Rules (S19): 1 pass (narrow), 2 fail (+0.42 mAP50-95 < +0.5), 3 fail (integrated below ECR-Frac in mAP50-95 in 5/5 seeds), 4 pass. Decision: the paper's method is ECR-Frac (evidence-conditioned region/context consistency); the fracture prior is a studied variant for cross-dataset use.
+* New: `configs/ECR_M_ecr_frac_scratch.yaml`; notebooks `stage3_A_ecr_scratch_s012`, `stage3_B_ecr_scratch_s34`, `stage3_C_ecr_ablation_s34`; guide `notes/25_STAGE3_KAGGLE_GUIDE.md`; Stage 3 rules fixed in S20 section 7.
+
 ## 2026-12-09 (later) — Stage 2: both components pass on the grouped folds; integrated method ready
 
 * 10 grouped-fold runs verified (commit 8840543). Report `experiments/S19_STAGE2_RESULTS_REPORT.md` (per-fold values kept in local results).
