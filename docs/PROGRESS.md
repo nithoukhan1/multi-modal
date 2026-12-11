@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-11 (evening) — Stage 4: ECR-D not kept; direction reconsidered
+
+* 5 runs verified (commit d41ab4b). ECR-D 92.23 ± 0.26 / 51.38 ± 0.91: vs YOLO11n +1.50 / +0.98 (rule 1 pass); vs ECR-Frac +0.34 / −0.23 and vs ECR-B04 +0.07 / −0.28 (rules 2–3 fail). Not kept.
+* All degradation-aware variants sit on one plateau (91.8–92.2 / 51.1–51.7). Models separate only on robustness (+15–18) and FracAtlas transfer (fracture prior +3.0, with ECR-Frac +4.0, 5/5).
+* Report and recommended direction (robustness-and-transfer method paper: ECR-Frac + fracture prior, one control run, test-split evaluation, writing): `experiments/S22_STAGE4_ECR_D_RESULTS_AND_DIRECTION.md`. Awaiting your decision.
+
 ## 2026-12-11 (later) — Option B: ECR-D built as the final pre-registered attempt
 
 * Your choice: option B. ECR-D = ECR-Frac + the ECR-B04 degradation head on both views, trained on ECR-Frac's own corruption labels (`src/ecr_frac/consistency.py`, `configs/ECR_D_ecr_frac_degpred.yaml`; differs from ECR-Frac only in `ecr.deg_alpha: 0.5`). Plain YOLO11n at inference.

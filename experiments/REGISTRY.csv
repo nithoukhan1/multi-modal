@@ -187,8 +187,8 @@ ECR_B04_degradation_predictor_s3,Stage3-C,configs/ECR_B04_degradation_predictor.
 ECR_B01_yolo11n_corruptaug_s4,Stage3-C,configs/ECR_B01_yolo11n_corruptaug.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.917 / 0.507; S21
 ECR_B03_uniform_consistency_s4,Stage3-C,configs/ECR_B03_uniform_consistency.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.905 / 0.509; S21
 ECR_B04_degradation_predictor_s4,Stage3-C,configs/ECR_B04_degradation_predictor.yaml,4,COMPLETE_VERIFIED,7de3fbe,0.921 / 0.522; S21
-ECR_D_ecr_frac_degpred_s0,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,0,PLANNED,,ECR-D final attempt; rules in notes/26
-ECR_D_ecr_frac_degpred_s1,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,1,PLANNED,,ECR-D final attempt; rules in notes/26
-ECR_D_ecr_frac_degpred_s2,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,2,PLANNED,,ECR-D final attempt; rules in notes/26
-ECR_D_ecr_frac_degpred_s3,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,3,PLANNED,,ECR-D final attempt; rules in notes/26
-ECR_D_ecr_frac_degpred_s4,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,4,PLANNED,,ECR-D final attempt; rules in notes/26
+ECR_D_ecr_frac_degpred_s0,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,0,COMPLETE_VERIFIED,d41ab4b,0.918 / 0.504; ECR-D not kept (S22)
+ECR_D_ecr_frac_degpred_s1,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,1,COMPLETE_VERIFIED,d41ab4b,0.923 / 0.518; ECR-D not kept (S22)
+ECR_D_ecr_frac_degpred_s2,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,2,COMPLETE_VERIFIED,d41ab4b,0.925 / 0.525; ECR-D not kept (S22)
+ECR_D_ecr_frac_degpred_s3,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,3,COMPLETE_VERIFIED,d41ab4b,0.923 / 0.505; ECR-D not kept (S22)
+ECR_D_ecr_frac_degpred_s4,Stage4,configs/ECR_D_ecr_frac_degpred.yaml,4,COMPLETE_VERIFIED,d41ab4b,0.924 / 0.517; ECR-D not kept (S22)
