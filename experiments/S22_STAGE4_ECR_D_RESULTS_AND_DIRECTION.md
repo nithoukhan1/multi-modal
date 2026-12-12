@@ -46,7 +46,7 @@ What this table shows:
 * The properties where models do separate clearly are **robustness to image degradation** (+15 to +18 points, every
   degradation-aware model, every seed) and **cross-dataset transfer** (fracture prior: FracAtlas +3.0, 5 of 5 seeds;
   with ECR-Frac +4.0, 5 of 5, p = 0.004).
-* Under the same protocol, LiteFracNet is below YOLO11n on mAP50, and far below our models on robustness (27.8 vs 47)
+* Same settings (LiteFracNet from scratch; see notes/27 section 3 for the like-for-like comparison), LiteFracNet is below YOLO11n on mAP50, and far below our models on robustness (27.8 vs 47)
   and transfer (4.7 vs 10.2).
 
 ## 3. Reconsidered direction (for your decision)

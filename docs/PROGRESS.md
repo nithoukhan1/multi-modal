@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-12 — Tuning status, gap to SOTA, top-journal list, wrist dataset
+
+* No hyperparameter or augmentation tuning was ever done (135 runs, one setting). Tuning plan with equal budget for YOLO11n and ECR-Frac proposed: about 50–95 GPU-hours, starting with image size (14 h). Awaiting your go.
+* Correction: ECR-Frac starts from COCO weights and the LiteFracNet re-implementation from scratch; with both from scratch ECR-Frac is ahead in mAP50 (+0.75) and behind in mAP50-95 (−1.05).
+* Wrist-Fracture-Images checked: 90 wrist X-rays, 93 boxes on 45 images, no licence file; usable only as a small external test set.
+* Note: `notes/27_TUNING_PLAN_SOTA_GAP_AND_WRIST_DATASET.md`.
+
 ## 2026-12-11 (evening) — Stage 4: ECR-D not kept; direction reconsidered
 
 * 5 runs verified (commit d41ab4b). ECR-D 92.23 ± 0.26 / 51.38 ± 0.91: vs YOLO11n +1.50 / +0.98 (rule 1 pass); vs ECR-Frac +0.34 / −0.23 and vs ECR-B04 +0.07 / −0.28 (rules 2–3 fail). Not kept.
