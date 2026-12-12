@@ -12,7 +12,7 @@ about 7 hours when both notebooks run together, so waiting costs little.
 
 | Model | Parameters | Exists | Prepared here |
 |---|---|---|---|
-| YOLO11n | 2.6 M | 5 seeds (robustness scores for seeds 3 and 4 only) | – |
+| YOLO11n | 2.6 M | 5 seeds, complete | – |
 | YOLOv8n | 3.0 M | seed 0 (no robustness scores) | seeds 0–4 |
 | YOLOv10n | 2.3 M | none (1 seed from scratch) | seeds 0–4 |
 | YOLO12n | 2.6 M | none (1 seed from scratch) | seeds 0–4 |
@@ -61,9 +61,8 @@ Do this for each notebook, after the image-size verdict:
    * C: `B6_rtdetr_l_s0`, `_s1`; D: `B6_rtdetr_l_s2`
 6. If the last cell lists runs under "NOT RUN because of the time limit", send the others first.
 
-**One thing to check in your old Kaggle outputs:** if the weights `B2_yolo11n_flat_s0_best.pt`, `_s1_best.pt` and
-`_s2_best.pt` are still in the Output of the first YOLO11n notebooks, keep them. YOLO11n's robustness then needs only
-a few minutes of evaluation per seed instead of new training.
+YOLO11n needs nothing more: its robustness scores for seeds 0–2 are in `experiments/ecr_frac/`, those for seeds 3–4 in the
+run folders, all made with the same benchmark.
 
 ## 5. How the results are used
 Every model gets mAP50, mAP50-95, robustness on degraded images and FracAtlas AP50 on the same images. The comparison
