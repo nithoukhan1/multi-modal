@@ -2,11 +2,9 @@
 
 Date: 2026-12-12. You asked to prepare the missing baselines while the image-size notebooks (`notes/28`) run.
 
-## 1. When to start: after the image-size result
-All models in the comparison table must use the same image size. The baselines are prepared at 640. If the image-size
-study keeps 640, start them as they are. If a larger size wins, they have to be rebuilt at that size first (about 1.6
-times the GPU time at 800, 2.3 times at 960), and runs already made at 640 would not fit the table. The study takes
-about 7 hours when both notebooks run together, so waiting costs little.
+## 1. When to start: now (updated 2026-12-13)
+The main comparison table stays at 640 for every model (`experiments/S23_IMAGE_SIZE_STUDY_REPORT.md`), so these runs are
+needed whatever the 960 confirmation shows. Run the two `conf960` notebooks first if the weekly quota is short.
 
 ## 2. What exists and what is missing (official split, COCO start, 200 epochs)
 
@@ -47,11 +45,11 @@ the local GPU (about 7 to 14 times slower per image) and may be off; notebook C 
 pass Kaggle's 12-hour limit.
 
 **Weekly quota (about 30 GPU-hours; check yours on Kaggle):**
-* This week: image-size study (about 15) + notebooks A and B (about 12) = about 27.
-* Next week: notebooks C and D (about 12 to 20).
+* First: the two 960 confirmation notebooks (about 13).
+* Then A and B (about 12), then C and D (about 12 to 20).
 
 ## 4. Kaggle guide
-Do this for each notebook, after the image-size verdict:
+Do this for each notebook:
 1. Kaggle → *Create* → *New Notebook* → *File* → *Import Notebook* → upload the notebook.
 2. *Add Input* → `nithoukhan2/hbfmid` and `nithoukhan/fracatlasfigshare`.
 3. *Settings* → Accelerator **GPU T4 x1**, Internet **On** (the COCO weights are downloaded automatically).

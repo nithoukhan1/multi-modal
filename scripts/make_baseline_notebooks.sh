@@ -3,7 +3,7 @@
 set -e
 G=scripts/make_kaggle_notebook.py
 seeds() { c=$1; shift; o=""; for s in "$@"; do o="$o,configs/$c.yaml:$s"; done; echo "${o#,}"; }
-N="Same data, start (COCO), epochs, image size, batch and augmentation as YOLO11n. Start only after the image-size study is decided (notes/29)."
+N="Same data, start (COCO), epochs, image size, batch and augmentation as YOLO11n. Guide: notes/29."
 python $G notebooks/base_A_yolov8n_yolov10n.ipynb --runs "$(seeds B1_yolov8n_flat 0 1 2 3 4),$(seeds B4_yolov10n_flat 0 1 2 3 4)" \
   --title "Baselines A: YOLOv8n and YOLOv10n, official split, 5 seeds each" --notes "$N 10 runs, about 7 hours."
 python $G notebooks/base_B_yolo12n.ipynb --runs "$(seeds B5_yolo12n_flat 0 1 2 3 4)" \

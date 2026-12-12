@@ -197,16 +197,16 @@ def main():
     ap.add_argument("--root", default=None)
     ap.add_argument("--thr-from", default=None, help="eval JSON of HBFMID validation (supplies the threshold)")
     ap.add_argument("--device", default=None)
-    ap.add_argument("--imgsz", type=int, default=640, help="inference size (FracAtlas scale diagnostic)")
+    ap.add_argument("--imgsz", type=int, default=640, help="inference size; use the training size of the model")
     ap.add_argument("--letterbox", action="store_true",
                     help="FracAtlas: keep aspect ratio (default: stretch to 640x640 like HBFMID preprocessing)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
     frac_map = {c: 0 for c in range(10) if c != HEALTHY_ID}
-    res = {"weights": str(a.weights), "dataset": a.dataset}
+    res = {"weights": str(a.weights), "dataset": a.dataset, "imgsz": a.imgsz}
     if a.dataset == "hbfmid":
-        rows = run(a.weights, hbfmid_items(a.split, a.root), device=a.device)
+        rows = run(a.weights, hbfmid_items(a.split, a.root), device=a.device, imgsz=a.imgsz)
         res["split"] = a.split
         res["standard"] = evaluate_rows(rows)
         res["group"] = evaluate_rows(rows, GROUP_OF, GROUP_NAMES, nc=4)

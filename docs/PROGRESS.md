@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-13 — Image-size study: 960 is a candidate for ECR-Frac, to be confirmed
+
+* 12 runs verified (commit a43f95e). By the pre-set rule ECR-Frac passes at 960 and YOLO11n stays at 640 (narrow miss). The evidence is weak: the folds disagree, and smaller fractures did not improve. Report: `experiments/S23_IMAGE_SIZE_STUDY_REPORT.md`; scores in the local results folder.
+* Decision: main table at 640 for all models; 960 confirmed on the official split for both models (3 seeds, then 5 if the interim rule passes). Notebooks `conf960_A_ecr_frac`, `conf960_B_yolo11n`.
+* Evaluation scripts now test at the training size (`--imgsz`); 640 results unchanged.
+
 ## 2026-12-12 (evening) — Missing baselines prepared
 
 * Configs `B4_yolov10n_flat`, `B5_yolo12n_flat` (YOLO11n's settings) and `B6_rtdetr_l` (same, except RT-DETR's own AdamW recipe); notebooks `base_A` to `base_D`; guide `notes/29_BASELINE_RUNS_PLAN_AND_GUIDE.md`.

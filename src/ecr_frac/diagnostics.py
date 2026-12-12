@@ -129,13 +129,13 @@ def loc_and_subtype(rows, thr):
             "subtype_acc": sub / loc if loc else None}
 
 
-def evaluate_condition(model, items, family, level, mode, thr, device, seed=0):
+def evaluate_condition(model, items, family, level, mode, thr, device, seed=0, imgsz=640):
     rng = np.random.default_rng(seed)
     use = [it for it in items if mode == "whole" or it["has_fracture"]]
     arrays = [it["img"] if family is None else apply(it, family, level, mode, rng) for it in use]
     rows = []
     for i in range(0, len(use), 32):
-        for it, (c, b, f) in zip(use[i:i + 32], predict(model, arrays[i:i + 32], device)):
+        for it, (c, b, f) in zip(use[i:i + 32], predict(model, arrays[i:i + 32], device, imgsz)):
             rows.append({"cls": c, "box": b, "conf": f, "gt_cls": it["gt_cls"], "gt_box": it["gt_box"]})
     std = evaluate_rows(rows)
     frac_map = {c: 0 for c in range(10) if c != HEALTHY_ID}

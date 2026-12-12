@@ -27,6 +27,8 @@ def main():
     ap.add_argument("--root", default=None)
     ap.add_argument("--split", default="valid", choices=["valid"])  # test split only in the final frozen stage
     ap.add_argument("--device", default=None)
+    ap.add_argument("--imgsz", type=int, default=640,
+                    help="inference size (corruptions are always applied to the 640 x 640 source image first)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     from ultralytics import YOLO
@@ -34,14 +36,14 @@ def main():
     items = load_items(find_hbfmid(a.root))
     build_masks(items)  # marks images with fractures (masks unused here)
     model = YOLO(a.weights)
-    clean, agn = evaluate_condition(model, items, None, None, "whole", 0.25, a.device)
+    clean, agn = evaluate_condition(model, items, None, None, "whole", 0.25, a.device, imgsz=a.imgsz)
     thr = agn.get("f1_best_conf") or 0.25
-    clean, _ = evaluate_condition(model, items, None, None, "whole", thr, a.device)
-    res = {"weights": str(a.weights), "operating_threshold": thr, "clean": clean, "seen": {}, "unseen": {}}
+    clean, _ = evaluate_condition(model, items, None, None, "whole", thr, a.device, imgsz=a.imgsz)
+    res = {"weights": str(a.weights), "imgsz": a.imgsz, "operating_threshold": thr, "clean": clean, "seen": {}, "unseen": {}}
     for group, fams in (("seen", SEEN), ("unseen", UNSEEN)):
         for fam, levels in fams.items():
             for sev, lvl in zip(SEVERITIES, levels):
-                res[group][f"{fam}/{sev}"], _ = evaluate_condition(model, items, fam, lvl, "whole", thr, a.device)
+                res[group][f"{fam}/{sev}"], _ = evaluate_condition(model, items, fam, lvl, "whole", thr, a.device, imgsz=a.imgsz)
     for group in ("seen", "unseen"):
         v = [x["mAP50_95"] for x in res[group].values()]
         r = [x["loc_recall"] for x in res[group].values()]

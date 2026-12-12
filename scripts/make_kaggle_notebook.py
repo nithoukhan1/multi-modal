@@ -139,11 +139,12 @@ def run_one(cfg_file, seed, fold):
     run_dir = Path(RUNS_DIR) / run_id
     best = run_dir / "train" / "weights" / "best.pt"
     if fold is None:  # extra evaluation on the official split only: group AP, robustness, FracAtlas zero-shot
-        ev = [sys.executable, "-m", "mf_yolo.evaluate", "--weights", str(best), "--device", "0"]
+        size = ["--imgsz", str(yaml.safe_load(open(cfg_file))["train"]["imgsz"])]  # test at the training size
+        ev = [sys.executable, "-m", "mf_yolo.evaluate", "--weights", str(best), "--device", "0"] + size
         subprocess.run(ev + ["--dataset", "hbfmid", "--split", "valid", "--root", str(root),
                              "--out", str(run_dir / "eval_val.json")], check=True, env=env)
         subprocess.run([sys.executable, "-m", "ecr_frac.robustness", "--weights", str(best), "--device", "0",
-                        "--root", str(root), "--out", str(run_dir / "robust_val.json")], check=True, env=env)
+                        "--root", str(root), "--out", str(run_dir / "robust_val.json")] + size, check=True, env=env)
         if fa:
             subprocess.run(ev + ["--dataset", "fracatlas", "--root", str(fa.parent), "--thr-from", str(run_dir / "eval_val.json"),
                                  "--out", str(run_dir / "eval_fracatlas.json")], check=True, env=env)
