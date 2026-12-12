@@ -66,8 +66,13 @@ Do this for each notebook:
 9. Tell me when the files are there.
 
 ## 5. What you get for the paper
-`python scripts/imgsz_table.py` writes to `experiments/imgsz_study/`:
+`python scripts/imgsz_table.py` writes to `experiments/results/imgsz_study/` (local results folder, not in git):
 * `table.tex` (LaTeX, ready for the manuscript), `table.md` and `table.csv`: per model and size, mAP50, mAP50-95,
   fracture-class mAP50-95, AP50 for fractures with a side below and above 96 pixels, GFLOPs, inference time and training time;
 * `runs.csv`: every run, for a figure or the supplement.
 It also prints the verdict of the rule above.
+
+These tables use the tuning folds. The other tables of the paper use the official split, so the two must not be placed
+side by side without saying so. For a paper table on the official split, 800 and 960 also need official-split runs
+(640 exists with 5 seeds for both models): 2 models × 2 sizes × 3 seeds = 12 runs, about 21 GPU-hours. To be decided
+after this screen.

@@ -1,6 +1,6 @@
 """Image-size study (notes/28): paper-ready tables from the tuning runs in experiments/results/.
 
-    python scripts/imgsz_table.py            # writes experiments/imgsz_study/{runs.csv,table.csv,table.md,table.tex}
+    python scripts/imgsz_table.py            # writes experiments/results/imgsz_study/ (local, not in git)
 
 Reads <config id>_s0_t<fold>/val_metrics.json. Stops if a run is missing (use --partial to look at unfinished results)
 or if a run was trained with a smaller batch than requested (out-of-memory fallback), because it is then not comparable.
@@ -111,7 +111,7 @@ def main():
     if not runs:
         raise SystemExit("no image-size runs found")
     rows = table(runs)
-    out = REPO / "experiments" / "imgsz_study"
+    out = REPO / "experiments" / "results" / "imgsz_study"
     write(rows, runs, out)
     print((out / "table.md").read_text(encoding="utf-8"))
     if missing:
