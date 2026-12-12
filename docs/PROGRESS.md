@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-12 (later) — Image-size study ready for Kaggle
+
+* Your decision: run step 1 of the tuning plan and report it in the paper as an image-size sensitivity study.
+* New: `--tune-fold` (official training images only), configs `*_img800` / `*_img960` for YOLO11n and ECR-Frac, corruption strength scaled with image size, per-view backward pass so that ECR-Frac fits on a T4 at 960, AP by fracture size, `scripts/imgsz_table.py` (LaTeX / Markdown / CSV table). Unit tests: 126 pass.
+* Two notebooks: `notebooks/imgsz_A_fold0.ipynb`, `notebooks/imgsz_B_fold1.ipynb` (6 runs, about 7 h each). Rules and guide: `notes/28_IMAGE_SIZE_STUDY_PLAN_AND_GUIDE.md`.
+* Paper framing agreed with you: a robust, transferable fracture detector that beats YOLO11n, the base paper and several baselines (YOLOv8n, v10n, 11n, 12n, RT-DETR, retrained LiteFracNet) under the same settings. RT-DETR has not been trained yet.
+
 ## 2026-12-12 — Tuning status, gap to SOTA, top-journal list, wrist dataset
 
 * No hyperparameter or augmentation tuning was ever done (135 runs, one setting). Tuning plan with equal budget for YOLO11n and ECR-Frac proposed: about 50–95 GPU-hours, starting with image size (14 h). Awaiting your go.

@@ -1,0 +1,23 @@
+# Image-size study (notes/28): YOLO11n trained and tested at 960 px. Only id and imgsz differ from configs/B2_yolo11n_flat.yaml.
+id: B2_yolo11n_flat_img960
+method: flat
+model: yolo11n.pt
+train:
+  epochs: 200
+  imgsz: 960
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

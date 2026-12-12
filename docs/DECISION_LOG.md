@@ -73,3 +73,5 @@
 1. Main idea choice (I1 recommended).
 2. Pretrained (COCO) initialisation vs scratch for the main track. Recommendation for Phase 3: pretrained, because it is cheaper on Kaggle and what Parvin & Rahman used; scratch only if we compare against LiteFracNet's scratch protocol.
 | 2026-12-12 | Equal-budget tuning of YOLO11n and ECR-Frac (image size, optimizer, augmentation), settings chosen on held-out training folds, confirmed with 5 seeds | Proposed, awaiting your decision | `notes/27_TUNING_PLAN_SOTA_GAP_AND_WRIST_DATASET.md` |
+| 2026-12-12 | Run the image-size study (YOLO11n and ECR-Frac at 640, 800, 960; 2 tuning folds from the official training images) and include it in the paper as a sensitivity analysis. Larger size adopted only if ≥ +1.0 mAP50-95 on the mean of both folds | Adopted (your decision: "yes we push it") | `notes/28_IMAGE_SIZE_STUDY_PLAN_AND_GUIDE.md` |
+| 2026-12-12 | Paper framing: robust, transferable fracture detector that beats YOLO11n, the base paper and several baselines under the same settings | Adopted (agreed with you) | `docs/PROGRESS.md` |

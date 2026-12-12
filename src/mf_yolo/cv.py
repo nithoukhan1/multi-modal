@@ -79,9 +79,12 @@ def read_folds(path: Path = FOLD_FILE) -> list[tuple[str, str, str, int]]:
         return [(r["split"], r["file"], source_of(r["file"]), int(r["fold"])) for r in csv.DictReader(f)]
 
 
-def write_fold_yaml(root: Path, fold: int, out_dir: Path, path: Path = FOLD_FILE) -> Path:
-    """Data YAML for one fold: train = the other four folds, val = this fold (all from the untouched dataset)."""
-    rows = read_folds(path)
+def write_fold_yaml(root: Path, fold: int, out_dir: Path, path: Path = FOLD_FILE, tune: bool = False) -> Path:
+    """Data YAML for one fold: train = the other four folds, val = this fold (all from the untouched dataset).
+
+    tune=True uses the official **training** images only (hyperparameter tuning: the official validation and test
+    images are never read, so they stay untouched for the final comparison)."""
+    rows = [r for r in read_folds(path) if not tune or r[0] == "train"]
     missing = [r for r in rows if not (root / r[0] / "images" / r[1]).exists()]
     if missing:
         raise FileNotFoundError(f"{len(missing)} fold images not found, e.g. {missing[:2]}")
@@ -90,7 +93,7 @@ def write_fold_yaml(root: Path, fold: int, out_dir: Path, path: Path = FOLD_FILE
     va = [(root / sp / "images" / n).as_posix() for sp, n, _, f in rows if f == fold]
     (out_dir / "fold_train.txt").write_text("\n".join(tr) + "\n")
     (out_dir / "fold_val.txt").write_text("\n".join(va) + "\n")
-    y = out_dir / f"hbfmid_fold{fold}.yaml"
+    y = out_dir / f"hbfmid_{'tune' if tune else 'fold'}{fold}.yaml"
     y.write_text("\n".join([
         f'path: "{root.as_posix()}"',
         f'train: "{(out_dir / "fold_train.txt").resolve().as_posix()}"',

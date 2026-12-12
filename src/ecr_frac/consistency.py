@@ -51,24 +51,32 @@ def _gauss_kernel(sigma: float, device, dtype):
     return k / k.sum()
 
 
-def corrupt_gpu(img: torch.Tensor, family: str, level: float) -> torch.Tensor:
-    """img (3,H,W) float in [0,1] -> corrupted copy (same families as corruptions.SEEN)."""
+def corrupt_gpu(img: torch.Tensor, family: str, level: float, scale: float = 1.0) -> torch.Tensor:
+    """img (3,H,W) float in [0,1] -> corrupted copy (same families as corruptions.SEEN).
+
+    The levels are defined in pixels of a 640-pixel image. scale = training image size / 640 keeps the same physical
+    degradation at other sizes (wider blur, coarser low resolution, noise drawn at 640 and enlarged with the image).
+    scale = 1 is the original behaviour."""
     if family == "blur":
-        k = _gauss_kernel(level, img.device, img.dtype)
+        k = _gauss_kernel(level * scale, img.device, img.dtype)
         x = img.unsqueeze(0)
         pad = len(k) // 2
         x = F.conv2d(F.pad(x, (pad, pad, 0, 0), mode="reflect"), k.view(1, 1, 1, -1).repeat(3, 1, 1, 1), groups=3)
         x = F.conv2d(F.pad(x, (0, 0, pad, pad), mode="reflect"), k.view(1, 1, -1, 1).repeat(3, 1, 1, 1), groups=3)
         return x[0]
     if family == "noise":
+        if scale != 1.0:
+            h, w = img.shape[1:]
+            n = torch.randn(1, 1, max(1, round(h / scale)), max(1, round(w / scale)), device=img.device, dtype=img.dtype)
+            return (img + F.interpolate(n, size=(h, w), mode="bilinear", align_corners=False)[0] * level).clamp(0, 1)
         return (img + torch.randn_like(img[:1]) * level).clamp(0, 1)
     if family == "contrast":
         m = img.mean()
         return (m + (img - m) * level).clamp(0, 1)
     if family == "lowres":
         h, w = img.shape[1:]
-        f = max(1, int(round(level)))
-        small = F.interpolate(img.unsqueeze(0), size=(max(1, h // f), max(1, w // f)), mode="area")
+        f = max(1, int(round(level))) * scale
+        small = F.interpolate(img.unsqueeze(0), size=(max(1, int(h // f)), max(1, int(w // f))), mode="area")
         return F.interpolate(small, size=(h, w), mode="bilinear", align_corners=False)[0]
     raise ValueError(family)
 
@@ -90,11 +98,12 @@ def region_mask(boxes_xyxy: torch.Tensor, h: int, w: int, device) -> torch.Tenso
     return m
 
 
-def feather(m: torch.Tensor) -> torch.Tensor:
-    return F.avg_pool2d(m.unsqueeze(0), FEATHER_K, stride=1, padding=FEATHER_K // 2)[0].clamp(0, 1)
+def feather(m: torch.Tensor, scale: float = 1.0) -> torch.Tensor:
+    k = FEATHER_K if scale == 1.0 else 2 * round(FEATHER_K * scale / 2 - 0.5) + 1  # odd
+    return F.avg_pool2d(m.unsqueeze(0), k, stride=1, padding=k // 2)[0].clamp(0, 1)
 
 
-def make_corrupted_view(batch: dict, modes: list[str], return_deg: bool = False):
+def make_corrupted_view(batch: dict, modes: list[str], return_deg: bool = False, scale: float = 1.0):
     """Return corrupted images (B,3,H,W) and per-image evidence flag e (1 = fracture region degraded).
 
     With return_deg, also return deg (B,2) = [corruption family index, normalised strength in 0..1] of each image's
@@ -115,7 +124,7 @@ def make_corrupted_view(batch: dict, modes: list[str], return_deg: bool = False)
             mode = "whole"  # no fracture box: region/context undefined
         fam, lvl = sample_corruption()
         deg[b, 0], deg[b, 1] = float(FAMS.index(fam)), _norm_strength(fam, lvl)
-        cor = corrupt_gpu(img[b], fam, lvl)
+        cor = corrupt_gpu(img[b], fam, lvl, scale)
         if mode == "whole":
             out[b] = cor
             e[b] = 1.0
@@ -124,7 +133,7 @@ def make_corrupted_view(batch: dict, modes: list[str], return_deg: bool = False)
         xyxy = torch.stack([(xywh[:, 0] - xywh[:, 2] / 2) * W, (xywh[:, 1] - xywh[:, 3] / 2) * H,
                             (xywh[:, 0] + xywh[:, 2] / 2) * W, (xywh[:, 1] + xywh[:, 3] / 2) * H], 1)
         hard = region_mask(xyxy, H, W, img.device)
-        m = feather(hard) if mode == "region" else feather(1.0 - hard)
+        m = feather(hard, scale) if mode == "region" else feather(1.0 - hard, scale)
         out[b] = img[b] * (1 - m) + cor * m
         e[b] = 1.0 if mode == "region" else 0.0
     return (out, e, deg) if return_deg else (out, e)
@@ -147,11 +156,25 @@ class ECRDetectionModel(DetectionModel):
         c = self.criterion
         cfg = self.ecr
         use_deg = getattr(self, "deg_head", None) is not None and cfg.get("deg_alpha", 0) > 0
-        x_corr, e, deg = make_corrupted_view(batch, cfg.get("modes", ["whole"]), return_deg=True)
+        x_corr, e, deg = make_corrupted_view(batch, cfg.get("modes", ["whole"]), return_deg=True,
+                                             scale=cfg.get("corr_scale", 1.0))
         bs = batch["img"].shape[0]
-        p_clean = self.forward(batch["img"])
-        p_corr = self.forward(x_corr)
-        (fg, gt_idx, tgt_boxes, anchors, strides), l_clean, _ = c.get_assigned_targets_and_loss(p_clean, batch)
+        early = getattr(self, "early_backward", None) if not use_deg else None
+        if early is None:
+            p_clean = self.forward(batch["img"])
+            p_corr = self.forward(x_corr)
+            (fg, gt_idx, tgt_boxes, anchors, strides), l_clean, _ = c.get_assigned_targets_and_loss(p_clean, batch)
+        else:
+            # Large images: back-propagate the clean view before running the corrupted one. The consistency teacher is
+            # gradient-free, so the clean view's only gradient is L_det(clean); the summed gradient is the same, but
+            # only one view's activations are in GPU memory at a time.
+            p_clean = self.forward(batch["img"])
+            (fg, gt_idx, tgt_boxes, anchors, strides), l_clean, _ = c.get_assigned_targets_and_loss(p_clean, batch)
+            early(l_clean.sum() * bs)
+            torch.clear_autocast_cache()
+            p_clean = {k: p_clean[k].detach() for k in ("boxes", "scores")}
+            l_clean = l_clean.detach()
+            p_corr = self.forward(x_corr)
         _, l_corr, _ = c.get_assigned_targets_and_loss(p_corr, batch)
         l_det = l_clean + l_corr
         l_loc, l_sub = self._consistency(c, p_clean, p_corr, fg, tgt_boxes, anchors, strides, e)
@@ -202,6 +225,23 @@ class ECRDetectionModel(DetectionModel):
         return l_loc, l_sub
 
 
+class _EarlyBackward:
+    """Scaled backward pass through the trainer's AMP scaler. Dropped when the model is copied or saved (EMA,
+    checkpoints), because the trainer itself must not be stored with the weights."""
+
+    def __init__(self, trainer=None):
+        self.trainer = trainer
+
+    def __call__(self, loss):
+        self.trainer.scaler.scale(loss).backward()
+
+    def __deepcopy__(self, memo):
+        return _EarlyBackward()
+
+    def __reduce__(self):
+        return _EarlyBackward, ()
+
+
 class ECRTrainer(DetectionTrainer):
     """Builds ECRDetectionModel. Set ECRTrainer.ecr (dict) before training."""
 
@@ -218,5 +258,8 @@ class ECRTrainer(DetectionTrainer):
             model.deg_head = DegHead([seq[0].conv.in_channels for seq in model.model[-1].cv2])
         model.__class__ = ECRDetectionModel
         model.ecr = dict(self.ecr)
+        model.ecr["corr_scale"] = getattr(self.args, "imgsz", 640) / 640  # corruption strengths are defined at 640 px
         model.criterion = None
+        if getattr(self.args, "imgsz", 640) > 640:  # both views at once need about 17 GB at 960 px, batch 16
+            model.early_backward = _EarlyBackward(self)
         return model

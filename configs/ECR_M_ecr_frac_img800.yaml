@@ -1,0 +1,29 @@
+# Image-size study (notes/28): ECR-Frac trained and tested at 800 px. Only id and imgsz differ from configs/ECR_M_ecr_frac.yaml.
+id: ECR_M_ecr_frac_img800
+method: ecr
+model: yolo11n.pt
+ecr:
+  modes: [region, context, whole]
+  weighting: evidence
+  gamma: 1.0
+  lambda_loc: 1.0
+  lambda_sub: 0.25
+train:
+  epochs: 200
+  imgsz: 800
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

@@ -67,13 +67,18 @@ def main():
     ap.add_argument("--epochs", type=int, default=None, help="override epochs (sanity checks only)")
     ap.add_argument("--fold", type=int, default=None,
                     help="grouped 5-fold cross-validation: validate on fold k (0-4), train on the other four")
+    ap.add_argument("--tune-fold", type=int, default=None, choices=range(5),
+                    help="hyperparameter tuning: official training images only; validate on fold k, train on the rest")
     args = ap.parse_args()
+    if args.fold is not None and args.tune_fold is not None:
+        raise SystemExit("use --fold or --tune-fold, not both")
 
     cfg = yaml.safe_load(Path(args.config).read_text())
     dataset = cfg.get("dataset", "hbfmid")
-    if args.fold is not None and dataset != "hbfmid":
-        raise SystemExit("--fold applies to HBFMID only")
+    if (args.fold is not None or args.tune_fold is not None) and dataset != "hbfmid":
+        raise SystemExit("--fold and --tune-fold apply to HBFMID only")
     run_id = args.run_id or (f"{cfg['id']}_s{args.seed}" + (f"_f{args.fold}" if args.fold is not None else "")
+                             + (f"_t{args.tune_fold}" if args.tune_fold is not None else "")
                              + ("_smoke" if args.smoke else "") + (f"_e{args.epochs}" if args.epochs else ""))
     out = Path(args.project) / run_id
     out.mkdir(parents=True, exist_ok=True)
@@ -91,17 +96,19 @@ def main():
         subset = cfg.get("train_subset")
         if subset and not Path(subset).is_absolute():
             subset = str(Path(__file__).resolve().parents[2] / subset)
-        if args.fold is not None:
+        tune = args.tune_fold is not None
+        if args.fold is not None or tune:
             if subset:
-                raise SystemExit("--fold cannot be combined with train_subset")
+                raise SystemExit("--fold and --tune-fold cannot be combined with train_subset")
             from .cv import write_fold_yaml
-            data_yaml = write_fold_yaml(root, args.fold, out)
+            data_yaml = write_fold_yaml(root, args.tune_fold if tune else args.fold, out, tune=tune)
         else:
             data_yaml = write_data_yaml(root, out / "hbfmid_runtime.yaml", train_subset=subset)
 
     pretrained = cfg.get("train", {}).get("pretrained")
     pretrained_file = find_weights(pretrained) if isinstance(pretrained, str) else None
     receipt = {"run_id": run_id, "config_file": args.config, "config": cfg, "seed": args.seed, "fold": args.fold,
+               "tune_fold": args.tune_fold,
                "pretrained_file": pretrained_file, "smoke": args.smoke, "data_root": str(root), "counts": counts, "env": env_receipt(),
                "start": time.strftime("%Y-%m-%d %H:%M:%S")}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))
@@ -161,10 +168,15 @@ def main():
         train_args["epochs"] = args.epochs
     if args.device is not None:
         train_args["device"] = args.device
+    import torch
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
     model.train(data=str(data_yaml), seed=args.seed, project=str(out), name="train", exist_ok=True,
                 **train_args, **extra)
     train_sec = time.time() - t0
+    batch_used = int(model.trainer.batch_size)  # Ultralytics halves the batch after an out-of-memory error
+    peak_gb = round(torch.cuda.max_memory_allocated() / 1e9, 2) if torch.cuda.is_available() else None
 
     best = out / "train" / "weights" / "best.pt"
     vmodel = YOLO(str(best))
@@ -176,7 +188,18 @@ def main():
         "recall": float(vm.box.mr), "dataset": dataset}
     res.update(run_id=run_id, split="val", train_seconds=round(train_sec, 1),
                epochs=train_args.get("epochs"), sec_per_epoch=round(train_sec / max(train_args.get("epochs", 1), 1), 1),
-               best_weights=str(best), fold=args.fold)
+               best_weights=str(best), fold=args.fold, tune_fold=args.tune_fold,
+               imgsz=train_args.get("imgsz", 640), batch_requested=train_args.get("batch"), batch_used=batch_used,
+               peak_gpu_gb=peak_gb)
+    if args.tune_fold is not None:  # numbers for the image-size (and later) sensitivity tables
+        from ultralytics.utils.torch_utils import get_flops
+        from .evaluate import run as predict_rows
+        from .tune_eval import size_ap, tune_items
+        net = YOLO(str(best)).model
+        res["parameters"] = sum(p.numel() for p in net.parameters())
+        res["gflops"] = round(float(get_flops(net, res["imgsz"])), 2)
+        res["fracture_size_ap"] = size_ap(predict_rows(best, tune_items(out / "fold_val.txt"), imgsz=res["imgsz"],
+                                                       device=train_args.get("device")))
     (out / "val_metrics.json").write_text(json.dumps(res, indent=1))
     receipt["end"] = time.strftime("%Y-%m-%d %H:%M:%S")
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))

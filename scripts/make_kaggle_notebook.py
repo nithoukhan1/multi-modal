@@ -29,7 +29,7 @@ def code(s):
 def runs_literal():
     rows = []
     for r in RUNS:
-        fold = "None" if len(r) < 3 else r[2]
+        fold = "None" if len(r) < 3 else (f'"{r[2]}"' if r[2].startswith("t") else r[2])
         rows.append(f'    ("{r[0]}", {int(r[1])}, {fold}),')
     return "\n".join(rows)
 
@@ -50,7 +50,8 @@ if RUNS:
 If one run fails, the notebook still trains the others and stops with an error at the very end listing the failed runs.
 """.replace("{NOTES}", NOTES))
     code("""
-# 1. Settings: (config file, seed, fold). fold None = official split; 0-4 = grouped 5-fold cross-validation fold
+# 1. Settings: (config file, seed, fold). fold None = official split; 0-4 = grouped 5-fold cross-validation fold;
+#    "t0"-"t4" = tuning fold (official training images only, the official validation and test images are not used)
 RUNS = [
 """ + runs_literal() + """
 ]
@@ -130,10 +131,11 @@ def run_one(cfg_file, seed, fold):
            "--project", RUNS_DIR, "--data-root", str(root), "--device", "0"]
     if SMOKE:
         cmd.append("--smoke")
+    tune = isinstance(fold, str)
     if fold is not None:
-        cmd += ["--fold", str(fold)]
+        cmd += ["--tune-fold", fold[1:]] if tune else ["--fold", str(fold)]
     subprocess.run(cmd, check=True, env=env)
-    run_id = f"{yaml.safe_load(open(cfg_file))['id']}_s{seed}" + (f"_f{fold}" if fold is not None else "") + ("_smoke" if SMOKE else "")
+    run_id = f"{yaml.safe_load(open(cfg_file))['id']}_s{seed}" + ("" if fold is None else f"_{fold}" if tune else f"_f{fold}") + ("_smoke" if SMOKE else "")
     run_dir = Path(RUNS_DIR) / run_id
     best = run_dir / "train" / "weights" / "best.pt"
     if fold is None:  # extra evaluation on the official split only: group AP, robustness, FracAtlas zero-shot
