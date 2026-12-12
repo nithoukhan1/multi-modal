@@ -1,0 +1,23 @@
+# B4: YOLOv10n baseline (NMS-free head), COCO-pretrained. Same `train` block as B2_yolo11n_flat (notes/29).
+id: B4_yolov10n_flat
+method: flat
+model: yolov10n.pt
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

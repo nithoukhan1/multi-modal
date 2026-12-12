@@ -1,0 +1,25 @@
+# B6: RT-DETR-L baseline (transformer detector), COCO-pretrained; the smallest RT-DETR with COCO weights in Ultralytics.
+# Same epochs, image size, batch and augmentation as B2_yolo11n_flat. Only the optimizer follows RT-DETR's own published
+# recipe (AdamW, 1e-4), because SGD at 0.01 is the YOLO recipe (notes/29).
+id: B6_rtdetr_l
+method: flat
+model: rtdetr-l.pt
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: AdamW
+  lr0: 0.0001
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  cos_lr: false
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

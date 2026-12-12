@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-12 (evening) — Missing baselines prepared
+
+* Configs `B4_yolov10n_flat`, `B5_yolo12n_flat` (YOLO11n's settings) and `B6_rtdetr_l` (same, except RT-DETR's own AdamW recipe); notebooks `base_A` to `base_D`; guide `notes/29_BASELINE_RUNS_PLAN_AND_GUIDE.md`.
+* Cost: about 12 GPU-hours for the three YOLO baselines (5 seeds each), about 12 to 20 for RT-DETR-L (3 seeds).
+* To start only after the image-size study fixes the size (640 assumed).
+
 ## 2026-12-12 (later) — Image-size study ready for Kaggle
 
 * Your decision: run step 1 of the tuning plan and report it in the paper as an image-size sensitivity study.
