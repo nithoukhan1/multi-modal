@@ -1,0 +1,32 @@
+# FP_B03: ablation of the full model (experiments/S25). Fracture-prior start + uniform consistency: the same two-view
+# training as ECR-Frac, but whole-image corruption and equal weights instead of region/context conditioning.
+# Identical to ECR_FP_ecr_frac_fprior except the `ecr` block; identical to ECR_B03_uniform_consistency except the start.
+# Answers: does the region/context conditioning itself matter in the full model?
+id: FP_B03_uniform_consistency_fprior
+method: ecr
+model: yolo11n.yaml
+ecr:
+  modes: [whole]
+  weighting: uniform
+  lambda_loc: 1.0
+  lambda_sub: 0.25
+train:
+  epochs: 200
+  imgsz: 640
+  batch: 16
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  cos_lr: false
+  pretrained: "find:PRE_grazpedwri_fracture_harmonised_yolo11n_s0"
+  patience: 0          # no early stopping: same training budget for every model
+  close_mosaic: 10
+  deterministic: true
+  workers: 4
+  cache: ram
+  amp: true
+  plots: true
+  val: true

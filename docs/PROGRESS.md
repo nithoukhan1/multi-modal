@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-13 (night) — Control passed: the full model is the paper's method
+
+* Control FP_B01 (fracture-prior start + plain corruption augmentation), 5 runs verified (commit 0ed8687). Full model minus control: +0.55 mAP50-95 (4 of 5 seeds, not significant), +1.91 FracAtlas AP50 (5 of 5, p = 0.005). Rule passed. Report: `experiments/S25_CONTROL_RESULT_AND_METHOD_DECISION.md`.
+* Claim: ECR-Frac adds transfer over plain augmentation. It does not add robustness over plain augmentation.
+* Next: last ablation FP_B03 (fracture-prior start + uniform consistency), 5 seeds, about 6.5 h. Then the one-time test-set evaluation (protocol fixed in S25 section 7), then writing.
+
 ## 2026-12-13 (evening) — All baselines complete; 960 px rejected; one control left
 
 * 24 runs verified (commit f701d1d). Report: `experiments/S24_BASELINES_AND_960_REPORT.md`.

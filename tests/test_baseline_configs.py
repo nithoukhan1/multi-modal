@@ -27,3 +27,9 @@ def test_control_differs_from_b01_only_in_start_and_from_full_model_only_in_cons
     assert c["corrupt_aug"] == b01["corrupt_aug"] and c["method"] == b01["method"]
     assert {k: v for k, v in c["train"].items() if k != "pretrained"} == b01["train"]
     assert c["train"] == full["train"] and c["model"] == full["model"]
+
+
+def test_uniform_ablation_differs_from_full_model_only_in_conditioning():
+    u, b03, full = _load("FP_B03_uniform_consistency_fprior"), _load("ECR_B03_uniform_consistency"), _load("ECR_FP_ecr_frac_fprior")
+    assert u["train"] == full["train"] and u["model"] == full["model"] and u["method"] == full["method"]
+    assert u["ecr"] == b03["ecr"] != full["ecr"]

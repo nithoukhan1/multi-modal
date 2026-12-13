@@ -20,6 +20,7 @@ MODELS = [  # label, run prefix, seeds
     ("LiteFracNet, our re-implementation, from scratch", "LFN_litefracnet_scratch", 3),
     ("YOLO11n + corruption augmentation (ECR-B01)", "ECR_B01_yolo11n_corruptaug", 5),
     ("ECR-Frac (ours)", "ECR_M_ecr_frac", 5), ("ECR-Frac + degradation predictor (ECR-D)", "ECR_D_ecr_frac_degpred", 5),
+    ("Fracture-prior start + corruption augmentation (FP_B01)", "FP_B01_yolo11n_corruptaug_fprior", 5),
     ("ECR-Frac + fracture-prior start (ECR-FP)", "ECR_FP_ecr_frac_fprior", 5),
     ("YOLO11n, 960 px", "B2_yolo11n_flat_img960", 3), ("ECR-Frac, 960 px", "ECR_M_ecr_frac_img960", 3)]
 

@@ -12,6 +12,7 @@
 | B5 | YOLO12n baseline | `B5_yolo12n_flat.yaml` |
 | B6 | RT-DETR-L baseline (transformer detector) | `B6_rtdetr_l.yaml` |
 | ECR-FP | Full model: ECR-Frac (region/context consistency) + fracture-prior start | `ECR_FP_ecr_frac_fprior.yaml` |
+| FP_B03 | Ablation: fracture-prior start + uniform (whole-image) consistency | `FP_B03_uniform_consistency_fprior.yaml` |
 | FP_B01 | Control: fracture-prior start + plain corruption augmentation | `FP_B01_yolo11n_corruptaug_fprior.yaml` |
 | B3 | YOLO11s plain-head baseline (larger model) | `B3_yolo11s_flat.yaml` |
 | M1 | MF-YOLO, morphology-factorized head (full method: fracture × group × pattern × displacement, logit adjustment, auxiliary losses) | `M1_mf_yolo11n.yaml` (also `M1_mf_yolov8n`, `M1_mf_yolo11s`) |
