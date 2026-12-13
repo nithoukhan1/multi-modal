@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-13 (evening) — All baselines complete; 960 px rejected; one control left
+
+* 24 runs verified (commit f701d1d). Report: `experiments/S24_BASELINES_AND_960_REPORT.md`.
+* 960 px failed its rule (ECR-Frac −1.74 mAP50-95, 0 of 3 seeds). All results stay at 640 px.
+* Clean accuracy: our models are level with the best baselines; YOLO12n (92.27) and YOLOv8n (92.09) have higher mean mAP50. ECR-Frac has the highest mAP50-95 among the compared baselines (51.61).
+* Robustness: ahead of all five baselines in every seed. FracAtlas: full model +3 to +4 over small YOLO models, level with RT-DETR-L (12 times larger).
+* Next: control `FP_B01` (fracture-prior start + plain corruption augmentation), 5 seeds, about 4 h. It decides whether ECR-Frac can be claimed as the method.
+
 ## 2026-12-13 — Image-size study: 960 is a candidate for ECR-Frac, to be confirmed
 
 * 12 runs verified (commit a43f95e). By the pre-set rule ECR-Frac passes at 960 and YOLO11n stays at 640 (narrow miss). The evidence is weak: the folds disagree, and smaller fractures did not improve. Report: `experiments/S23_IMAGE_SIZE_STUDY_REPORT.md`; scores in the local results folder.

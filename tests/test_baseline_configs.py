@@ -20,3 +20,10 @@ def test_baseline_differs_only_in_model(name, weights, allowed):
     b, m = _load("B2_yolo11n_flat"), _load(name)
     assert m["id"] == name and m["model"] == weights and m["method"] == b["method"] and set(m) == set(b)
     assert {k for k in set(b["train"]) | set(m["train"]) if b["train"].get(k) != m["train"].get(k)} == allowed
+
+
+def test_control_differs_from_b01_only_in_start_and_from_full_model_only_in_consistency():
+    c, b01, full = _load("FP_B01_yolo11n_corruptaug_fprior"), _load("ECR_B01_yolo11n_corruptaug"), _load("ECR_FP_ecr_frac_fprior")
+    assert c["corrupt_aug"] == b01["corrupt_aug"] and c["method"] == b01["method"]
+    assert {k: v for k, v in c["train"].items() if k != "pretrained"} == b01["train"]
+    assert c["train"] == full["train"] and c["model"] == full["model"]

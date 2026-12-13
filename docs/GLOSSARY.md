@@ -8,6 +8,11 @@
 |---|---|---|
 | B1 | YOLOv8n plain-head baseline (standard 10 independent class scores) | `B1_yolov8n_flat.yaml` |
 | B2 | YOLO11n plain-head baseline (main baseline) | `B2_yolo11n_flat.yaml` |
+| B4 | YOLOv10n baseline | `B4_yolov10n_flat.yaml` |
+| B5 | YOLO12n baseline | `B5_yolo12n_flat.yaml` |
+| B6 | RT-DETR-L baseline (transformer detector) | `B6_rtdetr_l.yaml` |
+| ECR-FP | Full model: ECR-Frac (region/context consistency) + fracture-prior start | `ECR_FP_ecr_frac_fprior.yaml` |
+| FP_B01 | Control: fracture-prior start + plain corruption augmentation | `FP_B01_yolo11n_corruptaug_fprior.yaml` |
 | B3 | YOLO11s plain-head baseline (larger model) | `B3_yolo11s_flat.yaml` |
 | M1 | MF-YOLO, morphology-factorized head (full method: fracture × group × pattern × displacement, logit adjustment, auxiliary losses) | `M1_mf_yolo11n.yaml` (also `M1_mf_yolov8n`, `M1_mf_yolo11s`) |
 | R1 | Random-grouping control (same head shape as MF-YOLO, but classes shuffled between groups) | `R1_random_grouping.yaml` |
