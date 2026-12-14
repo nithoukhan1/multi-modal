@@ -26,8 +26,8 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 5i | Control: fracture-prior start + plain corruption augmentation (FP_B01), 5 seeds | ✅ passed 2026-12-13: full model +0.55 mAP50-95, +1.91 FracAtlas AP50 (S25). **Method fixed: ECR-Frac + fracture-prior start (ECR-FP)** | `experiments/S25_CONTROL_RESULT_AND_METHOD_DECISION.md` | — | done |
 | 5j | Last ablation: fracture-prior start + uniform consistency (FP_B03), 5 seeds | ✅ passed 2026-12-14: full model +0.54 mAP50-95 (5 of 5), +1.81 FracAtlas AP50 (4 of 5) | `experiments/S26_ABLATION_REGION_CONTEXT_RESULT.md` | region/context conditioning claimed | done |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
-| 7 | Final one-time test-set evaluation + analysis, tables, figures | 🟡 notebook ready, test set still closed | `notes/30_FINAL_TEST_GUIDE.md`, `notebooks/final_test.ipynb` | all 51 checkpoints verified before the test is read | 1 |
-| 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
+| 7 | Final one-time test-set evaluation + analysis, tables, figures | 🟡 test done 2026-12-14 (S27), robustness claim confirmed; figures to be made with the manuscript | `experiments/S27_FINAL_TEST_RESULTS.md` | models frozen | 1 |
+| 8 | Manuscript | 🟡 starting: Methods and Results first; target journal to be chosen with you | full draft | your approval | 2–3 |
 | 9 | Journal selection (verified JCR) + submission | ⬜ | submission package | submitted | 9–10 |
 
 ## Phase 1 sub-tasks

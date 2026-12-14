@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-14 (evening) — Final test done; experiments closed; writing starts
+
+* One-time test evaluation of 51 frozen models (commit 45f5c83). Report: `experiments/S27_FINAL_TEST_RESULTS.md`.
+* Confirmed: full model beats all five standard detectors on degraded images in every seed (+13 to +16 on seen types, +4 to +6.5 on unseen types). Clean accuracy comparable (91.32 / 48.67; RT-DETR-L 92.37 / 49.51, YOLOv8n 91.83 / 49.10).
+* Not confirmed on 64 images: the extra gain of the region/context conditioning (+1.11 mAP50-95, 3 of 5 seeds, not significant).
+* Next: choose the target journal, then write Methods and Results first.
+
 ## 2026-12-14 — Last ablation passed; final test evaluation ready
 
 * FP_B03 (fracture-prior start + uniform consistency), 5 runs verified (commit ce9b979). Full model minus ablation: +0.54 mAP50-95 (5 of 5 seeds, p = 0.012), +1.81 FracAtlas AP50 (4 of 5, p = 0.179). Rule passed: the region/context conditioning is claimed as a contribution. Report: `experiments/S26_ABLATION_REGION_CONTEXT_RESULT.md`.
