@@ -6,7 +6,8 @@ Newest first. One entry per working session.
 
 * FP_B03 (fracture-prior start + uniform consistency), 5 runs verified (commit ce9b979). Full model minus ablation: +0.54 mAP50-95 (5 of 5 seeds, p = 0.012), +1.81 FracAtlas AP50 (4 of 5, p = 0.179). Rule passed: the region/context conditioning is claimed as a contribution. Report: `experiments/S26_ABLATION_REGION_CONTEXT_RESULT.md`.
 * One-time test-set evaluation built (`notebooks/final_test.ipynb`, guide `notes/30`), rehearsed on validation images only. The test set is still closed.
-* Next: run the final test (about 2 to 3 GPU-hours), then writing.
+* All 51 checkpoints packed in one local file (`results/final_test_weights.zip`, not in git); the notebook now needs two inputs only.
+* Next: run the final test (about 1 to 2 GPU-hours), then writing.
 
 ## 2026-12-13 (night) — Control passed: the full model is the paper's method
 

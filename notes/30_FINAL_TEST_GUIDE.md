@@ -18,27 +18,13 @@ and the test images are not read.
 * The split has 64 images and no Linear or Segmental boxes, so differences of a few points can be chance. Confidence
   intervals over images are reported. Results go into the paper whatever they show.
 
-## 3. Kaggle steps
-1. **Create a small private dataset** with the five older weight files: *Create* → *New Dataset* → upload
-   `multi-modal\results\final_test_old_weights.zip` → name it `hbfmid-final-test-old-weights` → keep it **Private**.
-2. **Import** `notebooks/final_test.ipynb` (*Create* → *New Notebook* → *File* → *Import Notebook*).
-3. ***Add Input*** → `nithoukhan2/hbfmid` and the new dataset `hbfmid-final-test-old-weights`.
-4. ***Add Input*** → filter *Your Work* → *Notebooks* → add the Output of these 10 notebooks (names as you imported them):
+## 3. Kaggle steps (one weights file)
+All 51 checkpoints are packed in `multi-modal\results\final_test_weights.zip` (local file, not on GitHub).
 
-| Notebook | Weights it holds |
-|---|---|
-| `stage1_A_litefracnet` | LiteFracNet, seeds 0–2 |
-| `stage1_B_ecr_confirm` | ECR-Frac and YOLO11n, seeds 3–4 |
-| `stage2c_B_fprior_official` | fracture prior, plain training |
-| `stage2c_C_combined_official` | full model |
-| `base_A_yolov8n_yolov10n` | YOLOv8n, YOLOv10n |
-| `base_B_yolo12n` | YOLO12n |
-| `base_C_rtdetr_s01`, `base_D_rtdetr_s2` | RT-DETR-L |
-| `control_fprior_corruptaug` | fracture prior + corruption augmentation |
-| `ablation_fprior_uniform` | fracture prior + uniform consistency |
-
-5. *Settings* → **GPU T4**, Internet **On**. Run only the first two code cells. The second prints how many of the 51 files
-   were found. "Missing: ['ECR_M_ecr_frac_s0']" is fine: that one is retrained automatically with the same seed.
-6. If any other file is listed, the cell stops. Attach the missing notebook and run the cell again.
-7. Then *Save Version* → **Save & Run All**. About 2 to 3 GPU-hours.
-8. Download `final_test_report.zip` into `multi-modal\results\` and tell me.
+1. *Create* → *New Dataset* → upload `final_test_weights.zip` → name it `hbfmid-final-test-weights` → keep it **Private**.
+   Wait until Kaggle has finished processing it; it unpacks the zip by itself.
+2. *Create* → *New Notebook* → *File* → *Import Notebook* → `notebooks/final_test.ipynb`.
+3. *Add Input* → `nithoukhan2/hbfmid` and `hbfmid-final-test-weights`. Nothing else is needed.
+4. *Settings* → **GPU T4**, Internet **On**. Do not edit any cell.
+5. *Save Version* → **Save & Run All**. The second code cell must print "51 of 51 found"; otherwise the notebook stops.
+6. Download `final_test_report.zip` into `multi-modal\results\` and tell me.
