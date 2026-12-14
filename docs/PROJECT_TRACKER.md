@@ -3,7 +3,7 @@
 **All short codes (B2, M1, H1, W1, D00, Gate G1, L04, …) are explained with full names in [`docs/GLOSSARY.md`](GLOSSARY.md).**
 
 **Goal:** a literature-verified novel method on HBFMID, implemented and tested on Kaggle, written up for an SCI/SCIE JCR Q2–Q3 journal.
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 
 Status key: ✅ done · 🟡 in progress / awaiting review · ⬜ not started · ⛔ blocked
 
@@ -24,9 +24,9 @@ Detailed steps, owners, gates and timeline: `docs/EXECUTION_PLAN.md` (draft, awa
 | 5g | Image-size study 640 / 800 / 960 (YOLO11n and ECR-Frac) | ✅ done 2026-12-13: 960 failed on the official split (S24); 640 px fixed for the paper | `experiments/S23_…`, `S24_BASELINES_AND_960_REPORT.md` | — | done |
 | 5h | Baselines for the comparison table: YOLOv8n, YOLOv10n, YOLO12n (5 seeds), RT-DETR-L (3 seeds) | ✅ done 2026-12-13 (S24) | `experiments/S24_BASELINES_AND_960_REPORT.md` | all seeds verified | done |
 | 5i | Control: fracture-prior start + plain corruption augmentation (FP_B01), 5 seeds | ✅ passed 2026-12-13: full model +0.55 mAP50-95, +1.91 FracAtlas AP50 (S25). **Method fixed: ECR-Frac + fracture-prior start (ECR-FP)** | `experiments/S25_CONTROL_RESULT_AND_METHOD_DECISION.md` | — | done |
-| 5j | Last ablation: fracture-prior start + uniform consistency (FP_B03), 5 seeds | 🟡 notebook ready, about 6.5 GPU-hours | `notebooks/ablation_fprior_uniform.ipynb` | decides how the region/context conditioning may be claimed (S25 section 6) | 1 |
+| 5j | Last ablation: fracture-prior start + uniform consistency (FP_B03), 5 seeds | ✅ passed 2026-12-14: full model +0.54 mAP50-95 (5 of 5), +1.81 FracAtlas AP50 (4 of 5) | `experiments/S26_ABLATION_REGION_CONTEXT_RESULT.md` | region/context conditioning claimed | done |
 | 6 | Main experiments S3–S7 (seeds, long-tail baselines, ablations, cross-detector, FracAtlas) | ⬜ | validation results | G6 results frozen | 3–5 |
-| 7 | Final test S8 + analysis, tables, figures | ⬜ | T1–T9, F1–F7 | G7 criteria met / framing agreed | 5–6 |
+| 7 | Final one-time test-set evaluation + analysis, tables, figures | 🟡 notebook ready, test set still closed | `notes/30_FINAL_TEST_GUIDE.md`, `notebooks/final_test.ipynb` | all 51 checkpoints verified before the test is read | 1 |
 | 8 | Manuscript | ⬜ | full draft | your approval | 6–9 |
 | 9 | Journal selection (verified JCR) + submission | ⬜ | submission package | submitted | 9–10 |
 

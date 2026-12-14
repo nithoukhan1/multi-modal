@@ -62,14 +62,14 @@ def random_matched_boxes(boxes: np.ndarray, h: int, w: int, avoid: np.ndarray, r
     return np.array(out, np.float32).reshape(-1, 4), best_ov
 
 
-def load_items(root: Path):
+def load_items(root: Path, split: str = "valid"):
     items = []
-    for p in sorted((root / "valid" / "images").iterdir()):
+    for p in sorted((root / split / "images").iterdir()):
         if p.suffix.lower() not in IMG_EXT:
             continue
         img = cv2.imread(str(p))[:, :, ::-1].astype(np.float32) / 255.0  # RGB 0..1
         h, w = img.shape[:2]
-        gc, gb = read_yolo_labels(root / "valid" / "labels" / (p.stem + ".txt"), w, h)
+        gc, gb = read_yolo_labels(root / split / "labels" / (p.stem + ".txt"), w, h)
         items.append({"file": p.name, "img": img, "gt_cls": gc, "gt_box": gb})
     return items
 
